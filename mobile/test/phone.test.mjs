@@ -43,6 +43,9 @@ test('native bridge installs exactly once in the locally pinned Capacitor templa
   assert.match(readFileSync(info,'utf8'),/NSMicrophoneUsageDescription/);
   assert.doesNotMatch(permissions,/READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE/);
   assert.match(readFileSync(info,'utf8'),/NSCameraUsageDescription/);
+  // iOS refuses the paired computer's own certificate without this entry; nothing else may be loosened.
+  assert.match(readFileSync(info,'utf8'),/<key>NSExceptionDomains<\/key>\s*<dict>\s*<key>100\.64\.0\.0\/10<\/key>\s*<dict>\s*<key>NSExceptionAllowsInsecureHTTPLoads<\/key>\s*<true\/>\s*<\/dict>\s*<\/dict>/);
+  assert.doesNotMatch(readFileSync(info,'utf8'),/NSAllowsArbitraryLoads/);
   // No Capacitor logo may be left: every picture is one of ours.
   const art = fileURLToPath(new URL('../native/android-res/',import.meta.url));
   const pictures = readdirSync(res,{recursive:true}).filter(f=>f.endsWith('.png'));

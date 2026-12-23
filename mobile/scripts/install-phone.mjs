@@ -25,7 +25,12 @@ export function installCamera(platform, generated = root) {
     writeFileSync(info,xml.replace('<dict>', '<dict>\n\t<key>NSCameraUsageDescription</key>\n' +
       '\t<string>仅用于在本机扫描电脑上的配对二维码。Scan the computer pairing code on this device.</string>\n' +
       '\t<key>NSMicrophoneUsageDescription</key>\n' +
-      '\t<string>按住说话时录音，传到已配对的电脑转成文字。Records while you hold to talk and sends it to your paired computer to turn into text.</string>'));
+      '\t<string>按住说话时录音，传到已配对的电脑转成文字。Records while you hold to talk and sends it to your paired computer to turn into text.</string>\n' +
+      // The computer has its own certificate, checked by fingerprint in TellurionPhone.swift. iOS still refuses it
+      // unless the address is listed here: only Tailscale's range, needs iOS 17. Everything else keeps Apple's rules.
+      '\t<key>NSAppTransportSecurity</key>\n\t<dict>\n\t\t<key>NSExceptionDomains</key>\n\t\t<dict>\n' +
+      '\t\t\t<key>100.64.0.0/10</key>\n\t\t\t<dict>\n\t\t\t\t<key>NSExceptionAllowsInsecureHTTPLoads</key>\n\t\t\t\t<true/>\n' +
+      '\t\t\t</dict>\n\t\t</dict>\n\t</dict>'));
   } else { throw Error('Expected android or ios'); }
 }
 

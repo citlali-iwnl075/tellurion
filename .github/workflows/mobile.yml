@@ -179,8 +179,6 @@ jobs:
           PLIST=mobile/ios/App/App/Info.plist
           plutil -insert NSLocalNetworkUsageDescription -string "通过 Tailscale 私网查看已配对电脑的团队任务进度 / See team progress from your paired computer over Tailscale" "$PLIST"
           plutil -lint "$PLIST"
-      - name: iOS lets the app reach a paired computer
-        run: bash mobile/scripts/check-pinned-https.sh mobile/ios/App/App/Info.plist
       - name: Build without code signing
         working-directory: mobile/ios/App
         run: |
@@ -202,6 +200,9 @@ jobs:
           name: Tellurion-ios
           path: Tellurion-ios-*-unsigned.ipa
           if-no-files-found: error
+      - name: iOS lets the app reach a paired computer
+        timeout-minutes: 15
+        run: bash mobile/scripts/check-pinned-https.sh mobile/ios/App/App/Info.plist
       # Open the same project in simulators. The first screen must offer "On this device" without a
       # "Not available yet" label: that label means the native plugin did not load.
       - name: Screenshots from iPhone and iPad simulators

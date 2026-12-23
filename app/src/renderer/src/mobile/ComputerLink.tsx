@@ -28,7 +28,7 @@ import { PhoneCompose, PhoneQuota, type PhonePost } from './PhoneCompose';
 import { PhoneActions, actionCopy } from './PhoneActions';
 import { PhoneApprovalCard, decisionCopy } from './PhoneApprovalCard';
 import type { PhoneLane, PhoneApproval } from '../../../../../protocol/index';
-import { inboxIntent, intentFor, postIntent, type Intent, writeOnce, NotSubmitted, pair, readProgress, readPhoneFile, readAvatar, readSection, remember, remembered, validComputer, type Binding, type Waiting, type PhoneBridge } from './link';
+import { failureCode, inboxIntent, intentFor, postIntent, type Intent, writeOnce, NotSubmitted, pair, readProgress, readPhoneFile, readAvatar, readSection, remember, remembered, validComputer, type Binding, type Waiting, type PhoneBridge } from './link';
 
 const scannedCopy = {
   'zh-CN': '已填好配对资料。核对电脑指纹后，点「申请配对」。',
@@ -615,8 +615,8 @@ export function ComputerLink({ bridge, locale, leave, leaveLabel }: { bridge: Ph
     try {
       const waiting = await pair(bridge,pc,code,active,scanned);
       if (active()) setTarget(waiting);
-    } catch {
-      if (active()) setError(failed);
+    } catch (cause) {
+      if (active()) setError(`${failed} (${failureCode(cause)})`);
     } finally {
       if (active()) setBusy(false);
     }

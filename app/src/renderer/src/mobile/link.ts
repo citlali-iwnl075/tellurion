@@ -56,6 +56,12 @@ export async function call(bridge: PhoneBridge, pc: Computer, active: () => bool
   return JSON.parse(result.body);
 }
 
+/** A short reason to show next to a failed pairing, such as NET-1200 or HTTP403. Anything else stays hidden. */
+export function failureCode(cause: unknown): string {
+  const { code, message } = (cause ?? {}) as { code?: unknown; message?: unknown };
+  return [code, message].find((v): v is string => typeof v === 'string' && /^[A-Z]{3,9}-?\d{0,6}$/.test(v)) ?? 'APP';
+}
+
 export async function pair(bridge: PhoneBridge, pc: Computer, code: string, active: () => boolean,
   scanned?: Pick<import('../../../shared/phone/ticket').PairTicket,'inviteId'|'expiresAt'> | null) {
   if (!/^\d{8}$/.test(code)) throw Error('INVALID');

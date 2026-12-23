@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { PhoneLink } from '@/components/PhoneLink';
 import { MobileRoot } from '@/mobile/MobileRoot';
 import type { WriteAccess, Progress } from '../src/shared/phone/wire';
-import { pair, readProgress, remember, remembered, type PhoneBridge } from '@/mobile/link';
+import { pair, readProgress, remember, remembered, type PhoneBridge, failureCode } from '@/mobile/link';
 
 const uuid = 'b437389f-71cd-477b-9886-28424437f8e5';
 const pc = { address: '100.70.1.3', pin: 'a'.repeat(32) };
@@ -814,4 +814,12 @@ it('signs one deliberate reply, discards stale controls and preserves the channe
   expect(writes[0].requestId).toBe(writes[1].requestId);
   expect(screen.queryByText('选一个')).toBeNull();
   expect(JSON.stringify(localStorage)).not.toMatch(/甲组|本地草稿/);
+});
+
+it('shows only a short reason for a failed pairing',()=>{
+  expect(failureCode({code:'NET-1200',message:'OFFLINE'})).toBe('NET-1200');
+  expect(failureCode({code:'KEY-34018',message:'OFFLINE'})).toBe('KEY-34018');
+  expect(failureCode(Error('EXPIRED'))).toBe('EXPIRED');
+  expect(failureCode(Error('connect 100.64.0.2 refused'))).toBe('APP');
+  expect(failureCode(undefined)).toBe('APP');
 });

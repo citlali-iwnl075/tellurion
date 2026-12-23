@@ -13,7 +13,15 @@ private func hex<D: Sequence>(_ bytes: D) -> String where D.Element == UInt8 {
     bytes.map { String(format: "%02x", $0) }.joined()
 }
 
-private enum PhoneFailure: Error { case invalid }
+private enum PhoneFailure: Error {
+    case invalid
+    case keychain(OSStatus)
+    // A short reason the page may show. It never carries addresses, keys or message text.
+    static func reason(_ error: Error) -> String {
+        if case PhoneFailure.keychain(let status) = error { return "KEY\(status)" }
+        return "APP"
+    }
+}
 
 private final class PhoneRequest: NSObject, URLSessionDataDelegate, @unchecked Sendable {
     let pin: String
@@ -21,6 +29,7 @@ private final class PhoneRequest: NSObject, URLSessionDataDelegate, @unchecked S
     let call: CAPPluginCall
     private var data = Data()
     private var verified = false
+    private var refused = false
     let limit: Int
 
     init(pin: String, address: String, call: CAPPluginCall, file: Bool) {
@@ -37,7 +46,7 @@ private final class PhoneRequest: NSObject, URLSessionDataDelegate, @unchecked S
               space.host == address, space.port == 43821,
               let trust = space.serverTrust, let leaf = SecTrustGetCertificateAtIndex(trust, 0),
               hex(SHA256.hash(data: SecCertificateCopyData(leaf) as Data)).hasPrefix(pin)
-        else { completionHandler(.cancelAuthenticationChallenge, nil); return }
+        else { refused = true; completionHandler(.cancelAuthenticationChallenge, nil); return }
         verified = true
         completionHandler(.useCredential, URLCredential(trust: trust))
     }
@@ -53,9 +62,12 @@ private final class PhoneRequest: NSObject, URLSessionDataDelegate, @unchecked S
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         defer { session.finishTasksAndInvalidate() }
-        guard error == nil, verified, (task.response as? HTTPURLResponse)?.statusCode == 200,
-              let text = String(data: data, encoding: .utf8)
-        else { call.reject("OFFLINE"); return }
+        let status = (task.response as? HTTPURLResponse)?.statusCode ?? 0
+        guard error == nil, verified, status == 200, let text = String(data: data, encoding: .utf8)
+        else {
+            call.reject("OFFLINE", refused ? "PIN" : error.map { "NET\(($0 as NSError).code)" } ?? "HTTP\(status)")
+            return
+        }
         call.resolve(["body": text])
     }
 }
@@ -124,7 +136,7 @@ public final class TellurionPhone: CAPPlugin, CAPBridgedPlugin, UIDocumentPicker
         DispatchQueue.main.async {
             guard let page = self.webView?.url, page.scheme == "capacitor", page.host == "localhost", page.port == nil
             else { call.reject("FORBIDDEN"); return }
-            do { try work() } catch { call.reject("OFFLINE") }
+            do { try work() } catch { call.reject("OFFLINE", PhoneFailure.reason(error)) }
         }
     }
 
@@ -141,12 +153,13 @@ public final class TellurionPhone: CAPPlugin, CAPBridgedPlugin, UIDocumentPicker
         if status == errSecSuccess, let bytes = value as? Data {
             return try P256.Signing.PrivateKey(rawRepresentation: bytes)
         }
-        guard create && status == errSecItemNotFound else { throw PhoneFailure.invalid }
+        guard create && status == errSecItemNotFound else { throw PhoneFailure.keychain(status) }
         let key = P256.Signing.PrivateKey()
         var item = query
         item[kSecValueData as String] = key.rawRepresentation
         item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-        guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else { throw PhoneFailure.invalid }
+        let added = SecItemAdd(item as CFDictionary, nil)
+        guard added == errSecSuccess else { throw PhoneFailure.keychain(added) }
         return key
     }
 

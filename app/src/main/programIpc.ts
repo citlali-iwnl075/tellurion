@@ -43,6 +43,15 @@ export function registerProgramUpdates(window: () => BrowserWindow | null) {
     const flow = programFlow(state,{
       ...withAgents(windowsPrograms(cwd),windowsAgents(cwd)),
       selected: id => (isAgent(id) ? findAgent(id) : providerStore().providers[id as typeof programs[number]]?.path) ?? undefined,
+      // The list refreshed every ten minutes may be old: ask the service itself.
+      wanted: async id => {
+        if (!isAgent(id)) return true;
+        const page = await serviceClient()?.request('/v1/partners').catch(() => null);
+        if (!page) return false;
+        const active = page.items.some(p => p.id === id);
+        if (!active) void follow();
+        return active;
+      },
       lease: async (partner,token,acquire) => {
         const client = serviceClient();
         return client ? client.request('/v1/internal/program-update','POST',{ partner,token,acquire }) : false;

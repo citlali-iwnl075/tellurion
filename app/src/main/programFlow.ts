@@ -5,11 +5,13 @@ import { programs, type Program, type ProgramRow, type ProgramState } from '../s
 export type Source = 'native' | 'npm' | 'self';
 export type Runtime = {
   selected(id: Program): string | undefined;
+  /** Is this partner still in use? Asked again right before a change; no clear answer means no. */
+  wanted?(id: Program): Promise<boolean>;
   source(id: Program, exe: string, signal: AbortSignal): Promise<Source | null>;
   busy(id: Program, exe: string, signal: AbortSignal): Promise<boolean>;
   lease(id: Program, token: string, acquire: boolean): Promise<boolean>;
   version(exe: string, signal: AbortSignal, id: Program): Promise<string>;
-  latest(signal: AbortSignal, id: Program): Promise<string>;
+  latest(signal: AbortSignal, id: Program, exe: string): Promise<string>;
   install(exe: string, target: string | null, signal: AbortSignal, id: Program): Promise<void>;
   verify(id: Program, exe: string, signal: AbortSignal): Promise<void>;
   refresh(id: Program): void;
@@ -30,6 +32,7 @@ function compare(a: string, b: string) {
 export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) {
   const timers = new Map<Program, ReturnType<typeof setTimeout>>();
   const running = new Set<Program>();
+  const gone = new Set<Program>(); // removed while its check was running
   const day = 86400000;
   let stopped = false, started = false;
   function schedule(id: Program, delay: number) {
@@ -52,12 +55,13 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
     let acquired = false, changed = false, npm = false;
     let old = '';
     const deadline = AbortSignal.timeout(timeout);
-    const allowed = () => !stopped && (manual || state.automatic) && io.selected(id) === exe;
+    const allowed = () => !stopped && !gone.has(id) && (manual || state.automatic) && io.selected(id) === exe;
+    const wanted = async () => !gone.has(id) && (!io.wanted || await io.wanted(id).catch(() => false));
     async function work() {
       exe = io.selected(id);
       set(id, { phase: 'checking', checked: Date.now() });
       if (!exe) return set(id, { phase: 'missing', version: undefined });
-      if (!(acquired = await io.lease(id, token, true)) || await io.busy(id, exe, deadline))
+      if (!(acquired = await io.lease(id, token, true)) || !await wanted() || await io.busy(id, exe, deadline))
         return set(id, { phase: 'deferred' });
       const source = await io.source(id, exe, deadline);
       deadline.throwIfAborted();
@@ -69,10 +73,11 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
       old = exact(await io.version(exe, deadline, id));
       set(id, { version: old });
       npm = source === 'npm';
-      const target = npm ? exact(await io.latest(deadline, id)) : null;
+      const target = npm ? exact(await io.latest(deadline, id, exe)) : null;
       if (target && compare(target, old) <= 0) return set(id, { phase: 'current', paused: false });
       if (!allowed() || await io.source(id, exe, deadline) !== source || await io.busy(id, exe, deadline))
         return set(id, { phase: 'deferred' });
+      if (!await wanted()) return set(id, { phase: 'deferred' });
       deadline.throwIfAborted();
       if (!allowed()) return set(id, { phase: 'deferred' });
       // Durable before mutation. A crash midway requires an explicit retry.
@@ -108,6 +113,11 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
     } finally {
       if (acquired) await io.lease(id, token, false).catch(() => false);
       running.delete(id);
+      if (gone.delete(id)) {
+        delete state.rows[id];
+        try { io.save(state); } catch { /* storage unavailable */ }
+        io.emit(state);
+      }
       schedule(id, row.phase === 'deferred' ? 600000 : day);
     }
     return state;
@@ -123,7 +133,9 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
     track(agents: { id: Program; name: string; url: string }[]) {
       let changed = false, fresh = 0;
       for (const id of Object.keys(state.rows)) {
-        if ((programs as readonly string[]).includes(id) || running.has(id) || agents.some(a => a.id === id)) continue;
+        if ((programs as readonly string[]).includes(id)) continue;
+        if (agents.some(a => a.id === id)) { gone.delete(id); continue; }
+        if (running.has(id)) { gone.add(id); continue; }
         clearTimeout(timers.get(id));
         timers.delete(id);
         delete state.rows[id];

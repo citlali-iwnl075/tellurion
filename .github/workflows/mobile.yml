@@ -65,7 +65,8 @@ jobs:
       - name: Build the shared page into mobile/www
         working-directory: mobile
         run: npm run build
-      # The native project is generated fresh each time from capacitor.config.json.
+      # The native project is generated fresh each time from capacitor.config.json; the script also puts in
+      # the reviewed launcher icons and splash (native/android-res).
       - name: Add the Android project
         working-directory: mobile
         run: |
@@ -84,14 +85,6 @@ jobs:
           sed -i -E "s/versionCode [0-9]+/versionCode $((1000 + ${{ github.run_number }}))/; s/versionName \"[^\"]*\"/versionName \"$APP_VERSION\"/" android/app/build.gradle
           grep -q "versionCode $((1000 + ${{ github.run_number }}))" android/app/build.gradle
           grep -q "versionName \"$APP_VERSION\"" android/app/build.gradle
-      # Launcher icon (legacy, round and adaptive) and splash from assets/ (made by scripts/make-icons.mjs).
-      - name: App icon and splash
-        working-directory: mobile
-        run: |
-          npx --yes @capacitor/assets@4.0.0 generate --android \
-            --iconBackgroundColor '#FAF9F6' --iconBackgroundColorDark '#FAF9F6' \
-            --splashBackgroundColor '#FAF9F6' --splashBackgroundColorDark '#141416'
-          ls android/app/src/main/res/mipmap-xxxhdpi/
       # The same signing key every build, so a new version installs over the old one and keeps
       # the user's settings. The key lives in a repository secret, never in the code.
       # Handed to Gradle explicitly: copying it to ~/.android was silently ignored (each build made its own
@@ -222,15 +215,20 @@ jobs:
             CODE_SIGNING_ALLOWED=NO -quiet build
           APP="$RUNNER_TEMP/sim/Build/Products/Release-iphonesimulator/App.app"
           mkdir -p "$RUNNER_TEMP/shots"
-          for KIND in iPhone iPad; do
-            ID=$(xcrun simctl list devices available | grep -m1 "^ *$KIND" | grep -oE '[0-9A-F-]{36}')
+          # Both at once: starting a simulator takes minutes.
+          shoot() {
+            set -e
+            ID=$(xcrun simctl list devices available | grep -m1 "^ *$1" | grep -oE '[0-9A-F-]{36}')
             xcrun simctl bootstatus "$ID" -b
             xcrun simctl install "$ID" "$APP"
             xcrun simctl launch "$ID" app.tellurion.mobile
-            sleep 20
-            xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/shots/$KIND.png"
-            xcrun simctl shutdown "$ID"
-          done
+            sleep 30
+            xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/shots/$1.png"
+          }
+          shoot iPhone & PHONE=$!
+          shoot iPad & PAD=$!
+          wait $PHONE
+          wait $PAD
       - uses: actions/upload-artifact@v7
         with:
           name: Tellurion-ios-screenshots

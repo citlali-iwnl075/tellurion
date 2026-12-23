@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { installPhone } from '../scripts/install-phone.mjs';
 
 const assets = fileURLToPath(new URL('../node_modules/@capacitor/cli/assets/',import.meta.url));
+const tar = process.platform === 'win32' ? 'C:\\Windows\\System32\\tar.exe' : 'tar';
 function template(name, file) {
-  const tar = process.platform === 'win32' ? 'C:\\Windows\\System32\\tar.exe' : 'tar';
   return execFileSync(tar,['-xOf', join(assets,name+'-template.tar.gz'),file],{encoding:'utf8'});
 }
 
@@ -30,6 +30,9 @@ test('native bridge installs exactly once in the locally pinned Capacitor templa
   const info = join(base,'ios/App/App/Info.plist');
   writeFileSync(manifest,template('android','app/src/main/AndroidManifest.xml'));
   writeFileSync(info,template('ios-spm','App/App/Info.plist'));
+  const res = join(base,'android/app/src/main/res');
+  execFileSync(tar,['-xf',join(assets,'android-template.tar.gz'),'-C',join(base,'android'),'app/src/main/res']);
+  const splash = readFileSync(join(res,'drawable/splash.png'));
   installPhone('android',base);
   installPhone('ios',base);
   const permissions = readFileSync(manifest,'utf8');
@@ -40,6 +43,13 @@ test('native bridge installs exactly once in the locally pinned Capacitor templa
   assert.match(readFileSync(info,'utf8'),/NSMicrophoneUsageDescription/);
   assert.doesNotMatch(permissions,/READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE/);
   assert.match(readFileSync(info,'utf8'),/NSCameraUsageDescription/);
+  // No Capacitor logo may be left: every picture is one of ours.
+  const art = fileURLToPath(new URL('../native/android-res/',import.meta.url));
+  const pictures = readdirSync(res,{recursive:true}).filter(f=>f.endsWith('.png'));
+  assert.equal(pictures.length,37);
+  for (const file of pictures) assert.ok(readFileSync(join(res,file)).equals(readFileSync(join(art,file))),file);
+  assert.ok(!splash.equals(readFileSync(join(res,'drawable/splash.png'))));
+  assert.match(readFileSync(join(res,'values/ic_launcher_background.xml'),'utf8'),/#FAF9F6/);
   const android = readFileSync(join(dirname(activity),'TellurionPhone.java'),'utf8');
   const ios = readFileSync(delegate,'utf8');
   assert.match(readFileSync(activity,'utf8'),/registerPlugin\(TellurionPhone.class\);\s+super.onCreate/);

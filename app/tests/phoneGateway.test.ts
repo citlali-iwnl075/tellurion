@@ -175,7 +175,8 @@ function loopbackSender(port:()=>number,sent:string[]) {
 
 const exe = process.env.TELLURION_EXE || resolve('../service/target/debug/tellurion-service' + (process.platform === 'win32' ? '.exe' : ''));
 it.skipIf(!['win32', 'darwin'].includes(process.platform) || !existsSync(exe))('TLS on loopback + real local service: explicit approval, single proof, catch-up and revocation', async () => {
-  const dir = await mkdtemp(join(tmpdir(),'tellurion-phone-'));
+  // macOS temp folders sit behind a symlink, which upload staging refuses on purpose.
+  const dir = await realpath(await mkdtemp(join(tmpdir(),'tellurion-phone-')));
   let c = await startLocal(exe,dir,{demo:true});
   const vault = { isEncryptionAvailable:()=>true, encryptString:(value:string)=>Buffer.from(value), decryptString:(data:Buffer)=>data.toString() };
   let listener: Awaited<ReturnType<typeof listenPhone>> | undefined;

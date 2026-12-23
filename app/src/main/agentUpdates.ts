@@ -1,6 +1,8 @@
 // S492: updates for the ACP agents other companies make (protocol/acpAgents.mjs).
 //   npm    - a global npm install in the default folder: pinned version, checked, rolled back on failure.
-//   native - the maker documents an update command that never asks a question.
+//   native - the maker documents an update command that never asks a question, and the program found
+//            really is that agent: it answers the ACP greeting. A file name proves nothing (goose.exe is
+//            also a database migration tool).
 //   self   - the program updates itself in the background; two updaters at once would only collide.
 // Everything else (MSI, uv, WinGet, zip files, commands that ask) stays manual and links to the maker's page.
 import { constants } from 'node:fs';
@@ -28,7 +30,7 @@ export function withAgents(own: Io, agents: Io): Io {
     source: (id,exe,signal) => pick(id).source(id,exe,signal),
     busy: (id,exe,signal) => pick(id).busy(id,exe,signal),
     version: (exe,signal,id) => pick(id).version(exe,signal,id),
-    latest: (signal,id) => pick(id).latest(signal,id),
+    latest: (signal,id,exe) => pick(id).latest(signal,id,exe),
     install: (exe,target,signal,id) => pick(id).install(exe,target,signal,id),
     verify: (id,exe,signal) => pick(id).verify(id,exe,signal),
   };
@@ -96,7 +98,9 @@ export function windowsAgents(cwd: string, run = execute, env = process.env): Io
         await access(dirname(real),constants.W_OK);
         await access(real,constants.W_OK);
         const product = agent.name.replace(/[^A-Za-z0-9 ]/g,'')+'|'+agent.command;
-        return await power(ownerPolicy(product),signal) === 'ok' ? 'native' : null;
+        if (await power(ownerPolicy(product),signal) !== 'ok') return null;
+        await greet(id,exe,signal);
+        return 'native';
       } catch { return null; /* not a confirmed user-writable installation */ }
     },
     // Any process started from this installation counts, including node running its script.
@@ -108,7 +112,8 @@ export function windowsAgents(cwd: string, run = execute, env = process.env): Io
         "$p=Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and "+
         "((($_.ExecutablePath+'').ToLower().StartsWith($d)) -or (($_.CommandLine+'').ToLower().Replace('/','\\').Contains($d))"+
         // Another user's or an elevated process hides its path; the same name is reason enough to wait.
-        " -or (-not $_.ExecutablePath -and $_.Name -eq "+text(basename(real))+")) }; if ($p) { 'busy' } else { 'free' }";
+        // npm agents are scripts, so there the name to look for is node.exe.
+        " -or (-not $_.ExecutablePath -and @("+[text(basename(real)),...(pkg ? ["'node.exe'"] : [])].join(',')+") -contains $_.Name)) }; if ($p) { 'busy' } else { 'free' }";
       return await power(script,signal) !== 'free';
     },
     async version(exe,signal,id) {
@@ -121,26 +126,21 @@ export function windowsAgents(cwd: string, run = execute, env = process.env): Io
       if (!found) throw Error();
       return found;
     },
-    async latest(signal,id) {
+    async latest(signal,id,exe) {
       answered.delete(id);
-      const agent = entry(id);
-      for (const name of [agent?.npm,agent?.npmOld]) {
-        if (!name) continue;
-        const root = join(prefix,'node_modules',...name.split('/'));
-        const pkg = await readFile(join(root,'package.json'),'utf8').then(JSON.parse).catch(() => null);
-        if (pkg?.name === name) return exact(JSON.parse(await npm(['view',name,'version','--json'],probe(signal))));
-      }
-      throw Error();
+      const pkg = await packageOf(id,await realpath(exe)); // old and new package names can both be installed
+      if (!pkg) throw Error();
+      return exact(JSON.parse(await npm(['view',pkg.name,'version','--json'],probe(signal))));
     },
     async install(exe,target,signal,id) {
-      if (target === null || !answered.has(id))
-        answered.set(id,await greet(id,exe,signal).then(() => true,() => false));
-      signal.throwIfAborted();
       if (target === null) {
         if (!commands[id]) throw Error();
+        answered.set(id,true); // source() insists on an answer from these
         await run(exe,commands[id],signal,cwd);
         return;
       }
+      if (!answered.has(id)) answered.set(id,await greet(id,exe,signal).then(() => true,() => false));
+      signal.throwIfAborted();
       const pkg = await packageOf(id,await realpath(exe).catch(() => exe));
       if (!pkg || !await ownPrefix(signal)) throw Error();
       await npm(['install','-g',pkg.name+'@'+exact(target)],signal);

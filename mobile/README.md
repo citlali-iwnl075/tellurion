@@ -15,9 +15,7 @@ After a build the native projects are generated fresh (not committed):
 
 ```sh
 npx cap add android
-node scripts/install-phone.mjs android
-# Always regenerate after cap add, before Gradle. Add --offline to npx for a cached local build.
-npx --yes @capacitor/assets@4.0.0 generate --android --iconBackgroundColor '#FAF9F6' --iconBackgroundColorDark '#FAF9F6' --splashBackgroundColor '#FAF9F6' --splashBackgroundColorDark '#141416'
+node scripts/install-phone.mjs android   # also puts in the launcher icons and splash
 # After assembling the APK with the existing signing configuration, run from mobile/
 python scripts/check-apk-brand.py android/app/build/outputs/apk/debug/app-debug.apk
 # or on macOS
@@ -33,8 +31,9 @@ node scripts/install-phone.mjs ios
 SHARP_PATH=/path/to/node_modules/sharp node scripts/make-icons.mjs
 ```
 
-sharp is not installed in this project on purpose; point `SHARP_PATH` at any copy. The CI build turns the five
-PNGs in `assets/` into every Android / iOS size with `@capacitor/assets`.
+sharp is not installed in this project on purpose; point `SHARP_PATH` at any copy. The CI build turns them
+into the iOS sizes with `@capacitor/assets`. The Android sizes are the reviewed files in
+`native/android-res/`, taken from the released v0.1.0 APK; replace them there when the logo changes.
 
 The APK check must pass before delivery. It compares all 15 launcher PNGs and the default splash
 against the reviewed versionCode 9 build (8a0bd4f). If the artwork or PNG encoding changes,

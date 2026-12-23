@@ -1,6 +1,6 @@
 // Called immediately after "cap add", when native projects have been generated.
 // Fail if the upstream template changes instead of packaging a shell without TLS.
-import { readFileSync, writeFileSync, copyFileSync, constants } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, copyFileSync, constants, cpSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,12 +29,26 @@ export function installCamera(platform, generated = root) {
   } else { throw Error('Expected android or ios'); }
 }
 
+// The reviewed launcher icons and splash replace every picture of the template. Generating them during each
+// build gave other sizes than the reviewed ones and needed a download.
+function installArtwork(generated) {
+  const res = join(generated,'android/app/src/main/res');
+  const art = join(root,'native/android-res');
+  const color = join(res,'values/ic_launcher_background.xml');
+  const text = readFileSync(color,'utf8');
+  const pictures = readdirSync(res,{ recursive:true }).filter(f => f.endsWith('.png'));
+  if (!pictures.length || pictures.some(f => !existsSync(join(art,f))) || text.split('#FFFFFF').length !== 2) throw Error('Unexpected Android artwork');
+  cpSync(art,res,{ recursive:true });
+  writeFileSync(color,text.replace('#FFFFFF','#FAF9F6'));
+}
+
 export function installPhone(platform, generated = root) {
   if (platform === 'android') {
     const dir = join(generated,'android/app/src/main/java/app/tellurion/mobile');
     const file = join(dir,'MainActivity.java');
     const text = readFileSync(file,'utf8');
     if (!text.includes('extends BridgeActivity {}')) throw Error('Unexpected MainActivity');
+    installArtwork(generated);
     installCamera(platform,generated);
     copyFileSync(join(root,'native/TellurionPhone.java'),join(dir,'TellurionPhone.java'),constants.COPYFILE_EXCL);
     writeFileSync(file,text.replace('extends BridgeActivity {}',

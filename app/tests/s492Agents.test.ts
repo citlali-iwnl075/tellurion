@@ -84,8 +84,13 @@ win('npm agents', () => {
     const pc = computer(), exe = pc.pkg('opencode-ai','1.0.0',{ opencode:'bin/opencode.exe' });
     expect(findAgent('opencode',pc.prefix)).toBe(exe);
     expect(await pc.io.source('opencode',exe,signal)).toBe('npm');
-    await pc.io.latest(signal,'opencode');
+    await pc.io.latest(signal,'opencode',exe);
     expect(pc.calls).toEqual([['view','opencode-ai','version','--json']]);
+    // Both installed, the new one without its program: the old one is still the one in use.
+    pc.file(join(pc.prefix,'node_modules','@opencode','cli','package.json'),'{"name":"@opencode/cli","version":"2.0.0"}');
+    expect(findAgent('opencode',pc.prefix)).toBe(exe);
+    await pc.io.latest(signal,'opencode',exe);
+    expect(pc.calls.at(-1)?.[1]).toBe('opencode-ai');
     const renamed = pc.pkg('@opencode/cli','2.0.0',{ opencode:'bin/opencode.exe' });
     expect(findAgent('opencode',pc.prefix)).toBe(renamed);
   });
@@ -99,6 +104,28 @@ win('npm agents', () => {
     pc.answers.policy = 'ok';
     expect(await pc.io.source('kimi',exe,signal)).toBeNull();
     expect(await pc.io.source('pi',exe,signal)).toBe('npm');
+  });
+  it('pauses, without touching anything else, when a failed install leaves no program behind',async () => {
+    const pc = computer(), exe = pc.pkg('pi-acp','1.0.9',{ 'pi-acp':'dist/index.js' });
+    const state: ProgramState = { automatic:true, rows:{ pi:{ phase:'idle' } } };
+    const run = pc.run.getMockImplementation()!;
+    pc.run.mockImplementation(async (...args) => {
+      if (args[1][1] !== 'install') return run(...args);
+      pc.calls.push(args[1].slice(1));
+      rmSync(join(pc.prefix,'node_modules'),{ recursive:true });
+      throw Error();
+    });
+    const flow = programFlow(state,{ ...pc.io, selected: () => findAgent('pi',pc.prefix) ?? undefined, lease: async () => true, refresh() {}, save() {}, emit() {} });
+    cleanups.push(flow.stop);
+    expect(findAgent('pi',pc.prefix)).toBe(exe);
+    await flow.check('pi');
+    expect(state.rows.pi).toMatchObject({ phase:'paused', paused:true });
+    expect(pc.calls.filter(c => c[0] === 'install')).toHaveLength(1);
+  });
+  it('counts a node process with a hidden path as busy',async () => {
+    const pc = computer(), exe = pc.pkg('pi-acp','1.0.9',{ 'pi-acp':'dist/index.js' });
+    await pc.io.busy('pi',exe,signal);
+    expect(pc.run.mock.calls.at(-1)![1].at(-1)).toContain("@('index.js','node.exe') -contains $_.Name");
   });
   it('waits while the agent runs',async () => {
     const pc = computer(), exe = pc.pkg('pi-acp','1.0.9',{ 'pi-acp':'dist/index.js' });
@@ -114,10 +141,18 @@ win('other installations', () => {
     const pc = computer(), goose = pc.file(join(pc.root,'bin','goose.exe'));
     const { flow, state } = flowOf(pc,'goose',goose);
     await flow.check('goose');
-    expect(pc.calls).toEqual([['--version'],['greet'],['update'],['--version'],['greet']]);
+    expect(pc.calls).toEqual([['greet'],['--version'],['greet'],['update'],['--version'],['greet']]);
     expect(state.rows.goose).toMatchObject({ phase:'current', version:'2.3.4' });
     expect(await pc.io.source('hermes',pc.file(join(pc.root,'bin','hermes.exe')),signal)).toBeNull();
     expect(await pc.io.source('goose',pc.file(join(pc.root,'scoop','apps','goose.exe')),signal)).toBeNull();
+  });
+  it('never runs the update command of a stranger with the same file name',async () => {
+    const pc = computer(), exe = pc.file(join(pc.root,'bin','goose.exe'));
+    pc.answers.greet = false;
+    const { flow, state } = flowOf(pc,'goose',exe);
+    await flow.check('goose');
+    expect(state.rows.goose.phase).toBe('manual');
+    expect(pc.calls).toEqual([['greet']]);
   });
   it('only shows the version of a program that updates itself',async () => {
     const pc = computer(), exe = pc.file(join(pc.root,'bin','devin.exe'));
@@ -134,6 +169,31 @@ it('sends the three own programs and the agents to their own code',async () => {
   expect(await both.source('claude','x',signal)).toBe('own');
   expect(await both.source('goose','x',signal)).toBe('agent');
   expect(['codex','deepseek','api-x','nope'].some(isAgent)).toBe(false);
+});
+it.each([['before the check',[false]],['during the check',[true,false]]])('changes nothing when the partner was removed %s',async (_when,answers) => {
+  const install = vi.fn(async () => {}), left = [...answers];
+  const state: ProgramState = { automatic:true, rows:{ pi:{ phase:'idle' } } };
+  const flow = programFlow(state,{ selected: () => 'pi.js', wanted: async () => left.shift()!, lease: async () => true, busy: async () => false,
+    source: async () => 'npm', version: async () => '1.0.0', latest: async () => '1.1.0', install, verify: async () => {}, refresh() {}, save() {}, emit() {} });
+  cleanups.push(flow.stop);
+  await flow.check('pi');
+  expect(state.rows.pi.phase).toBe('deferred');
+  expect(install).not.toHaveBeenCalled();
+});
+it('drops a row removed in the middle of its check, and an unreadable partner list means wait',async () => {
+  const install = vi.fn(async () => {});
+  const state: ProgramState = { automatic:true, rows:{ pi:{ phase:'idle' } } };
+  const io: Runtime = { selected: () => 'pi.js', wanted: async () => true, lease: async () => true, busy: async () => false,
+    source: async () => 'npm', version: async () => '1.0.0', latest: async () => { flow.track([]); return '1.1.0'; }, install, verify: async () => {}, refresh() {}, save() {}, emit() {} };
+  const flow = programFlow(state,io);
+  cleanups.push(flow.stop);
+  await flow.check('pi');
+  expect(state.rows.pi).toBeUndefined();
+  flow.track([{ id:'pi', name:'Pi', url:'https://pi.example' }]);
+  io.wanted = async () => { throw Error(); };
+  await flow.check('pi');
+  expect(state.rows.pi.phase).toBe('deferred');
+  expect(install).not.toHaveBeenCalled();
 });
 it('follows agents as they are added and removed, and keeps their pause',async () => {
   vi.useFakeTimers();

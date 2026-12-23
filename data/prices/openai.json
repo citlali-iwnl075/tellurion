@@ -1,0 +1,547 @@
+{
+  "provider": "openai",
+  "checked_at": "2026-12-20",
+  "notes": [
+    "官网 openai.com/chatgpt/pricing 按所在地区显示台湾区新台币价：Go NT$270/月、Plus NT$690/月、Pro 100 NT$3,300/月；Pro 200 / Pro 500 的 NT$6,990 / NT$16,500 出自页面 Pro 100 的 API credits 说明文字。",
+    "2026-12-20 复核：官网 pricing 页按所在地区只显示台币价（无头浏览器亦被 Cloudflare 挡）；美元价改从官方 Help Center 文章取得：ChatGPT Plus US$20/月（en/articles/6950777）、Pro 100／200／500 各 US$100／$200／$500 每月（en/articles/9793128）；ChatGPT Go（en/articles/11989085）文章没写数字。日元价无官方数字 → JPY 维持 pending。",
+    "App Store 页面里「ChatGPT Plus」同名出现两次（台湾 NT$690 / NT$6,990；美国 $19.99 / $200.00；日本 ¥3,000 / ¥30,000），页面没给第二次的周期 → 第二档 pending。",
+    "Google Play 只显示每项价格区间（仅参考）：美国 $5.00 - $500.00、台湾 NT$168.00 - NT$16,500.00、日本 ￥860～￥84,000。",
+    "本档没有 OpenAI API 单价（价格表当次只查了订阅价目）。",
+    "2026-12-20：ChatGPT Plus USD web 已补 ok（US$20，来源 help.openai.com/en/articles/6950777-what-is-chatgpt-plus）；S288 已把 ChatGPT Pro 100 / 200 / 500 合并列拆成各方案独立列：USD web 三笔补 ok（US$100／$200／$500 每月，来源 help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers），JPY web 三笔维持 pending（官方只写美元价，查无官方日元数字）。",
+    "2026-12-20 S297 复查：14 笔 pending 逐笔回官方来源再查一轮，仍没有符合地区／币种／周期的官方数字，全部维持 pending（详见各笔 note）。"
+  ],
+  "items": [
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Go",
+      "currency": "TWD",
+      "monthly": 270,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus",
+      "currency": "TWD",
+      "monthly": 690,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 100",
+      "currency": "TWD",
+      "monthly": 3300,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 200",
+      "currency": "TWD",
+      "monthly": 6990,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官网价格出自 Pro 100 的 API credits 说明文字「NT$6,990 with Pro 200」"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 500",
+      "currency": "TWD",
+      "monthly": 16500,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官网价格出自 Pro 100 的 API credits 说明文字「NT$16,500 with Pro 500」"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Go",
+      "currency": "TWD",
+      "monthly": 270,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus",
+      "currency": "TWD",
+      "monthly": 690,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus（同名第二档）",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "App Store 页面标价 NT$6,990（同名两笔 NT$690.00／NT$6,990.00）。2026-12-20 复查：App Store 页面仍同名两笔、第二档只标价没标周期；官方 Help Center 文章（help.openai.com/en/articles/11989085-what-is-chatgpt-go）明说 Go／Plus／Pro 目前不支援年缴或多月预付，无法确认第二档周期 → 维持 pending（来源：https://apps.apple.com/tw/app/id6448311069）"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 100",
+      "currency": "TWD",
+      "monthly": 3300,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 200",
+      "currency": "TWD",
+      "monthly": 6990,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 500",
+      "currency": "TWD",
+      "monthly": 16500,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Go",
+      "currency": "USD",
+      "monthly": 8,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus",
+      "currency": "USD",
+      "monthly": 19.99,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus（同名第二档）",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "App Store 页面标价 $200.00（同名两笔 $19.99／$200.00）。2026-12-20 复查：App Store 页面仍同名两笔、第二档只标价没标周期；官方 Help Center 文章（help.openai.com/en/articles/11989085-what-is-chatgpt-go）明说 Go／Plus／Pro 目前不支援年缴或多月预付，无法确认第二档周期 → 维持 pending（来源：https://apps.apple.com/us/app/id6448311069）"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 100",
+      "currency": "USD",
+      "monthly": 100,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 200",
+      "currency": "USD",
+      "monthly": 200,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 500",
+      "currency": "USD",
+      "monthly": 500,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Go",
+      "currency": "JPY",
+      "monthly": 1400,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus",
+      "currency": "JPY",
+      "monthly": 3000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus（同名第二档）",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "App Store 页面标价 ¥30,000（同名两笔 ¥3,000／¥30,000）。2026-12-20 复查：App Store 页面仍同名两笔、第二档只标价没标周期；官方 Help Center 文章（help.openai.com/en/articles/11989085-what-is-chatgpt-go）明说 Go／Plus／Pro 目前不支援年缴或多月预付，无法确认第二档周期 → 维持 pending（来源：https://apps.apple.com/jp/app/id6448311069）"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 100",
+      "currency": "JPY",
+      "monthly": 16800,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 200",
+      "currency": "JPY",
+      "monthly": 30000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 500",
+      "currency": "JPY",
+      "monthly": 84000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6448311069",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Go",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网 pricing 页按所在地区仍只显示台币价（NT$270/月）；官方 Help Center 文章 help.openai.com/en/articles/11989085-what-is-chatgpt-go 仍只叫看 pricing 页、没写数字 → 维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus",
+      "currency": "USD",
+      "monthly": 20,
+      "channel": "web",
+      "source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方 Help Center 文章写 ChatGPT Plus 是 US$20/月（billed monthly；目前不支持年缴）；官网 pricing 页按所在地区只显示台币价"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 100",
+      "currency": "USD",
+      "monthly": 100,
+      "channel": "web",
+      "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方 Help Center 文章写 ChatGPT Pro 100 是 US$100/月（每月计费）；官网 pricing 页按所在地区只显示台币价"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 200",
+      "currency": "USD",
+      "monthly": 200,
+      "channel": "web",
+      "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方 Help Center 文章写 ChatGPT Pro 200 是 US$200/月（每月计费）；官网 pricing 页按所在地区只显示台币价"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 500",
+      "currency": "USD",
+      "monthly": 500,
+      "channel": "web",
+      "source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方 Help Center 文章写 ChatGPT Pro 500 是 US$500/月（每月计费）；官网 pricing 页按所在地区只显示台币价"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Go",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网按所在地区仍只显示台币价；官方 Help Center 英文文章与日文文章（help.openai.com/ja-jp/articles/11989085-what-is-chatgpt-go）仍都没写日元价 → 维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Plus",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网按所在地区仍只显示台币价；官方 Help Center 英文／日文文章只写美元价（US$20/月，每月计费）→ 查无官方日元数字，维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 100",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网按所在地区仍只显示台币价；官方 Help Center 英文／日文文章只写美元价（Pro 100／200／500 = US$100／$200／$500 每月）→ 查无官方日元数字，维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 200",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网按所在地区仍只显示台币价；官方 Help Center 英文／日文文章只写美元价（Pro 100／200／500 = US$100／$200／$500 每月）→ 查无官方日元数字，维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "ChatGPT Pro 500",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网按所在地区仍只显示台币价；官方 Help Center 英文／日文文章只写美元价（Pro 100／200／500 = US$100／$200／$500 每月）→ 查无官方日元数字，维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "Go / Plus / Pro 各档",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（NT$168.00 - NT$16,500.00），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "Go / Plus / Pro 各档",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（$5.00 - $500.00 per item），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "Go / Plus / Pro 各档",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（¥860 - ¥84,000／アイテム），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "subscription",
+      "plan": "全部档位",
+      "currency": "CNY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://openai.com/chatgpt/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官方 Help Center 支援国家列表没有中国，官网 pricing 按所在地区只显示当地货币；App Store 中国区查无此 App → 无官方人民币价，维持 pending"
+    },
+    {
+      "provider": "openai",
+      "kind": "api",
+      "model": "gpt-6.3-astra",
+      "aliases": [
+        "gpt-6.3"
+      ],
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "标准价 Short context（输入 ≤272K Token）：输入 $8、输出 $40、缓存输入 $0.40；超过 272K Token 整笔按 Long context 计：输入 $16、输出 $60、缓存输入 $0.80；Fast 档 2 倍价未计入。界面短名 gpt-6.3 视为本模型别名。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.4,
+          "input_cache_miss": 8,
+          "output": 40
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "kind": "api",
+      "model": "gpt-6-luna",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "GPT-6 世代的高效低价型号：输入 $0.10、输出 $0.50、缓存输入 $0.01。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.01,
+          "input_cache_miss": 0.1,
+          "output": 0.5
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "kind": "api",
+      "model": "gpt-5.4-mini",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "官方定价页现行 mini 型号：输入 $0.75、输出 $4.50、缓存输入 $0.075。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.075,
+          "input_cache_miss": 0.75,
+          "output": 4.5
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "kind": "api",
+      "model": "gpt-6.3-mini",
+      "aliases": [
+        "gpt-6.3-mini"
+      ],
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.openai.com/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "界面短名 gpt-6.3-mini；2026-12-20 复查官方 API 定价页仍查无此型号：GPT-6.3 世代只列出 gpt-6.3-astra，同代最便宜的是 gpt-6-luna，官方现行 mini 是 gpt-5.4-mini → 维持 pending",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": null,
+          "input_cache_miss": null,
+          "output": null
+        }
+      ]
+    }
+  ]
+}

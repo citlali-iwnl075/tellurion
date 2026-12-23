@@ -1,0 +1,24 @@
+/* S363b press feedback (things should feel touchable). Buttons sink a little while
+   pressed and spring back; the bottom-nav icon pops when its page becomes active.
+   Off when the system or Settings -> Appearance asks for less motion. */
+.btn, .icon-btn, .bnav-item, .dtab {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+:is(.btn, .icon-btn, .bnav-item, .dtab):active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: 70ms;
+}
+.bnav-item.active > svg { animation: bnav-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes bnav-pop {
+  0% { transform: scale(0.82); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .icon-btn, .bnav-item, .dtab { transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out; }
+  :is(.btn, .icon-btn, .bnav-item, .dtab):active:not(:disabled) { transform: none; }
+  .bnav-item.active > svg { animation: none; }
+}
+html[data-motion="reduce"] :is(.btn, .icon-btn, .bnav-item, .dtab) { transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out; }
+html[data-motion="reduce"] :is(.btn, .icon-btn, .bnav-item, .dtab):active:not(:disabled) { transform: none; }
+html[data-motion="reduce"] .bnav-item.active > svg { animation: none; }

@@ -1,0 +1,12 @@
+/* S475: a dialog taller than the window scrolls, and its buttons stay in reach. */
+.modal-backdrop { overflow-y: auto; overscroll-behavior: contain; align-items: safe center; }
+.modal-backdrop > form.modal > .modal-actions {
+  position: sticky; bottom: -16px; z-index: 1; margin: 2px -18px -14px; padding: 10px 18px 14px;
+  background: var(--bg-surface); border-radius: 0 0 22px 22px;
+}
+.theme-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg-subtle); }
+.theme-row > span { font-size: 13px; font-weight: 600; }
+/* The bottom bar already has Settings. */
+[data-device="tablet"] .topbar-settings { display: none; }
+/* Long nicknames: one line each in the title bar, the full name stays in the button's title. */
+.tb-team .partner-chip-bar .partner-chip-name { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

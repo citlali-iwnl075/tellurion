@@ -1,0 +1,35 @@
+.legacy-folder-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--warn-soft, var(--bg-subtle));
+  color: var(--text-1);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.team-screen > .legacy-folder-notice {
+  margin: 4px 8px;
+  flex: none;
+  max-height: 28vh;
+  overflow: auto;
+}
+.legacy-folder-notice > div { flex: 1 1 16rem; min-width: 0; }
+.legacy-folder-notice :is(strong, small, [role="alert"]) { display: block; }
+.legacy-folder-notice [role="alert"] { color: var(--warn-text); font-weight: 600; }
+.legacy-folder-notice > button.btn { min-height: 36px; }
+.legacy-folder-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-height: min(45vh, 28rem);
+  overflow: auto;
+  scroll-padding-block: 8px;
+}
+@media (max-width: 699px) {
+  .legacy-folder-notice > button.btn { min-height: 44px; }
+}

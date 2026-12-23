@@ -1,0 +1,6 @@
+/target/
+/.local/
+*.sqlite-*
+*.db-*
+*.sqlite.bak-*
+service.lock

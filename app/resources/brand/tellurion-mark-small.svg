@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+  <!-- Tellurion 4A Small-Size Mark (16-24px): pure paths (zero <mask>), mathematically exact tilted orbit + 2 partner stars + crisp Earth -->
+  <!-- Abstract Earth core (single crisp equatorial curve, guaranteed clear at 16px) -->
+  <path d="M8.35 11.25 A3.75 3.75 0 0 1 15.65 11.25 Q12 12.55 8.35 11.25 Z"/>
+  <path d="M8.42 12.85 Q12 14.15 15.58 12.85 A3.75 3.75 0 0 1 8.42 12.85 Z"/>
+  <!-- Main tilted orbit (-30 deg) with exact parametric open arcs & 2 aligned satellites -->
+  <g transform="rotate(-30 12 12)">
+    <path d="M4.12 8.53 A9.5 6.2 0 0 1 19.88 8.53" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
+    <path d="M19.88 15.47 A9.5 6.2 0 0 1 4.12 15.47" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
+    <circle cx="20.6" cy="12" r="2.0"/>
+    <circle cx="3.4" cy="12" r="1.65"/>
+  </g>
+</svg>

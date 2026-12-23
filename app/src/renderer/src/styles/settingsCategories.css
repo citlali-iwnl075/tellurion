@@ -1,0 +1,149 @@
+/* Settings keeps its navigation and search in reach while a long category scrolls. */
+.page-wrap.settings-shell {
+  flex: 1; min-height: 0; max-width: 1392px; padding-bottom: 0;
+  --settings-gap: clamp(14px, 2vw, 28px);
+}
+.settings-shell [hidden] { display: none; }
+.settings-toolbar, .settings-search, .settings-group button, .settings-result-group {
+  display: flex; gap: 10px; align-items: center;
+}
+.settings-toolbar .page-title { flex: none; }
+.settings-search {
+  margin-left: auto; padding: 2px 6px 2px 12px; width: min(320px, 60%); min-width: 0; min-height: 38px;
+  color: var(--text-2); background: var(--bg-surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
+}
+.settings-search input {
+  flex: 1; width: 0; min-width: 0; background: none; border: none; outline: none;
+  color: var(--text-1); font: inherit; font-size: var(--text-md); line-height: 1.5;
+}
+.settings-search input::placeholder { color: var(--text-3); }
+.settings-search input::-webkit-search-cancel-button { display: none; }
+.settings-search kbd { margin-right: 4px; }
+.settings-search button, .settings-back {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  background: none; padding: 0; border: none; border-radius: var(--radius-md);
+  color: var(--text-2); cursor: pointer;
+}
+.settings-columns {
+  display: grid; flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: clamp(180px, 18vw, 222px) minmax(0, 1fr); column-gap: var(--settings-gap);
+}
+.settings-nav {
+  overflow-y: auto; overscroll-behavior: contain; align-self: start; max-height: calc(100% - 12px);
+  padding: 10px; border-radius: var(--radius-2xl); border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-surface) 75%, transparent); box-shadow: var(--shadow-sm);
+}
+.settings-group + .settings-group { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; }
+.settings-group h2 {
+  font-size: var(--text-base); font-weight: var(--weight-semibold); margin: 6px 12px 8px;
+  color: var(--text-2); letter-spacing: var(--tracking-wide);
+}
+.settings-group button {
+  border: 1px solid transparent; border-radius: var(--radius-lg); background: none;
+  min-height: 42px; width: 100%; padding: 8px 11px; margin: 2px 0; text-align: left;
+  font: inherit; font-size: var(--text-md); color: var(--text-1); cursor: pointer;
+}
+.settings-group button span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.settings-group button svg, .settings-search svg { flex: none; color: var(--text-2); }
+.settings-group button:hover, .settings-back:hover, .settings-search button:hover { background: var(--bg-subtle); }
+.settings-group button[aria-current="page"] {
+  background: var(--brand-soft); border-color: var(--brand-border);
+  font-weight: var(--weight-semibold); color: var(--text-1);
+}
+.settings-group button[aria-current="page"] svg, .settings-result-group svg { color: var(--brand); }
+.settings-nav button:focus-visible, .settings-back:focus-visible, .settings-search:focus-within,
+.accounts-card :is(button, input):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset);
+}
+.settings-panels {
+  min-width: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding: 4px;
+  padding: 2px 9px 24px 6px; margin: -2px -9px 0 -6px;
+}
+.settings-panel, .settings-draft {
+  min-width: 0; display: flex; flex-direction: column; gap: 14px; overflow-wrap: anywhere;
+}
+.settings-entry { display: contents; }
+.settings-result-group {
+  font-size: var(--text-lg); font-weight: var(--weight-semibold); margin: 4px 0 0;
+}
+/* A card can render nothing if a bridge is missing. Only count visible results, not saved drafts. */
+.settings-panel:has(> .settings-result-group):not(:has(> .settings-entry > *, > .settings-draft:not([hidden]) > *)) {
+  display: none;
+}
+.settings-panel:not([hidden]):has(> .settings-entry > *, > .settings-draft:not([hidden]) > *) ~ .settings-panel .settings-result-group {
+  margin-top: 24px;
+}
+.settings-panel:not([hidden]):has(> .settings-entry > *, > .settings-draft:not([hidden]) > *) ~ .settings-empty {
+  display: none;
+}
+.settings-empty { overflow-wrap: anywhere; }
+/* The card head already has the model picker; the add tile is a slim row under the cards. */
+.settings-panel .ps-slider .es-model-btn { display: none; }
+.settings-panel .ps-add { grid-column: 1 / -1; }
+.settings-panel .ps-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.settings-panel .set-assistant-banner { flex-wrap: wrap; }
+.settings-panel .profile-card .seg-group { flex-wrap: wrap; }
+.settings-panel .profile-card > div { min-width: 0; }
+
+/* The accounts form can be narrower than the window when the category rail is open. */
+.settings-panel .accounts-card .s-card-head { flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.accounts-card :is(h3, p, ul) { margin: 0; }
+.accounts-card :is(.s-card-sub, .acc-id, .acc-hint, .acc-empty) { color: var(--text-2); font-size: var(--text-base); }
+.accounts-card .acc-tabs {
+  display: flex; gap: 3px; padding: 3px; flex-wrap: wrap; align-self: flex-start;
+  background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg);
+}
+.accounts-card [role="tab"] {
+  font: inherit; font-size: var(--text-md); padding: 5px 12px; color: var(--text-2);
+  border: none; border-radius: var(--radius-md); background: none; cursor: pointer;
+}
+.accounts-card [role="tab"][aria-selected="true"] {
+  color: var(--text-1); font-weight: var(--weight-semibold); background: var(--bg-surface); box-shadow: var(--shadow-sm);
+}
+.accounts-card .acc-list { padding: 0; list-style: none; }
+.accounts-card :is(.acc-row, .acc-actions, .acc-main, .acc-add, .acc-rename, .acc-confirm) {
+  display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: 6px 14px;
+}
+.accounts-card .acc-row { padding: 12px 0; border-top: 1px solid var(--border); }
+.accounts-card .acc-main { flex: 1 1 240px; gap: 4px 8px; }
+.accounts-card :is(.acc-hint, .acc-id, .acc-error) { flex-basis: 100%; }
+.accounts-card .acc-badge {
+  font-size: var(--text-sm); font-weight: var(--weight-semibold); padding: 2px 8px;
+  color: var(--ok-text); background: var(--ok-soft); border-radius: var(--radius-pill);
+}
+.accounts-card :is(.acc-add, .acc-rename) { align-items: end; width: 100%; }
+.accounts-card label { flex: 1 1 175px; min-width: 0; display: grid; gap: 4px; font-size: var(--text-base); }
+.accounts-card input {
+  font: inherit; min-width: 0; width: 100%; min-height: 34px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong); background: var(--bg-surface); padding: 6px 10px; color: var(--text-1);
+}
+.accounts-card button { min-height: 32px; }
+.accounts-card button:disabled { color: var(--text-3); cursor: default; }
+.accounts-card .acc-error, .accounts-card .acc-actions [data-testid^="account-remove-"],
+.accounts-card [data-testid^="account-remove-confirm-"] { color: var(--danger-text); }
+@media (max-width: 920px) {
+  .accounts-card :is(.acc-add, .acc-rename) label { flex-basis: 100%; }
+}
+
+[data-device="tablet"] .page-wrap.settings-shell { padding-inline: 16px; }
+[data-device="tablet"] .settings-columns { grid-template-columns: 174px minmax(0, 1fr); }
+/* Keep the inline pet's reserved space only when it is actually inside this window. */
+[data-device="phone"] .app[data-screen="settings"]:not(:has(.pet-inline-anchor)) .screen.active { padding-bottom: 0; }
+[data-device="phone"] .page-wrap.settings-shell { padding-bottom: 0; }
+[data-device="phone"] .settings-columns { grid-template-columns: minmax(0, 1fr); }
+[data-device="phone"] .settings-nav { padding: 8px; }
+[data-device="phone"] .settings-group button { min-height: 48px; font-size: var(--text-lg); }
+[data-device="phone"] .settings-toolbar { flex-wrap: wrap; gap: 8px; }
+[data-device="phone"] .settings-toolbar .page-title { flex: 1; }
+[data-device="phone"] .settings-search { flex: 1 0 100%; min-height: 42px; }
+[data-device="phone"] .settings-search input { font-size: 16px; }
+[data-device="phone"] .settings-search button, [data-device="phone"] .settings-back { width: 36px; height: 36px; }
+[data-device="phone"] .accounts-card button { min-height: 40px; }
+
+/* S424: Codex history choice in the partners card */
+.codex-history { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--bg-subtle); }
+.codex-history-title { font-size: 13px; font-weight: 600; }
+.codex-history-desc { font-size: 11.5px; line-height: 1.5; color: var(--text-2); }
+.codex-history .seg-group { justify-self: start; max-width: 100%; margin-top: 4px; flex-wrap: wrap; }
+.codex-history-error { font-size: 11.5px; color: var(--danger-text); }

@@ -1,0 +1,62 @@
+/* S372b. Keep the existing mobile tab's scroll area when the keyboard takes space. */
+.phone-hub .pt-board-panel {
+  position: static;
+  margin: 0;
+  color: inherit;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  overflow-wrap: anywhere;
+}
+.pt-board-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: sticky;
+  top: 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+.phone-hub .pt-board-panel[data-panel="drawer"] {
+  position: fixed;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) auto;
+  height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width: min(430px, 84vw);
+  padding: 0 16px 16px;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+.pt-board-panel::backdrop { background: rgb(15 15 30 / 28%); }
+.phone-hub .pt-room:is([data-board="side"],:has([data-inbox="side"])) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(292px, 26vw, 380px);
+  grid-template-rows: auto auto auto minmax(238px,1fr);
+  max-width: 1400px;
+}
+.pt-room:is([data-board="side"],:has([data-inbox="side"])) > :is(.pt-members,.pt-tabs-glass,.pt-inbox,.pt-pane,.pt-no-members) {
+  grid-column: 1;
+  min-width: 0;
+}
+.pt-room:is([data-board="side"],:has([data-inbox="side"])) > .pt-pane { grid-row: 4; }
+.pt-room:is([data-board="side"],:has([data-inbox="side"])) > .pt-inbox { max-height: 30dvh; }
+.phone-hub .pt-board-panel[data-panel="side"] {
+  grid-area: 1 / 2 / -1;
+  align-self: stretch;
+  padding: 0 14px 14px;
+}
+
+.pt-room .pt-inbox[data-inbox="side"] { display: contents; }
+.pt-room .pt-inbox[data-inbox="side"] > button {
+  grid-area: 3 / 1;
+  background: var(--brand-soft);
+  border-radius: var(--radius-lg);
+}
+.phone-hub .pt-inbox[data-inbox="tab"] > .pt-board-panel {
+  display: contents;
+  padding: 0;
+  border: none;
+}

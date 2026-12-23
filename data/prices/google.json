@@ -1,0 +1,400 @@
+{
+  "provider": "google",
+  "checked_at": "2026-12-20",
+  "notes": [
+    "官网 one.google.com/about/plans 按所在地区显示台湾区新台币价：Google AI Plus（2 TB）NT$330/月、Google AI Pro（5 TB）NT$650/月。Google AI Ultra（20 TB 起）在 one.google.com/about/google-ai-plans 页卡写「每月 NT$3,300 起」（Ultra 5x、20 TB），同页 Ultra 20x 为 NT$6,500/月；数字取自官网定价 feed（intl/ALL_TW/.../pricing_2026_11_16.json：PRICE_GEN_AI_ULTRA_100_MONTHLY=3300、PRICE_GEN_AI_ULTRA_200_MONTHLY=6500）。",
+    "台湾区 App Store 的 Google AI Plus 写的是 400 GB、NT$165/月，台湾官网 AI Plus 是 2 TB、NT$330/月，容量和价格都不同，照实各列、不合并。",
+    "基础方案 Google 100 GB 不是 AI 计划，未收入种子资料，仅备查：台湾官网 NT$65/月；App Store 台湾 NT$60/月、美国 $1.99/月、日本 ¥290/月。",
+    "Google Play 只显示每项价格区间（仅参考）：美国 $7.99 - $99.99、台湾 $149.00 - $3,410.00、日本 ￥110～￥80,000。",
+    "App Store 同名第二档页面没标周期（没写 Monthly/Annual）→ pending。",
+    "本档没有 Google API 单价（价格表当次只查了订阅价目）。",
+    "2026-12-20 复核官方定价 feed（one.google.com/intl/ALL_<CC>/about/feeds/pricing_2026_11_16.json）逐档月费：US AI Plus $4.99、AI Pro $19.99、Ultra 5x $99.99、Ultra 20x $199.99；JP ¥725／¥2,900／¥14,500／¥32,000；TW NT$165／NT$650／NT$3,300／NT$6,500。",
+    "2026-12-20 S288：Google AI Plus / AI Pro / AI Ultra 的 USD、JPY 合并列已拆成各方案独立列并补 ok（方案名沿用同档既有 ok 列）：Google AI Plus (2 TB) US$4.99／¥725、Google AI Pro (5 TB) US$19.99／¥2,900、Google AI Ultra（20 TB 起，Ultra 5x）US$99.99／¥14,500、Google AI Ultra (30 TB，Ultra 20x) US$199.99／¥32,000；来源官方定价 feed（ALL_US／ALL_JP，pricing_2026_11_16.json）。",
+    "2026-12-20 复核 Google Play 价格区间：TW $31.00 - $16,000.00、US $0.99 - $499.99、JP ￥110～￥80,000；App Store 同名第二档：AI Pro (5 TB) TW NT$6,500、AI Plus (400 GB) TW NT$1,650、JP ¥7,200，页面仍没标周期。",
+    "2026-12-20 S297 复查：7 笔 pending 逐笔回官方来源再查一轮，仍没有符合地区／币种／周期的官方数字，全部维持 pending（详见各笔 note）。"
+  ],
+  "items": [
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (2 TB)",
+      "currency": "TWD",
+      "monthly": 330,
+      "channel": "web",
+      "source": "https://one.google.com/about/plans",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)",
+      "currency": "TWD",
+      "monthly": 650,
+      "channel": "web",
+      "source": "https://one.google.com/about/plans",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra（20 TB 起）",
+      "currency": "TWD",
+      "monthly": 3300,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_TW/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官网 one.google.com/about/google-ai-plans 的 Ultra 页卡写「每月 NT$3,300 起」（Ultra 5x、20 TB，PRICE_GEN_AI_ULTRA_100_MONTHLY）；同页 Ultra 20x 为 NT$6,500/月（ULTRA_200）"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (2 TB)",
+      "currency": "USD",
+      "monthly": 4.99,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_US/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_US）AI Plus 月费 $4.99；官网按所在地区只显示台币价"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)",
+      "currency": "USD",
+      "monthly": 19.99,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_US/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_US）AI Pro 月费 $19.99；官网按所在地区只显示台币价"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra（20 TB 起）",
+      "currency": "USD",
+      "monthly": 99.99,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_US/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_US）Ultra 5x（20 TB）月费 $99.99；同 feed Ultra 20x（30 TB）为 $199.99"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra (30 TB)",
+      "currency": "USD",
+      "monthly": 199.99,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_US/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_US）Ultra 20x（30 TB）月费 $199.99；方案名沿用既有 App Store 列 Google AI Ultra (30 TB)"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (2 TB)",
+      "currency": "JPY",
+      "monthly": 725,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_JP/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_JP）AI Plus 月费 ¥725；官网按所在地区只显示台币价"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)",
+      "currency": "JPY",
+      "monthly": 2900,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_JP/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_JP）AI Pro 月费 ¥2,900；官网按所在地区只显示台币价"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra（20 TB 起）",
+      "currency": "JPY",
+      "monthly": 14500,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_JP/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_JP）Ultra 5x（20 TB）月费 ¥14,500；同 feed Ultra 20x（30 TB）为 ¥32,000"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra (30 TB)",
+      "currency": "JPY",
+      "monthly": 32000,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_JP/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官方定价 feed（ALL_JP）Ultra 20x（30 TB）月费 ¥32,000；方案名沿用既有 App Store 列 Google AI Ultra (30 TB)"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)",
+      "currency": "TWD",
+      "monthly": 650,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)（同名第二档）",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：App Store 页面仍同名两笔 $650.00／$6,500.00、第二档没标周期；官方 Google One 定价 feed（ALL_TW）只有 *_MONTHLY 月费（AI Pro NT$650），$6,500 对不上任何官方月付价 → 无法确认周期，维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (400 GB)",
+      "currency": "TWD",
+      "monthly": 165,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (400 GB)（同名第二档）",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：App Store 页面仍同名两笔 $165.00／$1,650.00、第二档没标周期；官方 Google One 定价 feed（ALL_TW）只有 *_MONTHLY 月费（AI Plus NT$165），$1,650 对不上任何官方月付价 → 无法确认周期，维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)",
+      "currency": "USD",
+      "monthly": 19.99,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (400 GB)",
+      "currency": "USD",
+      "monthly": 4.99,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra (30 TB)",
+      "currency": "USD",
+      "monthly": 199.99,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Pro (5 TB)",
+      "currency": "JPY",
+      "monthly": 2900,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (400 GB)",
+      "currency": "JPY",
+      "monthly": 720,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Plus (400 GB)（同名第二档）",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：App Store 页面仍同名两笔 ¥720／¥7,200、第二档没标周期；官方 Google One 定价 feed（ALL_JP）只有 *_MONTHLY 月费（AI Plus ¥725），¥7,200 对不上任何官方月付价 → 无法确认周期，维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "Google AI Ultra (30 TB)",
+      "currency": "JPY",
+      "monthly": 32000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6477489729",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "AI Plus / AI Pro / AI Ultra 各档",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（NT$31.00 - NT$16,000.00），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "AI Plus / AI Pro / AI Ultra 各档",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（$0.99 - $499.99 per item），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "AI Plus / AI Pro / AI Ultra 各档",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（¥110 - ¥80,000／アイテム），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "subscription",
+      "plan": "全部档位",
+      "currency": "CNY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://one.google.com/intl/ALL_CN/about/feeds/pricing_2026_11_16.json",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官方 Google One 定价 feed（ALL_CN）回 COUNTRY_CODE UNKNOWN／CURRENCY USD（沿用美元价，如 AI Plus 4.99、AI Pro 19.99、Ultra 99.99／199.99），没有人民币价；App Store 中国区查无 Gemini App → 维持 pending"
+    },
+    {
+      "provider": "google",
+      "kind": "api",
+      "model": "gemini-4-neon",
+      "aliases": [
+        "gemini-4-neon-medium",
+        "gemini-4-neon-high"
+      ],
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "Gemini 4 Neon 标准付费档（Standard paid tier）：输入 $3、输出 $15、上下文缓存 $0.15；Batch/Flex 半价、Priority 1.8 倍价未计入。界面的 medium/high 为同一模型的思考档位，对应此官方型号。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.15,
+          "input_cache_miss": 3,
+          "output": 15
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "kind": "api",
+      "model": "gemini-4-carbon",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "Gemini 4 Carbon 标准付费档（Gemini 4 世代最高阶）：输入 $4、输出 $20、上下文缓存 $0.20；Batch/Flex 半价、Priority 1.8 倍价未计入。此世代官方没有叫 gemini-4-pro/flash 的型号：Carbon 为最高阶、Neon 中档、Hydrogen 高效档。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.2,
+          "input_cache_miss": 4,
+          "output": 20
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "kind": "api",
+      "model": "gemini-4-hydrogen",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "Gemini 4 Hydrogen 标准付费档（Gemini 4 世代高效档）：输入 $1.50、输出 $7.50、上下文缓存 $0.075；Batch/Flex 半价、Priority 1.8 倍价未计入。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.075,
+          "input_cache_miss": 1.5,
+          "output": 7.5
+        }
+      ]
+    }
+  ]
+}

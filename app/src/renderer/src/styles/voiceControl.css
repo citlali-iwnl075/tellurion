@@ -1,0 +1,22 @@
+/* S466: push-to-talk status in the command bar, and the voice approval in the main window */
+.cmdbar-input[readonly] { color: var(--text-1); border-color: transparent; }
+.cmdbar-status { display: flex; align-items: center; gap: 8px; }
+.cmdbar-status > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cmdbar-status.wrap { white-space: normal; line-height: 1.4; }
+.cmdbar-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+.cmdbar-dot[data-phase="recording"] { background: var(--danger); animation: cmdbar-breathe 1.4s ease-in-out infinite; }
+@keyframes cmdbar-breathe { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .cmdbar-dot { animation: none !important; } }
+:root[data-motion="reduce"] .cmdbar-dot { animation: none !important; }
+.voice-approval.modal { display: grid; gap: 12px; }
+.voice-approval > .pill { justify-self: start; align-self: flex-start; }
+.voice-approval :is(.modal-title, .voice-summary, .voice-text) { margin: 0; }
+.voice-approval .modal-actions { justify-self: stretch; }
+.voice-summary { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.voice-label { font-size: var(--text-base); color: var(--text-2); }
+.voice-text {
+  justify-self: stretch; max-height: 12em; overflow: auto; padding: 10px 12px; border-radius: 12px;
+  background: var(--bg-subtle); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.voice-outcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.dc-hold { margin: 0; flex-basis: 100%; }

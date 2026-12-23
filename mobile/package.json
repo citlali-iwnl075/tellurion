@@ -1,0 +1,17 @@
+{
+  "name": "tellurion-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Phone and tablet shell for Tellurion: the shared React page bundled inside the app",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/ios": "^8.6.0"
+  }
+}

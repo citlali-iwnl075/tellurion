@@ -1,0 +1,372 @@
+{
+  "provider": "minimax",
+  "checked_at": "2026-12-20",
+  "notes": [
+    "M Plan 分四档：Go、Explore、Build、Scale；官方文档只列 Go / Explore / Build 的月缴原价；2026-12-20 从官网 M Plan 页调用的官方价格接口（/public/api/openplatform/charge/combo/products?cycle_type=1&resource_package_type=7&biz_line=2）查到 Scale 月缴原价：CNY 1299、USD 200。TWD / JPY 没有官方价 → pending。",
+    "2026-10-14 结束的「首月五折」活动已过期，表内是原价；年缴价、Token Plan 价当次没查。",
+    "海螺AI 会员价来自 App Store 中国大陆区（App id6742046771，卖家上海极智无界科技有限公司）；其他区待核。",
+    "API 价目对照：输入（缓存未命中）→ input_cache_miss；缓存读取 → input_cache_hit；输出 → output。单位：每百万 tokens。",
+    "API 没有峰谷时段，window 一律 all。",
+    "2026-12-20 复核 Google Play：海螺AI（ai.hailuo.video）TW／US／JP 都有上架，只显示每项价格区间（TW $33.00 - $29,100.00、US $0.99 - $854.40、JP ￥170～￥147,300）；App Store TW／US／JP 查无海螺AI。",
+    "2026-12-20 S297 复查：8 笔 pending 逐笔回官方来源再查一轮，仍没有符合地区／币种／周期的官方数字，全部维持 pending（详见各笔 note）。"
+  ],
+  "items": [
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Go",
+      "currency": "CNY",
+      "monthly": 49,
+      "channel": "web",
+      "source": "https://platform.minimaxi.com/docs/m-plan/monthly-offer",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "月缴原价（首月五折活动 2026-10-14 已结束）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Explore",
+      "currency": "CNY",
+      "monthly": 119,
+      "channel": "web",
+      "source": "https://platform.minimaxi.com/docs/m-plan/monthly-offer",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "月缴原价（首月五折活动 2026-10-14 已结束）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Build",
+      "currency": "CNY",
+      "monthly": 469,
+      "channel": "web",
+      "source": "https://platform.minimaxi.com/docs/m-plan/monthly-offer",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "月缴原价（首月五折活动 2026-10-14 已结束）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Scale",
+      "currency": "CNY",
+      "monthly": 1299,
+      "channel": "web",
+      "source": "https://www.minimax.cn/public/api/openplatform/charge/combo/products?cycle_type=1&resource_package_type=7&biz_line=2",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官网 M Plan 页（www.minimaxi.com/m-plan）调用的官方价格接口回传 M Plan Scale 月缴原价 price_tag=1299（cycle_type=1、resource_package_type=7）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Go",
+      "currency": "USD",
+      "monthly": 22,
+      "channel": "web",
+      "source": "https://platform.minimax.io/docs/m-plan/monthly-offer",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "月缴原价（首月五折活动 2026-10-14 已结束）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Explore",
+      "currency": "USD",
+      "monthly": 55,
+      "channel": "web",
+      "source": "https://platform.minimax.io/docs/m-plan/monthly-offer",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "月缴原价（首月五折活动 2026-10-14 已结束）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Build",
+      "currency": "USD",
+      "monthly": 132,
+      "channel": "web",
+      "source": "https://platform.minimax.io/docs/m-plan/monthly-offer",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "月缴原价（首月五折活动 2026-10-14 已结束）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan Scale",
+      "currency": "USD",
+      "monthly": 200,
+      "channel": "web",
+      "source": "https://platform.minimax.io/public/api/openplatform/charge/combo/products?cycle_type=1&resource_package_type=7&biz_line=2",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly",
+      "note": "官网 M Plan 页（www.minimax.io/m-plan）调用的官方价格接口回传 M Plan Scale 月缴原价 price_tag=200（cycle_type=1、resource_package_type=7）"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan 全部档位",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://www.minimax.io/m-plan",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官方 M Plan 页面（www.minimaxi.com/m-plan 人民币、www.minimax.io/m-plan 美元）与官方价格接口（www.minimax.cn CNY、platform.minimax.io USD）仍只有 CNY／USD 两套价，没有 TWD 档 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "M Plan 全部档位",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://www.minimax.io/m-plan",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官方 M Plan 页面（www.minimaxi.com/m-plan 人民币、www.minimax.io/m-plan 美元）与官方价格接口（www.minimax.cn CNY、platform.minimax.io USD）仍只有 CNY／USD 两套价，没有 JPY 档 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 基础会员",
+      "currency": "CNY",
+      "monthly": 65,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/cn/app/id6742046771",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 标准会员",
+      "currency": "CNY",
+      "monthly": 243,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/cn/app/id6742046771",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 尊享会员",
+      "currency": "CNY",
+      "monthly": 1399,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/cn/app/id6742046771",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 基础会员 年缴",
+      "currency": "CNY",
+      "monthly": 51.58,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/cn/app/id6742046771",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "annual",
+      "note": "年缴 ¥619/年，折合 ¥51.58/月"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 会员（各档）",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://hailuoai.video/",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网 hailuoai.video 的 iOS 连结 apps.apple.com/us/app/hailuo-video/id6741675037 在 TW／US／JP App Store 均 404；Apple 官方 Search API 在 TW／US／JP 搜 hailuo／海螺／minimax 只有第三方开发者 App（非 MiniMax 官方），没有官方海螺AI／Hailuo 上架；官方只查到中国区 id6742046771 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 会员（各档）",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://hailuoai.video/",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网 hailuoai.video 的 iOS 连结 apps.apple.com/us/app/hailuo-video/id6741675037 在 TW／US／JP App Store 均 404；Apple 官方 Search API 在 TW／US／JP 搜 hailuo／海螺／minimax 只有第三方开发者 App（非 MiniMax 官方），没有官方海螺AI／Hailuo 上架；官方只查到中国区 id6742046771 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 会员（各档）",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "app_store",
+      "source": "https://hailuoai.video/",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官网 hailuoai.video 的 iOS 连结 apps.apple.com/us/app/hailuo-video/id6741675037 在 TW／US／JP App Store 均 404；Apple 官方 Search API 在 TW／US／JP 搜 hailuo／海螺／minimax 只有第三方开发者 App（非 MiniMax 官方），没有官方海螺AI／Hailuo 上架；官方只查到中国区 id6742046771 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 会员 / M Plan（Google Play）",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=ai.hailuo.video&hl=zh_TW&gl=TW",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "Google Play 有上架（ai.hailuo.video），2026-12-20 复查仍只显示每项价格区间（TW $33.00 - $29,100.00），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 会员 / M Plan（Google Play）",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=ai.hailuo.video&hl=en&gl=US",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "Google Play 有上架（ai.hailuo.video），2026-12-20 复查仍只显示每项价格区间（US $0.99 - $854.40），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "subscription",
+      "plan": "海螺AI 会员 / M Plan（Google Play）",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=ai.hailuo.video&hl=ja&gl=JP",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "Google Play 有上架（ai.hailuo.video），2026-12-20 复查仍只显示每项价格区间（JP ￥170～￥147,300），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "minimax",
+      "kind": "api",
+      "model": "MiniMax-M4",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.minimaxi.com/docs/pricing/overview",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.3,
+          "input_cache_miss": 5,
+          "output": 20
+        }
+      ]
+    },
+    {
+      "provider": "minimax",
+      "kind": "api",
+      "model": "MiniMax-M4-Highspeed",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.minimaxi.com/docs/pricing/overview",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.6,
+          "input_cache_miss": 10,
+          "output": 40
+        }
+      ]
+    },
+    {
+      "provider": "minimax",
+      "kind": "api",
+      "model": "MiniMax-M3.1-Flash",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.minimaxi.com/docs/pricing/overview",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.1,
+          "input_cache_miss": 1,
+          "output": 4
+        }
+      ]
+    },
+    {
+      "provider": "minimax",
+      "kind": "api",
+      "model": "MiniMax-M4",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.minimax.io/docs/pricing/overview",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.05,
+          "input_cache_miss": 0.8,
+          "output": 3.1
+        }
+      ]
+    },
+    {
+      "provider": "minimax",
+      "kind": "api",
+      "model": "MiniMax-M4-Highspeed",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.minimax.io/docs/pricing/overview",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.1,
+          "input_cache_miss": 1.6,
+          "output": 6.2
+        }
+      ]
+    },
+    {
+      "provider": "minimax",
+      "kind": "api",
+      "model": "MiniMax-M3.1-Flash",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.minimax.io/docs/pricing/overview",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.015,
+          "input_cache_miss": 0.15,
+          "output": 0.6
+        }
+      ]
+    }
+  ]
+}

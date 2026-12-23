@@ -1,0 +1,13 @@
+.sp-archives { padding: 12px 16px; overflow-y: auto; font-size: 13px; color: var(--text-2); }
+.sp-archives summary { cursor: pointer; }
+.sp-archives button { display: block; width: 100%; text-align: start; color: var(--text-1); background: transparent;
+  border: 0; border-radius: 8px; padding: 9px; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.sp-archives button:is(:hover, :focus-visible) { background: var(--bg-subtle); }
+.sp-archive header { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.sp-archive header > div { min-width: 0; flex: 1; }
+.sp-archive strong { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-archive small { display: block; font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
+.sp-archive li { padding: 10px 12px; border-radius: 10px; }
+.sp-archive li[aria-current] { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.sp-archive li p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-archive .sp-more { flex-wrap: wrap; }

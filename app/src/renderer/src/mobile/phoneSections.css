@@ -1,0 +1,49 @@
+/* S453: read-only lists inside the room panel (tab on a phone, drawer or side column on a tablet). */
+.phone-hub .ps-panel p { max-width: none; margin: 0; }
+.phone-hub .ps-list { list-style: none; margin: 0; padding: 0; }
+.phone-hub .ps-list > .ps-row { display: block; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--border); }
+.phone-hub .ps-list > .ps-row:first-child { border-top: 0; }
+.phone-hub .ps-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  width: 100%;
+  min-height: 48px;
+  align-content: center;
+  padding: 10px 2px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  text-align: start;
+}
+.phone-hub button.ps-head:active { background: var(--brand-soft); }
+.phone-hub button.ps-head:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.ps-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+.ps-title b { min-width: 0; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.ps-head[aria-expanded="false"] .ps-title b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.phone-hub .ps-tag { flex: none; font-size: .8125em; color: var(--text-2); }
+.phone-hub .ps-tag[data-status="in_progress"] { color: var(--brand-hover); }
+.ps-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: .8125em; color: var(--text-2); }
+.ps-meta bdi { min-width: 0; overflow-wrap: anywhere; }
+.ps-body { display: grid; gap: 8px; padding: 0 2px 14px; }
+.phone-hub :is(.ps-body, .ps-note) p { font-size: .9375em; line-height: 1.6; color: var(--text-1); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.ps-body h4, .ps-usage h3 { margin: 0; font-size: .8125em; font-weight: 600; color: var(--text-2); }
+.phone-hub .ps-names { margin: 0; padding: 0; list-style: none; }
+.phone-hub .ps-names li { display: block; padding: 3px 0; border: 0; font-size: .9375em; overflow-wrap: anywhere; }
+.phone-hub .ps-list > .ps-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 2px; }
+.ps-usage + .ps-usage { margin-top: 18px; }
+.phone-hub .ps-list > .ps-use { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px 2px; }
+.ps-use .ps-title small { flex: none; max-width: 55%; overflow-wrap: anywhere; color: var(--text-2); }
+.ps-use dl { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: .875em; }
+.ps-use dl div { display: flex; gap: 6px; }
+.ps-use dt { color: var(--text-2); }
+.ps-use dd { margin: 0; font-variant-numeric: tabular-nums; }
+/* On the board the partner controls come first; keep the tasks apart from them. */
+.pt-board-panel > .phone-actions + .ps-panel { margin-top: 6px; border-top: 1px solid var(--border); }

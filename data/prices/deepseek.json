@@ -1,0 +1,145 @@
+{
+  "provider": "deepseek",
+  "checked_at": "2026-12-17",
+  "notes": [
+    "DeepSeek 只有 API token 单价，没有订阅制。单位：每百万 tokens（per_1m_tokens）。",
+    "中文页是人民币价，英文页是美元价。",
+    "高峰时段：tz Asia/Shanghai，ranges 09:00-12:00、14:00-18:00；只限周一至周五（不含中国法定节假日）→ weekdays_only = true；其余时段为低谷（offpeak）。",
+    "2026-12-17 计价说明：DeepSeek 价格照 research/pricing-draft.md 这张表用（deepseek-flash 取 0.02/1/4 与 0.04/2/8 这组；另一份 2026-08-17 生效的定价图数字不同，之后价格表可更新）。",
+    "prices 里 window：offpeak = 低谷（原称空闲）、peak = 高峰。"
+  ],
+  "items": [
+    {
+      "provider": "deepseek",
+      "kind": "api",
+      "model": "deepseek-flash",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "checked_at": "2026-12-17",
+      "status": "ok",
+      "peak_hours": {
+        "tz": "Asia/Shanghai",
+        "ranges": [
+          "09:00-12:00",
+          "14:00-18:00"
+        ]
+      },
+      "weekdays_only": true,
+      "note": "高峰＝北京时间周一至周五（不含中国法定节假日）的 peak_hours 时段，其余为低谷（offpeak）",
+      "prices": [
+        {
+          "window": "offpeak",
+          "input_cache_hit": 0.02,
+          "input_cache_miss": 1,
+          "output": 4
+        },
+        {
+          "window": "peak",
+          "input_cache_hit": 0.04,
+          "input_cache_miss": 2,
+          "output": 8
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "kind": "api",
+      "model": "deepseek-v4-pro",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "checked_at": "2026-12-17",
+      "status": "ok",
+      "peak_hours": {
+        "tz": "Asia/Shanghai",
+        "ranges": [
+          "09:00-12:00",
+          "14:00-18:00"
+        ]
+      },
+      "weekdays_only": true,
+      "note": "高峰＝北京时间周一至周五（不含中国法定节假日）的 peak_hours 时段，其余为低谷（offpeak）",
+      "prices": [
+        {
+          "window": "offpeak",
+          "input_cache_hit": 0.15,
+          "input_cache_miss": 4.5,
+          "output": 13.5
+        },
+        {
+          "window": "peak",
+          "input_cache_hit": 0.3,
+          "input_cache_miss": 9,
+          "output": 27
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "kind": "api",
+      "model": "deepseek-flash",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "checked_at": "2026-12-17",
+      "status": "ok",
+      "peak_hours": {
+        "tz": "Asia/Shanghai",
+        "ranges": [
+          "09:00-12:00",
+          "14:00-18:00"
+        ]
+      },
+      "weekdays_only": true,
+      "note": "高峰＝北京时间周一至周五（不含中国法定节假日）的 peak_hours 时段，其余为低谷（offpeak）",
+      "prices": [
+        {
+          "window": "offpeak",
+          "input_cache_hit": 0.003,
+          "input_cache_miss": 0.15,
+          "output": 0.6
+        },
+        {
+          "window": "peak",
+          "input_cache_hit": 0.006,
+          "input_cache_miss": 0.3,
+          "output": 1.2
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "kind": "api",
+      "model": "deepseek-v4-pro",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "checked_at": "2026-12-17",
+      "status": "ok",
+      "peak_hours": {
+        "tz": "Asia/Shanghai",
+        "ranges": [
+          "09:00-12:00",
+          "14:00-18:00"
+        ]
+      },
+      "weekdays_only": true,
+      "note": "高峰＝北京时间周一至周五（不含中国法定节假日）的 peak_hours 时段，其余为低谷（offpeak）",
+      "prices": [
+        {
+          "window": "offpeak",
+          "input_cache_hit": 0.022,
+          "input_cache_miss": 0.66,
+          "output": 1.98
+        },
+        {
+          "window": "peak",
+          "input_cache_hit": 0.044,
+          "input_cache_miss": 1.32,
+          "output": 3.96
+        }
+      ]
+    }
+  ]
+}

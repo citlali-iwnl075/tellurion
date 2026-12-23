@@ -1,0 +1,14 @@
+/* S366 / S385: which glass panels bend their backdrop.
+   Panels that float (tab bars, composer, dialogs) carry a rim cut to their own size: see
+   lib/fluid/panels.ts and the ::before layer in fluid.css. The goal handle and card still use the shared
+   filter (#tl-refract). Cards in the page keep plain frost: an outer shadow on the filtered
+   element shifts the map (they never bent where they should), and re-running a filter per card
+   while scrolling stutters (S380).
+   Only where lib/refraction.ts set data-refract="on" (Chromium), only with glass on, and never
+   with reduced motion (system or the in-app switch). */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-glass="on"][data-refract="on"]:not([data-motion="reduce"]) :is(.goal-handle, .goal-card) {
+    -webkit-backdrop-filter: url(#tl-refract) blur(var(--glass-blur-thick)) saturate(150%);
+    backdrop-filter: url(#tl-refract) blur(var(--glass-blur-thick)) saturate(150%);
+  }
+}

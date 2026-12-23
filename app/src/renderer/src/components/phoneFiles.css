@@ -1,0 +1,11 @@
+.dp-file-list { flex-basis: 100%; min-width: 0; }
+.dp-file-list summary { cursor: pointer; font-weight: 600; color: var(--text-1); padding: 6px 0; }
+.dp-file-list .dp-file-team { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); }
+.dp-file-team > span { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.dp-file-team > small { overflow-wrap: anywhere; flex-basis: 100%; color: var(--text-2); }
+.dp-file-team code { color: var(--text-3); }
+
+.dp-phone .dp-full { margin-inline-start: auto; }
+.dp-phone .dp-full-hint { flex-basis: 100%; margin: 0; }
+.dp-phone .dp-full-hint b { color: var(--text-1); margin-inline-end: 6px; }
+.dp-some .dp-file-list { margin-inline-start: 12px; }

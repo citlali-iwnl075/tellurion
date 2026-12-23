@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "publicKey": "046f206eab08248239feb8bd4f18196efeb486eaae750908affa8f0c773a4eda8eb3a60a7ccebf7a79bde7834fa78579510e42efc9f864db4ddfc374109469edda",
+  "fingerprint": "7beac0cd342711433b75832a7a5027b3506fcbd57a51c9d712600089db1bde1c",
+  "pair": {
+    "inviteId": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "platform": "android",
+    "name": "小鲸鱼的手机",
+    "message": "Tellurion/pair/v1\n0f8fad5b-d9cb-469f-a165-70867728950e\n046f206eab08248239feb8bd4f18196efeb486eaae750908affa8f0c773a4eda8eb3a60a7ccebf7a79bde7834fa78579510e42efc9f864db4ddfc374109469edda\nandroid\n小鲸鱼的手机",
+    "signature": "650d158c0a42289870db53a037cec20b25ad3cb28d30a69677931f2e3fd6847a86d2d69cb7e567777f3643ea88484fb934981e0698539ebea330d34c707f6755"
+  },
+  "prove": {
+    "deviceId": "device-0f8fad5b-d9cb-469f-a165-70867728950e",
+    "generation": 3,
+    "nonce": "7a3c9e1b5d2f4068a1c3e5d7f9024b6c8e0a2c4e6f8b1d3f5a7c9e0b2d4f6a8c",
+    "message": "Tellurion/prove/v1\ndevice-0f8fad5b-d9cb-469f-a165-70867728950e\n3\n7a3c9e1b5d2f4068a1c3e5d7f9024b6c8e0a2c4e6f8b1d3f5a7c9e0b2d4f6a8c",
+    "signature": "6c07566f63775f3452284f6b982603f974c0a36431c774fa21a0b69a97e8ef59255f6aae16edd67ee241f15240a2eebb2f70c521c2fc30a3a098979996630de0"
+  }
+}

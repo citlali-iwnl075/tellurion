@@ -1,0 +1,212 @@
+name: Build mobile apps
+
+# Runs when a mobile version tag (mobile-v0.1.0, ...) is pushed, or by hand from the Actions tab.
+# Ordinary pushes don't trigger it, so build minutes are only spent when a build is wanted.
+on:
+  push:
+    tags: ['mobile-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Mobile shell tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            mobile/package-lock.json
+      # The mobile build bundles app/src/renderer with the vite already installed in app/node_modules.
+      # Electron's own binary is not needed here.
+      - name: Install app packages (without Electron binary)
+        working-directory: app
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci
+      - name: Install mobile packages
+        working-directory: mobile
+        run: npm ci
+      - name: Test (builds www/ and checks config + asset paths)
+        working-directory: mobile
+        run: npm test
+
+  android:
+    name: Android APK
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            mobile/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install app packages (without Electron binary)
+        working-directory: app
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci
+      - name: Install mobile packages
+        working-directory: mobile
+        run: npm ci
+      - name: Build the shared page into mobile/www
+        working-directory: mobile
+        run: npm run build
+      # The native project is generated fresh each time from capacitor.config.json.
+      - name: Add the Android project
+        working-directory: mobile
+        run: |
+          npx cap add android
+          node scripts/install-phone.mjs android
+      # Every build gets its own version: <major>.<minor> from package.json, then the Actions run number
+      # (0.1.5, 0.1.6, ...). Android only installs over the old copy as an update when versionCode goes up.
+      - name: Version from the build number
+        working-directory: mobile
+        run: |
+          BASE=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
+          echo "APP_VERSION=$BASE.${{ github.run_number }}" >> "$GITHUB_ENV"
+      - name: Put the version into the APK
+        working-directory: mobile
+        run: |
+          sed -i -E "s/versionCode [0-9]+/versionCode $((1000 + ${{ github.run_number }}))/; s/versionName \"[^\"]*\"/versionName \"$APP_VERSION\"/" android/app/build.gradle
+          grep -q "versionCode $((1000 + ${{ github.run_number }}))" android/app/build.gradle
+          grep -q "versionName \"$APP_VERSION\"" android/app/build.gradle
+      # Launcher icon (legacy, round and adaptive) and splash from assets/ (made by scripts/make-icons.mjs).
+      - name: App icon and splash
+        working-directory: mobile
+        run: |
+          npx --yes @capacitor/assets@4.0.0 generate --android \
+            --iconBackgroundColor '#FAF9F6' --iconBackgroundColorDark '#FAF9F6' \
+            --splashBackgroundColor '#FAF9F6' --splashBackgroundColorDark '#141416'
+          ls android/app/src/main/res/mipmap-xxxhdpi/
+      # The same signing key every build, so a new version installs over the old one and keeps
+      # the user's settings. The key lives in a repository secret, never in the code.
+      # Handed to Gradle explicitly: copying it to ~/.android was silently ignored (each build made its own
+      # throwaway key, so every update clashed with the installed app). The check below fails the build if the
+      # APK is not signed with this key.
+      - name: Use the app's own signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p "$RUNNER_TEMP/signing" && echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/signing/app.keystore"
+            echo "APP_KEYSTORE=$RUNNER_TEMP/signing/app.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_DEBUG_KEYSTORE_B64 is not set; this APK uses a throwaway key and cannot update an installed copy."
+          fi
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          if [ -n "$APP_KEYSTORE" ]; then
+            ./gradlew assembleDebug --no-daemon \
+              -Pandroid.injected.signing.store.file="$APP_KEYSTORE" \
+              -Pandroid.injected.signing.store.password=android \
+              -Pandroid.injected.signing.key.alias=androiddebugkey \
+              -Pandroid.injected.signing.key.password=android
+          else
+            ./gradlew assembleDebug --no-daemon
+          fi
+      - name: Verify packaged launcher icons and splash
+        working-directory: mobile
+        run: python3 scripts/check-apk-brand.py android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Check the APK is signed with the app's key
+        if: env.APP_KEYSTORE != ''
+        run: |
+          want=$(keytool -list -v -keystore "$APP_KEYSTORE" -storepass android -alias androiddebugkey \
+            | grep -m1 'SHA256:' | sed 's/.*SHA256: *//' | tr -d ':' | tr 'A-F' 'a-f')
+          signer="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          got=$("$signer" verify --print-certs mobile/android/app/build/outputs/apk/debug/app-debug.apk \
+            | grep -m1 'SHA-256 digest' | sed 's/.*: *//')
+          echo "key $want"
+          echo "apk $got"
+          [ -n "$want" ] && [ "$want" = "$got" ]
+      - run: cp mobile/android/app/build/outputs/apk/debug/app-debug.apk "Tellurion-android-$APP_VERSION.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Tellurion-android
+          path: Tellurion-android-*.apk
+          if-no-files-found: error
+
+  ios:
+    name: iPad / iPhone IPA (unsigned)
+    needs: test
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            mobile/package-lock.json
+      - name: Install app packages (without Electron binary)
+        working-directory: app
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm ci
+      - name: Install mobile packages
+        working-directory: mobile
+        run: npm ci
+      - name: Build the shared page into mobile/www
+        working-directory: mobile
+        run: npm run build
+      - name: Add the iOS project
+        working-directory: mobile
+        run: |
+          npx cap add ios
+          node scripts/install-phone.mjs ios
+      # Every build gets its own version: <major>.<minor> from package.json, then the Actions run number
+      # (0.1.5, 0.1.6, ...).
+      - name: Version from the build number
+        working-directory: mobile
+        run: |
+          BASE=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
+          echo "APP_VERSION=$BASE.${{ github.run_number }}" >> "$GITHUB_ENV"
+      - name: App icon and splash
+        working-directory: mobile
+        run: |
+          npx --yes @capacitor/assets@4.0.0 generate --ios \
+            --iconBackgroundColor '#FAF9F6' --iconBackgroundColorDark '#FAF9F6' \
+            --splashBackgroundColor '#FAF9F6' --splashBackgroundColorDark '#141416'
+          ls ios/App/App/Assets.xcassets/AppIcon.appiconset/
+      - name: Local network prompt for pinned HTTPS over Tailscale
+        run: |
+          PLIST=mobile/ios/App/App/Info.plist
+          plutil -insert NSLocalNetworkUsageDescription -string "通过 Tailscale 私网查看已配对电脑的团队任务进度" "$PLIST"
+          plutil -lint "$PLIST"
+      - name: Build without code signing
+        working-directory: mobile/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            MARKETING_VERSION="$APP_VERSION" CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      # An .ipa is a zip with the app inside a Payload folder. It is unsigned:
+      # sign it with your own Apple ID when installing (for example with Sideloadly).
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/App.app" Payload/
+          plutil -p Payload/App.app/Info.plist | grep -E 'CFBundle(ShortVersionString|Version)"'
+          zip -qry "Tellurion-ios-$APP_VERSION-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Tellurion-ios
+          path: Tellurion-ios-*-unsigned.ipa
+          if-no-files-found: error

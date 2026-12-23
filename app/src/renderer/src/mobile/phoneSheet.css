@@ -1,0 +1,34 @@
+/* S478: bottom sheet (switch team, send to). */
+.phone-hub .pt-sheet {
+  position: fixed; inset: auto 0 0; width: 100%; max-width: 560px; max-height: min(78dvh, 720px); margin: 0 auto; box-sizing: border-box;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom)); border: 0; border-radius: 26px 26px 0 0; overflow: hidden;
+  color: var(--text-1); background: var(--bg-surface); box-shadow: 0 -12px 40px -16px rgb(10 10 14 / 35%); transition: translate .34s cubic-bezier(.22, 1.12, .36, 1);
+}
+.phone-hub .pt-sheet[open] { display: flex; flex-direction: column; }
+.pt-sheet[data-drag] { transition: none; }
+.pt-sheet::backdrop { background: rgb(10 10 14 / 38%); }
+.pt-sheet-head { flex: none; padding: 10px 8px 8px; touch-action: none; }
+.pt-sheet-head i { display: block; width: 38px; height: 5px; margin: 0 auto 12px; border-radius: 3px; background: var(--border-strong); }
+.phone-hub .pt-sheet-head h2 { margin: 0; font-size: 1.15em; font-weight: 700; text-align: start; color: var(--text-1); }
+.phone-hub .pt-sheet .pt-find { flex: none; margin: 0 0 6px; padding: 0 14px; min-height: 44px; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 14px; background: var(--bg-subtle); }
+.phone-hub .pt-sheet .pt-find input { flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text-1); font: inherit; }
+.phone-hub .pt-sheet .pt-list { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.phone-hub .pt-sheet .pt-entry { width: 100%; }
+.pt-sheet .pt-faces[data-count="2"] .pt-avatar:last-child { box-shadow: 0 0 0 2px var(--bg-surface); }
+.phone-hub .pt-entry > .pt-tick { flex: none; margin-inline: auto 6px; width: 22px; height: 22px; color: var(--text-1); stroke-width: 2.2; }
+.pt-plus { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-subtle); border: 1px solid var(--border); box-sizing: border-box; }
+.phone-hub button.pt-switch { padding: 0 6px; border: 0; background: none; color: var(--text-1); font-family: inherit; }
+.phone-hub button.pt-switch:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-radius: 10px; }
+.phone-link button.phone-compose-to { width: 100%; border: 0; background: none; font: inherit; font-size: 14px; text-align: start; }
+.phone-compose-to b { flex: 1; min-width: 0; font-weight: 600; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-line .pl-strong { font-weight: 700; }
+.phone-line code { padding: 1px 5px; border-radius: 5px; background: var(--bg-subtle); font: .9em/1.5 var(--font-mono); }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-sheet[open] { animation: pt-rise .38s cubic-bezier(.22, 1.12, .36, 1); }
+  .pt-sheet[open]::backdrop { animation: pt-dim .24s ease-out; }
+  @keyframes pt-rise { from { transform: translateY(100%); } }
+}
+.phone-hub[data-selected] .pt-sheet label.pt-find > svg { position: static; flex: none; width: 20px; height: 20px; color: var(--text-2); }
+.phone-hub[data-selected] .pt-sheet label.pt-find > input { padding: 0; }
+.phone-hub .pt-sheet .pt-entry + .pt-entry { border-top: 0; }
+.mobile-home .phone-hub button.pt-switch { font-weight: 650; font-size: 1.1em; }

@@ -1,0 +1,12 @@
+.phone-language { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 14px; background: var(--bg-subtle); color: var(--text-1); }
+.phone-language svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.phone-language select { min-width: 0; min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; }
+.phone-language:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.phone-language select:focus { outline: none; }
+.phone-language option { color: #141416; background: #fff; }
+.mobile-content > .phone-language { margin-top: 18px; }
+/* In the side panel: a globe button; the native picker lies over it. */
+.phone-hub .pt-side-foot .phone-language { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%; background: none; }
+.phone-hub .pt-side-foot .phone-language svg { width: 22px; height: 22px; }
+.phone-hub .pt-side-foot .phone-language select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; }
+.phone-hub .pt-side-foot .phone-language:active { background: var(--bg-subtle); }

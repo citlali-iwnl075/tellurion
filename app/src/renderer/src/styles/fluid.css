@@ -1,0 +1,142 @@
+/* S385: fluid controls and glass (like Apple's system controls). Loaded after calm.css.
+   Quiet at rest; what you hold lifts into clear glass that bends what is under it (lib/fluid).
+   Colours only through tokens. Reduced motion turns every movement off at the end of the file. */
+:root {
+  --spring: linear(0, 0.051, 0.174, 0.333, 0.501, 0.657, 0.792, 0.9, 0.98, 1.034, 1.066, 1.081, 1.083, 1.076, 1.065, 1.051, 1.037, 1.025, 1.014, 1.006, 1, 0.996, 0.994, 0.993, 0.993, 0.994, 0.995, 0.996, 1);
+  --lens-fill: var(--bg-surface);
+  --lens-rim: rgba(255, 255, 255, 0.95);
+  --lens-rim-low: rgba(255, 255, 255, 0.35);
+  --lens-line: rgba(20, 22, 28, 0.10);
+  --lens-shade: rgba(20, 22, 28, 0.20);
+  --lens-tint: rgba(255, 255, 255, 0.10);
+  --touch-glow: rgba(255, 255, 255, 0.55);
+  --switch-on: #2FB457;
+  --switch-off: #D3D3CF;
+}
+[data-theme="dark"] {
+  --lens-fill: #3A3D43;
+  --lens-rim: rgba(255, 255, 255, 0.55);
+  --lens-rim-low: rgba(255, 255, 255, 0.12);
+  --lens-line: rgba(255, 255, 255, 0.10);
+  --lens-shade: rgba(0, 0, 0, 0.55);
+  --lens-tint: rgba(255, 255, 255, 0.05);
+  --touch-glow: rgba(255, 255, 255, 0.16);
+  --switch-on: #30B35A;
+  --switch-off: #44474D;
+}
+
+/* ── Capsules: tab bar, view toggle, segmented choices ── */
+.dock { padding: 3px; gap: 0; border: 0; border-radius: 999px; background: var(--bg-hover); box-shadow: inset 0 0 0 1px var(--lens-line); }
+.dock-btn { padding: 6px 17px; border-radius: 999px; }
+.dock-btn:hover { background: none; }
+html[data-glass="on"] .dock { background: var(--glass-tint); box-shadow: inset 0 1px 0 var(--glass-rim-top), inset 0 0 0 1px var(--glass-rim), 0 6px 18px -10px var(--glass-shadow); }
+.seg-group, .view-toggle { border-radius: 999px; padding: 3px; }
+.seg, .view-toggle .icon-btn { border-radius: 999px; }
+.seg { padding-inline: 13px; }
+
+[data-glide] { position: relative; isolation: isolate; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+[data-glide] > button { position: relative; z-index: 1; transition: color 160ms ease-out; }
+[data-glide] > button.active,
+html[data-glass="on"] [data-glide] > button.active { background: none; border-color: transparent; box-shadow: none; }
+[data-glide] > button:active:not(:disabled) { transform: none; }
+
+.glide-lens {
+  position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; pointer-events: none;
+  background: var(--lens-fill);
+  box-shadow: 0 0 0 0.5px var(--lens-line), 0 1px 3px -1px var(--lens-shade);
+  transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+  will-change: transform;
+}
+.glide-lens[hidden] { display: none; }
+/* Lifted: the pill turns clear and rides above the labels, bending them at its rim. */
+/* The bending layer is its own box: an outer shadow on the same element shifts the lens map. */
+.glide-lens[data-lift], .dc-switch[data-held][role="switch"] > span { background: none; box-shadow: 0 6px 16px -6px var(--lens-shade); }
+.glide-lens::before, .dc-switch > span::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 140ms ease-out;
+}
+.glide-lens[data-lift]::before, .dc-switch[data-held] > span::before {
+  opacity: 1;
+  background: var(--lens-tint);
+  -webkit-backdrop-filter: var(--lens, blur(1.5px)) blur(0.35px) brightness(1.04) saturate(1.3);
+  backdrop-filter: var(--lens, blur(1.5px)) blur(0.35px) brightness(1.04) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 0.75px var(--lens-line),
+    inset 0 0 6px -1px var(--lens-line),
+    inset 1.2px 1.4px 1px -0.6px var(--lens-rim),
+    inset -1.2px -1.4px 1px -0.6px var(--lens-rim),
+    inset 0 -4px 8px -5px var(--lens-rim-low);
+}
+.glide-lens[data-lift] { z-index: 2; }
+
+/* Phones and tablets: the bottom bar floats as one glass capsule. */
+[data-device="phone"] .bottom-nav, [data-device="tablet"] .bottom-nav {
+  align-self: center; width: min(calc(100% - 24px), 460px);
+  margin: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px;
+  border: 0; border-radius: 999px; background: var(--bg-surface);
+  box-shadow: 0 0 0 0.5px var(--lens-line), 0 8px 24px -10px var(--lens-shade);
+}
+.bnav-item { flex: 1 1 0; padding: 6px 4px 5px; border-radius: 999px; }
+.bottom-nav, .drawer-tabs { --lens-fill: var(--bg-hover); }
+.bottom-nav .bnav-badge { right: calc(50% - 22px); }
+
+/* ── Switches ── */
+.dc-switch, .dc-switch:disabled:not(.on) {
+  --travel: 18px;
+  width: 48px; height: 26px; background: var(--switch-off); box-shadow: inset 0 0 0 0.5px var(--lens-line);
+  touch-action: pan-y; transition: background-color 220ms ease-out;
+}
+.dc-switch.on, .dc-switch[data-side="on"] { background: var(--switch-on); }
+.dc-switch[data-side="off"] { background: var(--switch-off); }
+.dc-switch > span, .dc-switch.on > span {
+  top: 2px; left: 2px; width: 26px; height: 22px; border-radius: 999px; background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 2px 5px -1px rgba(0, 0, 0, 0.28);
+  transform: translateX(var(--knob, 0px)) scale(var(--grow, 1));
+  transition: transform 520ms var(--spring), background-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.dc-switch.on > span { transform: translateX(var(--knob, var(--travel))) scale(var(--grow, 1)); }
+.dc-switch[data-held] > span { --grow: 1.34; }
+.dc-switch[data-dragging] > span { transition: background-color 160ms ease-out, box-shadow 160ms ease-out; }
+.dc-switch:disabled, .dc-switch[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+
+/* ── Buttons: one simple shape, lit from under the finger ── */
+html .btn, html .btn.sm, html .icon-btn, html .dtab { border-radius: 999px; }
+.btn:not(.sm) { padding-inline: 16px; }
+.btn.primary, html[data-glass="on"] .btn.primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px -1px var(--lens-shade); }
+:is(.btn, .icon-btn, .partner-chip, .target-chip, .cmd-pill):active:not(:disabled) {
+  background-image: radial-gradient(circle 70px at var(--px, 50%) var(--py, 50%), var(--touch-glow), transparent 100%);
+}
+
+/* ── Dialogs: grab the top and pull ── */
+.modal { border-radius: 22px; }
+.modal-title { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.modal[data-pulling], .modal[data-pulling] .modal-title { cursor: grabbing; }
+.modal-backdrop { animation: glass-dim 200ms ease-out; }
+.modal-backdrop > .modal { animation: glass-arrive 520ms var(--spring); }
+@keyframes glass-dim { from { opacity: 0; } }
+@keyframes glass-arrive { from { transform: scale(0.92); } }
+
+/* ── Glass on: a rim that catches light from the upper left, brighter where the curve turns ── */
+html[data-glass="on"] :is(.dock, .bottom-nav, .spotlight-box, .modal, .sp-panel, .composer-inner) { position: relative; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-glass="on"] :is(.dock, .bottom-nav, .spotlight-box, .modal, .sp-panel, .composer-inner)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  -webkit-backdrop-filter: var(--panel-lens, blur(0)) blur(var(--panel-blur, 6px)) saturate(160%);
+  backdrop-filter: var(--panel-lens, blur(0)) blur(var(--panel-blur, 6px)) saturate(160%);
+}
+html[data-glass="on"] :is(.modal, .sp-panel) { --panel-blur: 14px; }
+html[data-glass="on"] :is(.dock, .bottom-nav, .spotlight-box, .modal, .sp-panel, .composer-inner)::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from 315deg, var(--lens-rim), transparent 18%, var(--lens-rim-low) 38%, var(--lens-rim) 50%, transparent 68%, var(--lens-rim-low) 88%, var(--lens-rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-switch > span, .dc-switch.on > span { transition: none; }
+  .modal-backdrop, .modal-backdrop > .modal { animation: none; }
+}
+html[data-motion="reduce"][data-glass] :is(.dock, .bottom-nav, .spotlight-box, .modal, .sp-panel, .composer-inner)::before { -webkit-backdrop-filter: blur(var(--panel-blur, 6px)); backdrop-filter: blur(var(--panel-blur, 6px)); }
+html[data-motion="reduce"] :is(.dc-switch, .dc-switch.on) > span { transition: none; }
+html[data-motion="reduce"] :is(.modal-backdrop, .modal-backdrop > .modal) { animation: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .glide-lens[data-lift]::before, .dc-switch[data-held] > span::before { background: var(--lens-fill); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

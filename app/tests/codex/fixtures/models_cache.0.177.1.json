@@ -1,0 +1,66 @@
+{
+  "fetched_at": "2026-12-13T03:09:52.925834300Z",
+  "client_version": "0.177.1",
+  "models": [
+    {
+      "slug": "gpt-6.3-astra",
+      "display_name": "GPT-6.3-Astra",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 1,
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        { "effort": "low", "description": "Fast responses with lighter reasoning" },
+        { "effort": "medium", "description": "Balances speed and reasoning depth" },
+        { "effort": "high", "description": "Greater reasoning depth" },
+        { "effort": "xhigh", "description": "Extra high reasoning depth" },
+        { "effort": "max", "description": "Maximum reasoning depth" },
+        { "effort": "ultra", "description": "Maximum reasoning with automatic task delegation" },
+        { "effort": "persistent", "description": "Keep working on long-running tasks" }
+      ]
+    },
+    {
+      "slug": "gpt-reserve",
+      "display_name": "GPT-Reserve",
+      "visibility": "hide",
+      "supported_in_api": true,
+      "priority": 4,
+      "supported_reasoning_levels": [
+        { "effort": "low", "description": "low" },
+        { "effort": "medium", "description": "medium" },
+        { "effort": "high", "description": "high" },
+        { "effort": "xhigh", "description": "xhigh" },
+        { "effort": "max", "description": "max" }
+      ]
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2-Sol",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 3,
+      "supported_reasoning_levels": [
+        { "effort": "low", "description": "low" },
+        { "effort": "medium", "description": "medium" },
+        { "effort": "high", "description": "high" },
+        { "effort": "xhigh", "description": "xhigh" },
+        { "effort": "max", "description": "max" },
+        { "effort": "ultra", "description": "ultra" }
+      ]
+    },
+    {
+      "slug": "gpt-6-luna",
+      "display_name": "GPT-6-Luna",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 2,
+      "supported_reasoning_levels": [
+        { "effort": "low", "description": "low" },
+        { "effort": "medium", "description": "medium" },
+        { "effort": "high", "description": "high" },
+        { "effort": "xhigh", "description": "xhigh" },
+        { "effort": "max", "description": "max" }
+      ]
+    }
+  ]
+}

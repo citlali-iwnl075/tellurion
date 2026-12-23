@@ -1,0 +1,31 @@
+/* S485: the computer's draft box on the phone. */
+.phone-hub .pt-hold { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: .875em; color: var(--text-2); }
+.phone-hub .pt-hold > span { flex: 1; min-width: 0; text-align: end; }
+.phone-hub .pt-hold > button {
+  flex: none; min-height: 40px; width: auto; margin: 0; padding: 0 14px; border: 0; border-radius: 999px;
+  background: var(--bg-surface); color: var(--text-1); font: inherit; font-weight: 600;
+  box-shadow: 0 0 0 .5px var(--border-strong);
+}
+.phone-hub .pt-drafts b { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.phone-hub .pt-hold > button:disabled { color: var(--text-3); }
+.phone-hub .pt-sheet .pt-drafts-hint { flex: none; order: 0; max-width: none; margin: 0 8px 4px; line-height: 1.5; font-size: .875em; color: var(--text-2); }
+.phone-hub .pt-sheet .phone-compose-warn { flex: none; margin: 0 8px 4px; }
+.phone-hub .pt-draft-list { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 0 8px 8px; }
+.phone-hub .pt-draft-list li { display: block; padding: 12px 0 6px; border-top: 1px solid var(--border); }
+.phone-hub .pt-draft-list li:first-child { border-top: 0; }
+.phone-hub .pt-draft-list p { order: 0; max-width: none; margin: 0 0 4px; color: var(--text-1); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.phone-hub .pt-draft-list textarea {
+  box-sizing: border-box; width: 100%; margin-bottom: 4px; padding: 10px 12px; font: inherit; line-height: 1.5; resize: vertical;
+  border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-surface); color: var(--text-1);
+}
+.phone-hub .pt-draft-list small { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .8125em; color: var(--text-2); }
+.phone-hub .pt-draft-list small [data-bad] { color: var(--danger-text); }
+.phone-hub .pt-draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 0 -10px; }
+.phone-hub .pt-draft-actions > span { margin-left: auto; display: flex; }
+.phone-hub .pt-sheet .pt-draft-actions button {
+  min-width: 44px; min-height: 44px; width: auto; margin: 0; padding: 0 10px; border: 0; border-radius: 12px;
+  background: none; color: var(--text-1); font: inherit; font-size: .875em; font-weight: 600;
+}
+.phone-hub .pt-sheet .pt-draft-actions button:active:not(:disabled) { background: var(--bg-subtle); }
+.phone-hub .pt-sheet .pt-draft-actions button:disabled { color: var(--text-3); }
+.phone-hub .pt-draft-actions svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

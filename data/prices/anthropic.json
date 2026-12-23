@@ -1,0 +1,325 @@
+{
+  "provider": "anthropic",
+  "checked_at": "2026-12-20",
+  "notes": [
+    "官网 claude.com/pricing 只显示美元价：Pro 月缴 $20/月、年缴 $200/年（页面显示 $17/月）、Max $100/月、Ultra $200/月。",
+    "2026-12-17 查到的档位是 Pro / Max / Ultra（Max 只有一档 USD 100，上面那档叫 Ultra USD 200），不是「Pro、Max 两档」。",
+    "App Store 各区价格不同，照实各列、不合并：Pro - Monthly / Pro - Annual / Max - Monthly / Ultra - Monthly。",
+    "Google Play 只显示每项价格区间（仅参考、非逐档月费）：美国 $20.00 - $700.00、台湾 NT$690.00 - NT$8,625.00、日本 ￥3,400～￥42,500。",
+    "年缴方案的 monthly 为年费 ÷ 12 的折合月费（period = annual）。",
+    "本档没有 Anthropic API 单价（价格表当次只查了订阅价目）。",
+    "2026-12-20 S297 复查：4 笔 pending 逐笔回官方来源再查一轮，仍没有符合地区／币种／周期的官方数字，全部维持 pending（详见各笔 note）。"
+  ],
+  "items": [
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro",
+      "currency": "USD",
+      "monthly": 20,
+      "channel": "web",
+      "source": "https://claude.com/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro 年缴",
+      "currency": "USD",
+      "monthly": 16.67,
+      "channel": "web",
+      "source": "https://claude.com/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "annual",
+      "note": "年缴 USD 200/年，折合 USD 16.67/月（官网页面显示 $17/月）"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Max",
+      "currency": "USD",
+      "monthly": 100,
+      "channel": "web",
+      "source": "https://claude.com/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Ultra",
+      "currency": "USD",
+      "monthly": 200,
+      "channel": "web",
+      "source": "https://claude.com/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro",
+      "currency": "TWD",
+      "monthly": 690,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro 年缴",
+      "currency": "TWD",
+      "monthly": 582.5,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "annual",
+      "note": "年缴 NT$6,990/年，折合 NT$582.5/月"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Max",
+      "currency": "TWD",
+      "monthly": 3990,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Ultra",
+      "currency": "TWD",
+      "monthly": 7990,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/tw/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro",
+      "currency": "USD",
+      "monthly": 20,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro 年缴",
+      "currency": "USD",
+      "monthly": 17.92,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "annual",
+      "note": "年缴 $214.99/年，折合 $17.92/月"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Max",
+      "currency": "USD",
+      "monthly": 124.99,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Ultra",
+      "currency": "USD",
+      "monthly": 249.99,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/us/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro",
+      "currency": "JPY",
+      "monthly": 3000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro 年缴",
+      "currency": "JPY",
+      "monthly": 2916.67,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "annual",
+      "note": "年缴 ¥35,000/年，折合 ¥2,916.67/月"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Max",
+      "currency": "JPY",
+      "monthly": 20000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Ultra",
+      "currency": "JPY",
+      "monthly": 40000,
+      "channel": "app_store",
+      "source": "https://apps.apple.com/jp/app/id6473753684",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "period": "monthly"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro / Max / Ultra（各档）",
+      "currency": "TWD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（NT$690.00 - NT$8,625.00），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro / Max / Ultra（各档）",
+      "currency": "USD",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（$20.00 - $700.00 per item），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "Claude Pro / Max / Ultra（各档）",
+      "currency": "JPY",
+      "monthly": null,
+      "channel": "google_play",
+      "source": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查 Google Play 仍只显示每项价格区间（¥3,400 - ¥42,500／アイテム），对不到具体档位 → 维持 pending"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "subscription",
+      "plan": "全部档位",
+      "currency": "CNY",
+      "monthly": null,
+      "channel": "web",
+      "source": "https://claude.com/pricing",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：官方 claude.com/pricing 只有美元价（Pro US$20/月等），没有人民币价；App Store 中国区查无此 App → 维持 pending"
+    },
+    {
+      "provider": "anthropic",
+      "kind": "api",
+      "model": "claude-opus-5-5",
+      "aliases": [
+        "opus"
+      ],
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "Claude Opus 5.5 标准价（每百万 Token）：输入 $4、输出 $20、缓存读取 $0.20；5 分钟缓存写入 $5、1 小时缓存写入 $8 未计入。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.2,
+          "input_cache_miss": 4,
+          "output": 20
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "kind": "api",
+      "model": "claude-sonnet-5-5",
+      "aliases": [
+        "sonnet"
+      ],
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "Claude Sonnet 5.5 标准价（每百万 Token）：输入 $2、输出 $10、缓存读取 $0.10；5 分钟缓存写入 $2.50、1 小时缓存写入 $4 未计入。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.1,
+          "input_cache_miss": 2,
+          "output": 10
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "kind": "api",
+      "model": "claude-haiku-5-5",
+      "aliases": [
+        "haiku"
+      ],
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "Claude Haiku 5.5 取基本档（输入 ≤100,000 Token）：输入 $0.10、输出 $0.50、缓存读取 $0.01；超过 100,000 Token 为输入 $0.50、输出 $2.50、缓存读取 $0.05。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.01,
+          "input_cache_miss": 0.1,
+          "output": 0.5
+        }
+      ]
+    }
+  ]
+}

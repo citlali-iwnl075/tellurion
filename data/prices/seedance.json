@@ -1,0 +1,239 @@
+{
+  "provider": "seedance",
+  "checked_at": "2026-12-20",
+  "notes": [
+    "火山引擎方舟（Seedance）只有在线推理按 token 单价（人民币，元/百万 tokens），没有查到订阅制。",
+    "输入分「输入不含视频」（input_no_video）和「输入包含视频」（input_with_video）两种价；仅对成功生成的视频计费。",
+    "Seedance 的 API 价目没有缓存命中/未命中/输出三栏，prices 改用 input_no_video / input_with_video 两栏。",
+    "照抄官网表格原文：Doubao-Seedance-2.5 的 4K 价（¥31 / ¥19）比 1080p（¥77 / ¥46）低，不修正。",
+    "USD / TWD / JPY 待核（pending），model 用 * 表示 Seedance 各模型。",
+    "2026-12-20 S297 复查：3 笔 pending 逐笔回官方来源再查一轮，仍没有符合币种的官方数字，全部维持 pending（详见各笔 note）。"
+  ],
+  "items": [
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.5",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "480p/720p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 70,
+          "input_with_video": 42
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.5",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "1080p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 77,
+          "input_with_video": 46
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.5",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "4K",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 31,
+          "input_with_video": 19
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.5-flash",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "480p/720p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 46,
+          "input_with_video": 28
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.0",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "480p/720p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 46,
+          "input_with_video": 28
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.0",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "1080p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 51,
+          "input_with_video": 31
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.0",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "4K",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 26,
+          "input_with_video": 16
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.0-fast",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "480p/720p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 37,
+          "input_with_video": 22
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "Doubao-Seedance-2.0-mini",
+      "currency": "CNY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "resolution": "480p/720p",
+      "note": "火山方舟在线推理单价（元/百万 tokens）；输入不含视频=input_no_video、输入包含视频=input_with_video；仅对成功生成的视频计费。",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": 23,
+          "input_with_video": 14
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "*",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：火山引擎方舟定价页（www.volcengine.com/docs/82379/1544106）仍只有人民币价（见 CNY ok 列）；国际站 BytePlus ModelArk 是 Dreamina Seedance 另一套产品与计价，没有此列 model=* 的对应价，也查无官方 USD 价 → 维持 pending",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": null,
+          "input_with_video": null
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "*",
+      "currency": "TWD",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：火山引擎方舟定价页（www.volcengine.com/docs/82379/1544106）仍只有人民币价（见 CNY ok 列）；国际站 BytePlus ModelArk 是 Dreamina Seedance 另一套产品与计价，没有此列 model=* 的对应价，也查无官方 TWD 价 → 维持 pending",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": null,
+          "input_with_video": null
+        }
+      ]
+    },
+    {
+      "provider": "seedance",
+      "kind": "api",
+      "model": "*",
+      "currency": "JPY",
+      "unit": "per_1m_tokens",
+      "source": "https://www.volcengine.com/docs/82379/1544106",
+      "checked_at": "2026-12-20",
+      "status": "pending",
+      "note": "2026-12-20 复查：火山引擎方舟定价页（www.volcengine.com/docs/82379/1544106）仍只有人民币价（见 CNY ok 列）；国际站 BytePlus ModelArk 是 Dreamina Seedance 另一套产品与计价，没有此列 model=* 的对应价，也查无官方 JPY 价 → 维持 pending",
+      "prices": [
+        {
+          "window": "all",
+          "input_no_video": null,
+          "input_with_video": null
+        }
+      ]
+    }
+  ]
+}

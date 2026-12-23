@@ -1,0 +1,18 @@
+{
+  "res/drawable/splash.png": "35b3e9b6eeacd2e9a07b916beb1a18a0ba5dbc745f3596c34c86296d7c83eca8",
+  "res/mipmap-hdpi-v4/ic_launcher.png": "23db743390e8c968857aacb049ad0a3863c20fa7443cf1cf523c962621b5aee8",
+  "res/mipmap-hdpi-v4/ic_launcher_foreground.png": "921e0e701abf81ea6e29e69499da4b587a700f87878679e34f56bd1a585a2c73",
+  "res/mipmap-hdpi-v4/ic_launcher_round.png": "23db743390e8c968857aacb049ad0a3863c20fa7443cf1cf523c962621b5aee8",
+  "res/mipmap-mdpi-v4/ic_launcher.png": "e76739cb35e9346b1f292b01c8faffd9e550afb0f987645e64111b9ed7e512a4",
+  "res/mipmap-mdpi-v4/ic_launcher_foreground.png": "3567ecc018c060f0fde5edfa09cf79ef0eca1e71ee746a0eb7b3666bf5ebf246",
+  "res/mipmap-mdpi-v4/ic_launcher_round.png": "e76739cb35e9346b1f292b01c8faffd9e550afb0f987645e64111b9ed7e512a4",
+  "res/mipmap-xhdpi-v4/ic_launcher.png": "6cb5ebf7f7f387424c6ea2c9f60de8418a191afdaf81d63e3d644218140b7494",
+  "res/mipmap-xhdpi-v4/ic_launcher_foreground.png": "c28cde4aa83077b931366ec7fdb0a7bec59c83a6762587bb4879c94ac9de7f9e",
+  "res/mipmap-xhdpi-v4/ic_launcher_round.png": "6cb5ebf7f7f387424c6ea2c9f60de8418a191afdaf81d63e3d644218140b7494",
+  "res/mipmap-xxhdpi-v4/ic_launcher.png": "9acfedf5e4f131a68dfc75a3a2a297f82454bed0f3c769e8f8a4d78234938b1f",
+  "res/mipmap-xxhdpi-v4/ic_launcher_foreground.png": "26625060b47cc630b9fa2f18f9c1ee338ef1df473adf50d25a4e9343e53c8505",
+  "res/mipmap-xxhdpi-v4/ic_launcher_round.png": "9acfedf5e4f131a68dfc75a3a2a297f82454bed0f3c769e8f8a4d78234938b1f",
+  "res/mipmap-xxxhdpi-v4/ic_launcher.png": "0654fb3ded3239dc5459bcd0adc85c93c3e0cc2112023f25310839971b4876d1",
+  "res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png": "100b318db8fe354dd198bc8cff61b164c4f84a2400e3ef67896c984d97e97cff",
+  "res/mipmap-xxxhdpi-v4/ic_launcher_round.png": "0654fb3ded3239dc5459bcd0adc85c93c3e0cc2112023f25310839971b4876d1"
+}

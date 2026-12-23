@@ -1,0 +1,9 @@
+.selection-quote {
+  position: fixed; z-index: 60; transform: translateX(-50%);
+  padding: 5px 12px; border: 0; border-radius: 8px;
+  background: var(--text-1); color: var(--bg-surface);
+  font: inherit; font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+.selection-quote:focus-visible { outline: 2px solid var(--text-1); outline-offset: 2px; }
+[data-device="phone"] .selection-quote { min-height: 44px; padding-inline: 16px; }

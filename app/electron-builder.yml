@@ -1,0 +1,129 @@
+# Unsigned Windows packaging config for Tellurion (S40 packaging audit).
+# Used by: node node_modules/electron-builder/cli.js --win --dir --config electron-builder.yml
+# S397: release repository lives only in src/main/githubReleases.ts. Never publish from this build.
+publish: null
+appId: app.tellurion.desktop
+productName: Tellurion
+directories:
+  # Release output path, relative to the app directory (override with --config.directories.output if needed).
+  output: dist
+# Only the electron-vite build output and package.json go into app.asar.
+# react / react-dom are bundled into out/renderer by Vite, so node_modules is not needed.
+files:
+  - out/**/*
+  - package.json
+  - '!node_modules/**/*'
+asar: true
+# The search worker is loaded from a file:// URL relative to the worker factory chunk
+# (new Worker(new URL('./searchWorker-*.js', pathToFileURL(__filename).href))), and the
+# worker requires the shared ./paths-*.js chunk. Node's worker_threads cannot load those
+# from inside app.asar, so keep the factory chunk, the worker chunk and the shared chunk
+# unpacked together in app.asar.unpacked/out/main/.
+asarUnpack:
+  # The search worker and everything it requires live in out/main/chunks/ since the second
+  # main entry (knowledgeMcp) was added; worker_threads cannot load from inside app.asar.
+  - "out/main/chunks/*.js"
+extraResources:
+  # package-win generates this in staging. Before invoking builder directly run
+  # node scripts/third-party-licenses.cjs with the Windows Cargo cache available.
+  - from: ../LICENSE
+    to: LICENSE
+  - from: ../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+  - from: dist/THIRD_PARTY_LICENSES.txt
+    to: THIRD_PARTY_LICENSES.txt
+  - from: resources/Nanbeige-LICENSE.txt
+    to: licenses/Nanbeige-LICENSE.txt
+  # NSIS needs a cache name even with publish disabled. No feed or credentials in this file.
+  - from: resources/update-cache.yml
+    to: app-update.yml
+  # main/index.ts: packaged icon = process.resourcesPath/app.ico
+  - from: resources/brand/app.ico
+    to: app.ico
+  # main/service.ts: packaged service = process.resourcesPath/tellurion-service.exe
+  - from: ../service/target/release/tellurion-service.exe
+    to: tellurion-service.exe
+  # main/stt/sttIpc.ts looks in `<appPath>/src/main/stt/{requirements.lock.txt,whisper_worker.py}`
+  # with appPath defaulting to app.getAppPath() (breaks once packaged, and Python cannot read
+  # app.asar). Keep the same relative layout under resources/ so the packaged app can pass
+  # `appPath: process.resourcesPath` (code change to be done later; files are real on disk).
+  - from: src/main/stt/requirements.lock.txt
+    to: src/main/stt/requirements.lock.txt
+  - from: src/main/stt/whisper_worker.py
+    to: src/main/stt/whisper_worker.py
+  # S41: standalone knowledge MCP stdio entry (app/src/main/knowledge/mcpEntry.ts), launched by
+  # partner CLIs as Tellurion.exe with ELECTRON_RUN_AS_NODE=1 and args [resources/mcp/knowledgeMcp.js].
+  # It must sit outside app.asar (ELECTRON_RUN_AS_NODE has no asar support) and it requires the
+  # shared chunks next to it (./chunks/index-*.js, ./chunks/paths-*.js), so ship chunks/ as well.
+  - from: out/main/knowledgeMcp.js
+    to: mcp/knowledgeMcp.js
+  # S187: read-only team status MCP stdio entry (app/src/main/teamStatus/mcpEntry.ts), launched as
+  # Tellurion.exe with ELECTRON_RUN_AS_NODE=1 and args [resources/mcp/teamStatusMcp.js]; shares
+  # mcp/chunks/ with the knowledge entry above.
+  - from: out/main/teamStatusMcp.js
+    to: mcp/teamStatusMcp.js
+  # S195 (#56): image generation MCP stdio entry (app/src/main/imageGen/mcpEntry.ts), launched as
+  # Tellurion.exe with ELECTRON_RUN_AS_NODE=1 and args [resources/mcp/imageGenMcp.js]; shares
+  # mcp/chunks/ with the knowledge/team status entries above.
+  - from: out/main/imageGenMcp.js
+    to: mcp/imageGenMcp.js
+  # S206 (#123): cross-team messaging MCP stdio entry (app/src/main/crossTeam/mcpEntry.ts), launched
+  # as Tellurion.exe with ELECTRON_RUN_AS_NODE=1 and args [resources/mcp/crossTeamMcp.js]; shares
+  # mcp/chunks/ with the entries above.
+  - from: out/main/crossTeamMcp.js
+    to: mcp/crossTeamMcp.js
+  # S224 (#137): peer-dispatch MCP stdio entry (app/src/main/teamDispatch/mcpEntry.ts), launched
+  # as Tellurion.exe with ELECTRON_RUN_AS_NODE=1 and args [resources/mcp/teamDispatchMcp.js];
+  # shares mcp/chunks/ with the entries above.
+  - from: out/main/teamDispatchMcp.js
+    to: mcp/teamDispatchMcp.js
+  - from: out/main/appToolsMcp.js
+    to: mcp/appToolsMcp.js
+  # S416 (#57): video tools, same launch as the entries above.
+  - from: out/main/videoGenMcp.js
+    to: mcp/videoGenMcp.js
+  # S424 (#115): read-only mail and calendar tools.
+  - from: out/main/mailCalendarMcp.js
+    to: mcp/mailCalendarMcp.js
+  - from: out/main/chunks
+    to: mcp/chunks
+  # S422 (#103): pdf.js legacy build for knowledge PDF text extraction. src/main/knowledge/pdf.ts
+  # resolves `<process.resourcesPath>/pdfjs/` at runtime (both the packaged app and the packaged
+  # knowledge MCP entry) and loads pdf.mjs from there inside a disposable worker thread; pdf.mjs
+  # in Node mode imports ./pdf.worker.mjs next to itself and reads CMaps with fs.readFile.
+  # Only the two legacy build files, the Chinese CMap subset (GB / CNS / Big5 / HK) and the
+  # license are shipped; no wasm, no standard_fonts, no Japanese/Korean CMaps.
+  - from: node_modules/pdfjs-dist/legacy/build
+    to: pdfjs
+    filter:
+      - pdf.mjs
+      - pdf.worker.mjs
+  - from: node_modules/pdfjs-dist/cmaps
+    to: pdfjs/cmaps
+    filter:
+      - Adobe-CNS1-*.bcmap
+      - Adobe-GB1-*.bcmap
+      - B5*.bcmap
+      - CNS*.bcmap
+      - ETen*.bcmap
+      - ETHK*.bcmap
+      - GB*.bcmap
+      - HK*.bcmap
+      - UniCNS-*.bcmap
+      - UniGB-*.bcmap
+  - from: node_modules/pdfjs-dist/LICENSE
+    to: pdfjs/LICENSE
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/brand/app.ico
+  # Unsigned build: skip rcedit/winCodeSign so no download is needed.
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Tellurion-Setup-${version}.${ext}

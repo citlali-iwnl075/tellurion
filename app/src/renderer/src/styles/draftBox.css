@@ -1,0 +1,31 @@
+/* S482: draft box above the composer. */
+.draft-box { margin: 0 0 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-subtle); font-size: 13px; }
+.draft-box > header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.draft-box-toggle { display: inline-flex; align-items: center; gap: 5px; flex: none; min-height: 28px; padding: 0 6px 0 2px; border: 0; background: none; color: var(--text-1); font: inherit; font-weight: 600; cursor: pointer; }
+.draft-box-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 200ms ease-out; }
+.draft-box-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.draft-box-toggle b { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.draft-box-hint { flex: 1; min-width: 0; color: var(--text-2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draft-box > ol { max-height: min(26vh, 230px); margin: 4px 0 0; padding: 0; list-style: none; overflow: auto; overscroll-behavior: contain; }
+.draft-box li { display: flex; align-items: flex-start; gap: 6px; padding: 6px 0; border-top: 1px solid var(--border); }
+.draft-box li[data-dragged] { opacity: 0.5; }
+.draft-box-grip { flex: none; width: 24px; min-height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-3); cursor: grab; }
+.draft-box-grip svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.draft-box-body { flex: 1; min-width: 0; padding-top: 3px; }
+.draft-box-body p { margin: 0; color: var(--text-1); white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.draft-box-body textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-surface); color: var(--text-1); font: inherit; }
+.draft-box-body small { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 2px; color: var(--text-2); font-size: 12px; }
+.draft-box-problem { color: var(--danger-text); }
+.draft-box-actions { flex: none; display: flex; }
+/* A partner's column is narrow whatever the window size. */
+.pv-foot .draft-box { margin: 0; }
+.pv-input[data-wait] { flex-wrap: wrap; justify-content: flex-end; }
+.pv-input[data-wait] .composer-textarea { flex: 1 0 100%; }
+.pv-foot .draft-box li { flex-wrap: wrap; }
+.pv-foot .draft-box-hint { visibility: hidden; }
+.pv-foot .draft-box-actions { width: 100%; justify-content: flex-end; }
+@media (max-width: 700px) {
+  .draft-box li { flex-wrap: wrap; }
+  .draft-box-actions { width: 100%; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .draft-box-toggle svg { transition: none; } }

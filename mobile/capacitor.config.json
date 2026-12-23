@@ -1,0 +1,16 @@
+{
+  "appId": "app.tellurion.mobile",
+  "appName": "Tellurion",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

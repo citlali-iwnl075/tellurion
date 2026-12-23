@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+target/
+*.log
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store

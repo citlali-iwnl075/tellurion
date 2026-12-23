@@ -1,0 +1,174 @@
+/* S383: the quiet look. Loaded last. Three rules hold it together:
+   - neutral ink for actions and selection; colour belongs to partners, amber to "waiting for you";
+   - hairlines and space separate areas, boxes are kept for things you can type in or decide;
+   - the conversation gets the room: one reading column, status in one place. */
+
+/* ── Title bar ── */
+.dock-btn { font-size: 13.5px; }
+.dock-btn:hover { background: var(--brand-soft); color: var(--text-1); }
+.dock-btn.active, html[data-glass="on"] .dock-btn.active { background: var(--bg-hover); color: var(--text-1); box-shadow: none; }
+.dock-badge, .dock-btn.active .dock-badge, [data-theme="dark"] .dock-badge { background: var(--warn-soft); color: var(--warn-text); }
+.crumb-sep, .crumb-cur { display: none; }
+/* Everyone's state is already on the partner row and in the sidebars. */
+html:not([data-device="phone"]) .orbit-status-pill { display: none; }
+.cmd-pill, .icon-btn { border-color: transparent; background: none; }
+.cmd-pill:hover, .icon-btn:hover { background: var(--brand-soft); color: var(--text-1); }
+.icon-btn.active { border-color: transparent; background: var(--bg-hover); color: var(--text-1); }
+
+/* ── Shared pieces ── */
+.card { border-radius: 12px; box-shadow: none; }
+.btn { font-weight: 500; }
+.btn.primary, html[data-glass="on"] .btn.primary { background-image: none; box-shadow: none; }
+.btn.primary:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
+.btn:disabled { opacity: 0.45; }
+.btn.danger-soft { background: var(--bg-subtle); color: var(--text-1); }
+.btn.danger-soft:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger-text); }
+
+/* ── Home ── */
+.home-wrap { max-width: 860px; gap: 22px; padding-top: 28px; }
+/* The wrap scrolls, so it spans the page (scrollbar at the edge) and centres its content by padding. */
+.home-content .home-wrap { max-width: none; padding-inline: max(var(--space-24), calc((100% - 860px) / 2 + var(--space-24))); }
+[data-device="phone"] .home-content .home-wrap { padding-inline: var(--space-14); }
+.home-orbit { display: none; }
+.home-hero { align-items: flex-start; margin-top: 5vh; }
+.home-title { text-align: left; font-size: 28px; font-weight: 600; }
+.focus-bar, .q-card.q-approval { border: 1px solid var(--warn-border); background: color-mix(in srgb, var(--warn) 5%, var(--bg-surface)); }
+.focus-bar { border-radius: 12px; }
+.focus-text { font-weight: 400; }
+.focus-text strong { font-weight: 600; }
+.spotlight-box { border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: none; }
+.spotlight-box:focus-within { border-color: var(--text-3); }
+.target-chip { background: none; }
+.target-chip.active { background: var(--bg-hover); border-color: transparent; color: var(--text-1); }
+.effort-chip { background: none; border-color: var(--border); color: var(--text-1); font-weight: 500; }
+.sec-title { font-size: 13px; font-weight: 500; color: var(--text-2); }
+/* quota: four quiet columns; projects: a list */
+.partner-grid { gap: 0 24px; }
+html:not([data-device]) .home-wrap .partner-grid, [data-device="desktop"] .home-wrap .partner-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.p-card, html[data-glass="on"] .p-card { padding: 10px 0 12px; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.p-card-head { gap: 8px; }
+.p-card-id { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.p-card-id > :last-child { min-width: 0; }
+.p-name, .p-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-card .p-status { flex: none; }
+.bar-track { height: 3px; background: var(--bg-hover); }
+html:not([data-device="phone"]) .team-grid { display: flex; flex-direction: column; gap: 0; }
+html:not([data-device="phone"]) .t-card,
+html[data-glass="on"]:not([data-device="phone"]) .t-card {
+  display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) auto; align-items: center; gap: 4px 18px;
+  padding: 11px 8px; margin: 0 -8px; width: calc(100% + 16px);
+  border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html:not([data-device="phone"]) .t-card:hover { background: var(--brand-soft); }
+html:not([data-device="phone"]) .t-card-top { display: contents; }
+.t-title { font-weight: 600; }
+html:not([data-device="phone"]) .t-card .t-title { grid-area: 1 / 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html:not([data-device="phone"]) .t-card .t-last { grid-area: 1 / 2; -webkit-line-clamp: 1; font-size: 13px; }
+html:not([data-device="phone"]) .t-card .t-time { grid-area: 1 / 3; }
+html:not([data-device="phone"]) .t-card .avatar-stack { display: none; }
+
+/* ── Team: header row ── */
+.partner-chip-bar { gap: 2px; }
+.partner-chip { border-color: transparent; background: none; border-radius: 9px; padding: 4px 10px 4px 5px; }
+.partner-chip:hover { background: var(--brand-soft); }
+.partner-chip.active { background: var(--bg-hover); border-color: transparent; }
+.team-top .btn.danger-soft { background: none; color: var(--text-2); }
+.team-top .btn.danger-soft:hover:not(:disabled) { background: var(--danger-soft); color: var(--danger-text); }
+.view-toggle { gap: 0; background: var(--bg-hover); }
+.view-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.view-toggle .icon-btn { width: 34px; height: 28px; }
+.view-toggle .icon-btn.active { background: var(--bg-surface); color: var(--text-1); }
+
+/* ── Team: list and side panel ── */
+.tl-pane, .team-drawer, .home-side { background: var(--bg-canvas); }
+.tl-quotas { padding-inline: 8px; font-size: 12px; }
+.tl-quotas h3 { margin-inline: 0; }
+.tl-quotas ul { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.tl-quotas li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+.tl-quotas .p-badge.md { width: 18px; height: 18px; border-radius: 5px; font-size: 9px; }
+.tl-quotas .p-badge.md svg { width: 11px; height: 11px; }
+.tl-used { width: auto; }
+.tl-metered { grid-column: 3 / 5; }
+.dtab.active, .hs-item.active { background: var(--bg-hover); color: var(--text-1); }
+.q-card { border-color: var(--border); background: var(--bg-surface); }
+.board-mini { background: var(--bg-surface); }
+
+/* ── Team: conversation ── */
+.pp { margin: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; }
+.pp-head { padding: 9px 22px; border-radius: 0; }
+.pp-head:hover { background: var(--brand-soft); }
+.pp-title { font-weight: 500; color: var(--text-2); }
+.pp-summary { color: var(--text-1); }
+/* The same numbers sit in the team list on the left and on each partner. */
+html:not([data-device="phone"]) .team-workspace:has(.tl-pane) .team-quota-board { display: none; }
+.team-quota-board, html[data-glass="on"] .team-quota-board { margin: 0; padding: 8px 22px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; }
+
+html:not([data-device="phone"]) .script-feed { padding: 34px 28px 24px; gap: 22px; }
+html:not([data-device="phone"]) .script-feed > * { width: 100%; max-width: 820px; margin-inline: auto; }
+.script-entry { padding-left: 0; border-left: 0; }
+.script-text { font-size: 14.5px; line-height: 1.7; }
+.script-speaker { font-weight: 600; }
+.script-meta .pill:not(.pill-peer) { padding: 0; background: none; color: var(--text-3); font-weight: 400; }
+.script-meta .pill.pill-peer { background: var(--bg-hover); color: var(--text-2); box-shadow: none; }
+.script-user { border: 0; background: var(--bg-hover); }
+/* --text-3 misses 4.5:1 on --bg-hover. */
+.script-user .script-time, .pv-line.mine .pv-time { color: var(--text-2); }
+.summary-card { border-color: var(--border-strong); }
+/* In the gap above the message: clear of the steps toggle and the time, touching the row so the pointer can reach it. */
+.msg-acts { top: -6px; padding: 2px; border-radius: 9px; background: var(--bg-surface); box-shadow: 0 0 0 1px var(--border), var(--shadow-md); }
+@media (hover: hover) { .msg-acts { top: -32px; } }
+.btn.ghost.sm.msg-act.quote-act { border-color: transparent; background: none; color: var(--text-1); font-weight: 500; }
+.btn.ghost.sm.msg-act { background: none; }
+.btn.ghost.sm.msg-act:hover, .btn.ghost.sm.msg-act.quote-act:hover, .btn.ghost.sm.msg-act.quote-act:focus-visible { border-color: transparent; background: var(--bg-hover); color: var(--text-1); }
+.team-composer { border-top: 0; background: none; padding-bottom: 16px; }
+.composer-inner .btn:not(.primary):not(.target-chip), .home-composer .btn:not(.primary):not(.target-chip):not(.effort-chip) { border-color: transparent; background: none; color: var(--text-2); }
+.composer-inner .btn:not(.primary):hover:not(:disabled), .home-composer .btn:not(.primary):hover:not(:disabled) { background: var(--brand-soft); color: var(--text-1); }
+.composer-inner { background: var(--bg-surface); }
+.composer-inner:focus-within { border-color: var(--text-3); }
+html:not([data-device="phone"]) .team-composer > .composer-inner { max-width: 876px; margin-inline: auto; }
+
+/* ── Team: side by side ── */
+html:not([data-device="phone"]) .team-parallel { padding: 0; }
+html:not([data-device="phone"]) .pv-grid { gap: 0; }
+html:not([data-device="phone"]) .pv-col,
+html[data-glass="on"]:not([data-device="phone"]) .pv-col { border: 0; border-right: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; }
+html:not([data-device="phone"]) .pv-slot:last-child .pv-col { border-right: 0; }
+/* Badge, name, quota, gap, model, enlarge on one line; status on its own line. When space runs out the model shortens first; names stop at 110px. */
+.pv-head { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) minmax(0, auto) auto; row-gap: 2px; border-bottom: 0; padding: 12px 14px 8px; }
+.pv-head > * { grid-row: 1; }
+.pv-head > .pv-head-name { grid-column: 2; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-head > .partner-chip-wrap { grid-column: 5; min-width: 0; }
+.pv-head > .pet-icon { grid-column: 6; }
+.pv-head > .pet-status { grid-row: 2; grid-column: 2 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-head-name { font-weight: 600; font-size: 14px; }
+.pv-model { min-width: 0; border-color: transparent; background: none; font-family: inherit; font-size: 12px; max-width: min(132px, 100%); }
+.pv-body { padding-inline: 14px; }
+.pv-line.mine { background: var(--bg-hover); }
+/* The column head already carries the partner's colour; inline partner colours are too dark to read on dark. */
+.pv-name { color: var(--text-1) !important; }
+.pv-text { font-size: 13.5px; }
+.pv-foot { border-top: 0; }
+.pv-input { background: var(--bg-surface); }
+
+/* ── Settings and usage ── */
+/* Partner colours as text need a lighter step on dark. */
+[data-theme="dark"] .v-card .v-mult.num { --gemini: #8E8CFF; --codex: #2BB3C6; }
+.settings-nav { border: 0; background: none; box-shadow: none; padding: 0; }
+.settings-group button[aria-current="page"] { background: var(--bg-hover); border-color: transparent; }
+.settings-search { box-shadow: none; }
+.set-assistant-banner { background: var(--bg-subtle); border-color: transparent; }
+
+@media (max-width: 1280px) {
+  /* Compact windows can drop shortcuts but must keep actionable send errors. */
+  .team-composer .composer-hint:not(:has(.composer-error)) { display: none; }
+  .team-composer .composer-hint:has(.composer-error) { display: block; flex-basis: 100%; }
+}
+
+/* The capsule is a control: clicking or dragging it must not select its text. */
+.pet { user-select: none; }
+/* S387: partners whose column does not fit wait here; the strip only exists when there are some. */
+.pv-more { display: flex; gap: 6px; padding: 10px 14px 0; overflow-x: auto; scrollbar-width: none; }
+.pv-more .target-chip { flex: none; }
+.pv-more-note { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.pv-more-note.waiting { color: var(--warn-text); }

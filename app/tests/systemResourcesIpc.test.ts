@@ -36,7 +36,7 @@ function makeFakeIpc() {
 }
 
 const SNAP: SystemResourcesSnapshot = {
-  memoryPercent: 62.5,
+  memoryFreeGb: 8, memoryPercent: 62.5,
   cpuPercent: 12,
   gpuPercent: null,
   vramPercent: null,
@@ -44,10 +44,10 @@ const SNAP: SystemResourcesSnapshot = {
 };
 
 describe('systemResources IPC (S348)', () => {
-  it('registers exactly one channel that takes zero arguments', () => {
+  it('registers its two channels, each taking zero arguments', () => {
     const { ipc, handlers } = makeFakeIpc();
     const controller = registerSystemResourcesIpc(() => null, { ipcMain: ipc as never, sampler: { read: async () => SNAP } });
-    expect([...handlers.keys()]).toEqual([SYSTEM_RESOURCES_CHANNELS.read]);
+    expect([...handlers.keys()]).toEqual(['systemResources:read', 'systemResources:details']);
     expect(SYSTEM_RESOURCES_CHANNELS.read).toBe('systemResources:read');
     controller.dispose();
     expect([...handlers.keys()]).toEqual([]);
@@ -115,10 +115,10 @@ describe('systemResources IPC (S348)', () => {
     };
     expect(result.ok).toBe(true);
     expect(Object.keys(result.data ?? {}).sort()).toEqual(
-      ['cpuPercent', 'diskFreeGb', 'gpuPercent', 'memoryPercent', 'vramPercent'].sort()
+      ['cpuPercent', 'diskFreeGb', 'gpuPercent', 'memoryFreeGb', 'memoryPercent', 'vramPercent'].sort()
     );
     controller.dispose();
     controller.dispose();
-    expect(handlers.has('systemResources:read')).toBe(false);
+    expect(handlers.size).toBe(0);
   });
 });

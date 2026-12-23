@@ -187,6 +187,15 @@ export function createSystemResourceSampler(options: SystemResourceSamplerOption
     }
   };
 
+  const readFreeGb = (): number | null => {
+    try {
+      const free = freemem();
+      return totalmem() > 0 && Number.isFinite(free) && free >= 0 ? round1(free / 1024 ** 3) : null;
+    } catch {
+      return null;
+    }
+  };
+
   const readMemory = (): number | null => {
     try {
       return memoryPercent(totalmem(), freemem());
@@ -207,6 +216,7 @@ export function createSystemResourceSampler(options: SystemResourceSamplerOption
       const diskFreeGb = await readDiskFreeGb(statfs);
       return {
         memoryPercent: memory,
+        memoryFreeGb: readFreeGb(),
         cpuPercent,
         gpuPercent: gpu ? gpu.gpuPercent : null,
         vramPercent: gpu ? gpu.vramPercent : null,

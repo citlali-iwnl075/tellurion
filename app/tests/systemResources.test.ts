@@ -76,6 +76,7 @@ describe('system resource helpers (S348)', () => {
     const first = await sampler.read();
     expect(first).toEqual({
       memoryPercent: 50,
+      memoryFreeGb: 8,
       cpuPercent: null,
       gpuPercent: 34,
       vramPercent: 50,
@@ -112,6 +113,7 @@ describe('system resource helpers (S348)', () => {
     });
     expect(await failed.read()).toEqual({
       memoryPercent: 75,
+      memoryFreeGb: 0,
       cpuPercent: null,
       gpuPercent: null,
       vramPercent: null,
@@ -151,6 +153,7 @@ describe('system resource helpers (S348)', () => {
     });
     await expect(sampler.read()).resolves.toEqual({
       memoryPercent: null,
+      memoryFreeGb: null,
       cpuPercent: null,
       gpuPercent: 1,
       vramPercent: 10,
@@ -162,7 +165,7 @@ describe('system resource helpers (S348)', () => {
     const sampler = createSystemResourceSampler();
     const snap = await sampler.read();
     expect(Object.keys(snap).sort()).toEqual(
-      ['cpuPercent', 'diskFreeGb', 'gpuPercent', 'memoryPercent', 'vramPercent'].sort()
+      ['cpuPercent', 'diskFreeGb', 'gpuPercent', 'memoryFreeGb', 'memoryPercent', 'vramPercent'].sort()
     );
     expect(snap.memoryPercent === null || (snap.memoryPercent >= 0 && snap.memoryPercent <= 100)).toBe(true);
     expect(snap.cpuPercent === null || (snap.cpuPercent >= 0 && snap.cpuPercent <= 100)).toBe(true);

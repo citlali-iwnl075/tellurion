@@ -547,6 +547,7 @@ contextBridge.exposeInMainWorld('tellurion', {
   /** S348 系统资源：团队栏「系统资源」面板取数 (main/systemResourcesIpc.ts). Results are { ok, data: SystemResourcesSnapshot } or { ok: false, code }. */
   systemResources: {
     read: exactly('systemResources:read', 0),
+    details: exactly('systemResources:details', 0),
   },
   /** S239: "值班模型" master switch (main/duty/dutySettingsIpc.ts), default on. Results are { ok, data: { enabled } } or { ok: false, code }. */
   dutyEnabled: {

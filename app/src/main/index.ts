@@ -43,7 +43,7 @@ import { registerDailyQuotaIpc } from './duty/dailyQuotaIpc';
 import { registerCustomModelsIpc } from './customModelsIpc';
 
 const PRELOAD = join(__dirname, '../preload/index.js');
-const ICON = app.isPackaged ? join(process.resourcesPath, 'app.ico') :
+const ICON = app.isPackaged ? join(process.resourcesPath, process.platform === 'darwin' ? 'app.png' : 'app.ico') :
   join(app.getAppPath(), 'resources', 'brand', process.platform === 'win32' ? 'app.ico' : 'app.png');
 if (process.platform === 'win32') app.setAppUserModelId('app.tellurion.desktop');
 

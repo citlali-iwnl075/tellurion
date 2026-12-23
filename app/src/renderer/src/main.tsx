@@ -44,6 +44,7 @@ import '@/styles/calm.css';
 import '@/styles/fluid.css';
 import '@/styles/dialogs.css';
 import '@/styles/draftBox.css';
+import '@/styles/resourcePill.css';
 
 // Browser preview (no Electron): run every screen against an in-memory service with demo data.
 if (!(window as { tellurion?: unknown }).tellurion) {

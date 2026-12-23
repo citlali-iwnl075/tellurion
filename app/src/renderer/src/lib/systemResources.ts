@@ -8,8 +8,10 @@ import { host } from '@/lib/host';
 import type { SystemResourcesResult, SystemResourcesSnapshot } from '../../../shared/systemResources/types';
 
 export const SYSTEM_RESOURCES_POLL_MS = 5000;
+/** The closed pill only needs memory and disk, so it asks less often. */
+export const SYSTEM_RESOURCES_IDLE_MS = 15000;
 
-export function useSystemResources(): { available: boolean; snapshot: SystemResourcesSnapshot | null } {
+export function useSystemResources(pollMs = SYSTEM_RESOURCES_POLL_MS): { available: boolean; snapshot: SystemResourcesSnapshot | null } {
   const bridge = host()?.systemResources ?? null;
   const [snapshot, setSnapshot] = useState<SystemResourcesSnapshot | null>(null);
 
@@ -37,7 +39,7 @@ export function useSystemResources(): { available: boolean; snapshot: SystemReso
     const start = (): void => {
       if (timer !== null) return;
       tick();
-      timer = setInterval(tick, SYSTEM_RESOURCES_POLL_MS);
+      timer = setInterval(tick, pollMs);
     };
     const stop = (): void => {
       if (timer === null) return;
@@ -56,7 +58,7 @@ export function useSystemResources(): { available: boolean; snapshot: SystemReso
       stop();
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [bridge]);
+  }, [bridge, pollMs]);
 
   return { available: !!bridge, snapshot };
 }

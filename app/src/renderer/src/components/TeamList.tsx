@@ -9,7 +9,6 @@ import { TeamCover } from './HomeSidebar';
 import { readPins, TeamRowMenu, togglePin } from './TeamRowMenu';
 import { PartnerBadge } from './Partner';
 import { MeteredLabel } from './MeteredLabel';
-import { TeamResources } from './TeamResources';
 
 const PREF = 'tellurion.teamListCollapsed';
 export function useTeamList(tablet: boolean, phone: boolean) {
@@ -147,7 +146,6 @@ export function TeamList({ teams, active, tags, partners, tablet, close, select,
       })}
     </ul>
     <TeamListQuotas partners={partners} />
-    <TeamResources />
   </aside>;
   return tablet ? <dialog className="tl-dialog" ref={panel} aria-label={t('team.pick')}
     onCancel={close} onClick={e => { if (e.target === panel.current) close(); }}>{list}</dialog> : list;

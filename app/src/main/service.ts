@@ -281,9 +281,8 @@ const ID = /^[A-Za-z0-9_-]{1,128}$/;
 const MAX_TEXT_BYTES = 64 * 1024;
 
 function executable(): string {
-  return app.isPackaged
-    ? join(process.resourcesPath, 'tellurion-service.exe')
-    : resolve(app.getAppPath(), '../service/target/debug/tellurion-service.exe');
+  const name = process.platform === 'win32' ? 'tellurion-service.exe' : 'tellurion-service';
+  return app.isPackaged ? join(process.resourcesPath, name) : resolve(app.getAppPath(), '../service/target/debug', name);
 }
 
 /** S147: shared workspace helper (global 工作目录 + team folder validation/creation). */

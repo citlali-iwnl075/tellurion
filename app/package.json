@@ -1,6 +1,6 @@
 {
   "name": "tellurion-app",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "description": "Tellurion desktop app: work with a team of equal AI partners.",
   "main": "out/main/index.js",
@@ -10,6 +10,7 @@
     "preview": "electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
+    "package:mac": "node scripts/package-mac.cjs",
     "package:win": "node scripts/package-win.cjs"
   },
   "dependencies": {

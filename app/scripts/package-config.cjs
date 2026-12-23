@@ -46,4 +46,21 @@ function builderConfig({ output, licenses }) {
 
 const { runtimeNotices } = require('./third-party-licenses.cjs');
 
-module.exports = { app, loadBuilderYml, builderConfig, runtimeNotices };
+// Build only through package-mac.cjs, with native Cargo output and the same MCP list.
+function macConfig({ output, licenses, binary }) {
+  const config = builderConfig({ output, licenses });
+  delete config.win;
+  config.productName = config.executableName;
+  config.publish = null;
+  config.mac = { identity: '-', hardenedRuntime: false, notarize: false,
+    signIgnore: ['/Contents/Resources/tellurion-service$'], icon: resolveFrom('resources/brand/app.icns') };
+  config.extraResources = config.extraResources.filter(r => !r.to.startsWith('src/main/stt/') && r.to !== 'app-update.yml')
+    .map(r => {
+      if (r.to === 'tellurion-service.exe') return { from: binary, to: 'tellurion-service' };
+      if (r.to === 'app.ico') return { from: resolveFrom('resources/brand/app.png'), to: 'app.png' };
+      return r;
+    });
+  return config;
+}
+
+module.exports = { macConfig, app, loadBuilderYml, builderConfig, runtimeNotices };

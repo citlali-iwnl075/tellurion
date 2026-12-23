@@ -4,6 +4,7 @@ import { useI18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/locales/zh-CN';
 import { UpdateNotice } from './UpdatesCard';
 import { BrandMark } from './Brand';
+import { ResourcePill } from './ResourcePill';
 import type { ShownPartnerStatus } from '@/lib/partnerStatus';
 import { SearchPalette, useSearchShortcut } from './SearchPalette';
 
@@ -107,6 +108,7 @@ export function TopBar({
       </nav>
 
       <div className="tb-right">
+        <ResourcePill />
         <div className="orbit-status-pill">
           <span className="status-dots">
             {partnerDots.map((d, i) => (

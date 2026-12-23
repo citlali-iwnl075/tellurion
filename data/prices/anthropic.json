@@ -258,6 +258,63 @@
     {
       "provider": "anthropic",
       "kind": "api",
+      "model": "claude-opus-5-6",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "2026-12-23 查官方价目补入（checked_at 须与档头一致）。Claude Opus 5.6 标准价（每百万 Token）：输入 $4、输出 $20、缓存读取 $0.20；5 分钟缓存写入 $5、1 小时缓存写入 $8 未计入。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.2,
+          "input_cache_miss": 4,
+          "output": 20
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "kind": "api",
+      "model": "claude-sonnet-5-6",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "2026-12-23 查官方价目补入（checked_at 须与档头一致）。Claude Sonnet 5.6 标准价（每百万 Token）：输入 $2、输出 $10、缓存读取 $0.10；5 分钟缓存写入 $2.50、1 小时缓存写入 $4 未计入。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.1,
+          "input_cache_miss": 2,
+          "output": 10
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "kind": "api",
+      "model": "claude-fable-5-2",
+      "currency": "USD",
+      "unit": "per_1m_tokens",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-20",
+      "status": "ok",
+      "note": "2026-12-23 查官方价目补入（checked_at 须与档头一致）。Claude Fable 5.2 标准价（每百万 Token）：输入 $8、输出 $40、缓存读取 $0.20；5 分钟缓存写入 $10、1 小时缓存写入 $16 未计入。",
+      "prices": [
+        {
+          "window": "all",
+          "input_cache_hit": 0.2,
+          "input_cache_miss": 8,
+          "output": 40
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "kind": "api",
       "model": "claude-opus-5-5",
       "aliases": [
         "opus"

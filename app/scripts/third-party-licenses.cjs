@@ -60,9 +60,9 @@ function runtimeNotices() {
   return result;
 }
 
-function rustNotices() {
+function rustNotices(platform) {
   const data = JSON.parse(execFileSync('cargo', ['metadata', '--offline', '--locked', '--format-version', '1',
-    '--filter-platform', target], { cwd: path.join(root, 'service'), windowsHide: true,
+    '--filter-platform', platform], { cwd: path.join(root, 'service'), windowsHide: true,
     encoding: 'utf8', timeout: 90000, maxBuffer: 32 << 20 }));
   const result = [];
   for (const dep of data.packages.filter(p => p.source)) {
@@ -77,11 +77,11 @@ function rustNotices() {
   return result;
 }
 
-function generate(file = output) {
+function generate(file = output, platform = target) {
   const sections = ['Tellurion — third-party licenses',
-    'Desktop runtime, bundled helpers, mobile Capacitor runtimes and Windows x64 Cargo graph (including build dependencies).\n' +
+    'Desktop runtime, bundled helpers, mobile Capacitor runtimes and ' + (platform === target ? 'Windows x64' : platform) + ' Cargo graph (including build dependencies).\n' +
     'See also THIRD_PARTY_NOTICES.md and Electron’s LICENSE.electron.txt and LICENSES.chromium.html.',
-    ...runtimeNotices(), ...rustNotices()];
+    ...runtimeNotices(), ...rustNotices(platform)];
   const bytes = Buffer.from(sections.join('\n\n') + '\n');
   checkText(bytes, path.basename(file));
   fs.mkdirSync(path.dirname(file), { recursive: true });

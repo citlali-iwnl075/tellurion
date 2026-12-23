@@ -35,6 +35,12 @@ describe('systemResources preload bridge (S348)', () => {
     expect(fake.invoke).toHaveBeenLastCalledWith('systemResources:read');
   });
 
+  it('forwards details the same way (S493)', async () => {
+    fake.invoke.mockResolvedValueOnce({ ok: false, code: 'UNAVAILABLE' });
+    await (bridge() as unknown as { details(): Promise<unknown> }).details();
+    expect(fake.invoke).toHaveBeenLastCalledWith('systemResources:details');
+  });
+
   it('rejects unexpected arguments locally (INVALID, no IPC)', async () => {
     const before = fake.invoke.mock.calls.length;
     await expect(bridge().read('extra')).resolves.toEqual({ ok: false, code: 'INVALID' });

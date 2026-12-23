@@ -84,6 +84,21 @@ const output = ['out/main/index.js', 'out/preload/index.js', 'out/renderer/index
 const resources = [...names.map(n => 'mcp/' + n), 'mcp/chunks/index-12345678.js'];
 
 describe('portable package verification', () => {
+  it('uses a native service and ad-hoc signed, unpublished Mac config without Windows-only resources', () => {
+    const binary = path.resolve(appDir, 'native', 'tellurion-service');
+    const cfg = packaging.macConfig({ output: 'mac', binary, licenses: 'notices' });
+    expect(cfg.mac).toMatchObject({ identity: '-', hardenedRuntime: false, notarize: false });
+    expect(cfg.publish).toBeNull();
+    const paths = new Map(cfg.extraResources.map((r: { from: string; to: string }) => [r.to, r.from]));
+    expect(paths.get('tellurion-service')).toBe(binary);
+    expect(paths.has('app.png')).toBe(true);
+    expect(paths.has('tellurion-service.exe')).toBe(false);
+    expect(paths.has('src/main/stt/whisper_worker.py')).toBe(false);
+    const data = JSON.stringify({ reason: 'compiler-artifact', target: { name: 'tellurion-service', kind: ['bin'] }, executable: binary });
+    expect(verify.serviceArtifact(data, true)).toBe(binary);
+    expect(() => verify.serviceArtifact(data)).toThrow();
+  });
+
   it('accepts all six exact entries, including the resource mappings in the yml', () => {
     expect(output.every(file => verify.buildFile(file))).toBe(true);
     expect(verify.requiredChunks(new Set(output))).toEqual([chunk]);

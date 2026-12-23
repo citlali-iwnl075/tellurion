@@ -191,3 +191,15 @@ describe('projectGroups', () => {
     ]);
   });
 });
+
+describe('named local logs (S500)', () => {
+  it('groups by project name, ranks them above unassigned, and lets a channel win', () => {
+    const groups = projectGroups([
+      rec({ partnerId: 'claude', input: 5, projectName: 'Old team' }),
+      rec({ partnerId: 'codex', input: 7, projectName: 'Old team' }),
+      rec({ partnerId: 'claude', input: 100 }),
+      rec({ partnerId: 'claude', input: 3, projectId: 't1', projectName: 'Old team' }),
+    ], [team('t1', 'Site', 'D:\\work\\Site')]);
+    expect(groups.map((g) => [g.kind, g.title, g.tokens])).toEqual([['named', 'Old team', 12], ['folder', 'Site', 3], ['unassigned', null, 100]]);
+  });
+});

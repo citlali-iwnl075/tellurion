@@ -63,7 +63,7 @@ describe('S211 tokens: light contrast tokens', () => {
     }
     // 替换数量（61 处：tellurion 7 + app 54；S214 新增 1 处 .trace-step-ok.bad；S244 新增 2 处 .team-quota-item mid/low；S277b 新增 4 处 .team-quota-row low/stop；S294 新增 4 处 .rev-error/.rev-notice/.rev-line-add/.rev-line-del；S325 tellurion 新增 1 处 .team-danger-title；S348 tellurion 新增 1 处 .tl-resources 高占用警告）
     const count = (s: string) => ['ok', 'warn', 'danger'].reduce((n, t) => n + [...stripComments(s).matchAll(new RegExp('(?<![\\w-])color:\\s*var\\(--' + t + '-text[,)]', 'g'))].length, 0);
-    expect(count(tell)).toBe(10); // S332: team sidebar high usage
+    expect(count(tell)).toBe(9); // S332: team sidebar high usage; S493 moved the resource rows out
     // S337 adds the download error text. Keep the fill checks above and verify its selector.
     expect(stripComments(app)).toMatch(/\.att-save\s+\[role="alert"\]\s*\{[^}]*color:\s*var\(--danger-text\)/);
     expect(count(app)).toBe(67); // S402: daily limit near / reached; S436: board delete hover

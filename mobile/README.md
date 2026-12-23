@@ -39,7 +39,8 @@ PNGs in `assets/` into every Android / iOS size with `@capacitor/assets`.
 The APK check must pass before delivery. It compares all 15 launcher PNGs and the default splash
 against the reviewed versionCode 9 build (8a0bd4f). If the artwork or PNG encoding changes,
 review the packaged images before updating scripts/android-brand.json. Never regenerate the
-reference hashes from an unverified build.
+reference from an unverified build. `check-apk-brand.py --write <apk>` prints a new reference; it
+compares the pictures, not the file bytes, because Windows and Linux compress PNGs differently.
 
 ## Configuration notes
 

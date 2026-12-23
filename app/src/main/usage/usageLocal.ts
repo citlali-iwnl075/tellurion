@@ -133,6 +133,10 @@ export const CACHE_VERSION = 2;
 export const MAX_LEDGER_BYTES = 64 * 1024 * 1024;
 export const CACHE_DIR_NAME = 'usage';
 export const CACHE_FILE_NAME = 'local.json';
+/** Optional, placed by hand and only read: `{ version: 1, files: { "<cache key>": "<project name>" } }`. */
+export const PROJECT_NAMES_FILE = 'imported-projects.json';
+const MAX_PROJECT_NAMES_BYTES = 4 * 1024 * 1024;
+const IMPORTED_DEEPSEEK = /^imported-deepseek(-[\w-]+)?\.json$/i;
 /** Suffix of a kept tally: a deleted log's numbers set aside when a new file takes over its path. */
 export const KEPT_MARK = '#kept:';
 /** Suffix of a broken cache backup, followed by the clock value (`local.json.broken-<time>`). */
@@ -184,7 +188,7 @@ export function cacheFilePath(userDataPath: string): string {
   return path.join(userDataPath, CACHE_DIR_NAME, CACHE_FILE_NAME);
 }
 
-function pathKey(filePath: string): string {
+export function pathKey(filePath: string): string {
   return createHash('sha256').update(path.resolve(filePath)).digest('hex').slice(0, 24);
 }
 
@@ -354,6 +358,7 @@ export function createLocalUsage(options: LocalUsageOptions): LocalUsageService 
   let runningPass: Promise<void> | null = null;
   let lastPassEndedAt: number | null = null;
   let memo: LocalUsageData | null = null;
+  let projectNames = new Map<string, string>();
   let activeCancel: (() => void) | null = null;
 
   const roots = (): Array<{ root: string; partner: LocalUsagePartner; file?: boolean; pattern?: RegExp }> => {
@@ -372,6 +377,39 @@ export function createLocalUsage(options: LocalUsageOptions): LocalUsageService 
       // DeepSeek dsh usage ledger: a single read-only JSON document.
       { root: path.resolve(path.join(dshBase, 'dsh-usage', 'usage-ledger.json')), partner: 'deepseek', file: true },
     ];
+  };
+
+  /**
+   * DeepSeek usage carried over from an earlier app (`imported-deepseek.json`, `imported-deepseek-<x>.json`),
+   * in the same ledger format. Placed by hand; never written here.
+   */
+  const importedLedgers = async (failedPartners: Set<LocalUsagePartner>): Promise<string[]> => {
+    const dir = path.dirname(cachePath);
+    try {
+      return (await fsp.readdir(dir)).filter((name) => IMPORTED_DEEPSEEK.test(name)).map((name) => path.join(dir, name));
+    } catch (err) {
+      if (!isMissingPath(err)) failedPartners.add('deepseek');
+      return [];
+    }
+  };
+
+  /** Read the project names again on every pass. A missing file means no names; a broken one keeps the last good names. */
+  const loadProjectNames = async (): Promise<void> => {
+    const file = path.join(path.dirname(cachePath), PROJECT_NAMES_FILE);
+    try {
+      const st = await fsp.lstat(file);
+      if (!st.isFile() || st.size > MAX_PROJECT_NAMES_BYTES) throw new Error('invalid project names file or size');
+      const parsed = JSON.parse(await fsp.readFile(file, 'utf8')) as { version?: unknown; files?: unknown } | null;
+      if (parsed?.version !== 1 || typeof parsed.files !== 'object' || parsed.files === null || Array.isArray(parsed.files)) throw new Error('imported-projects.json is not valid');
+      const names = new Map<string, string>();
+      for (const [key, name] of Object.entries(parsed.files)) {
+        if (typeof name === 'string' && name.trim()) names.set(key, name.trim().slice(0, 120));
+      }
+      projectNames = names;
+    } catch (err) {
+      if (isMissingPath(err)) projectNames = new Map();
+      else logger(err);
+    }
   };
 
   const brokenPrefix = (): string => `${path.basename(cachePath)}${BROKEN_MARK}`;
@@ -714,7 +752,11 @@ export function createLocalUsage(options: LocalUsageOptions): LocalUsageService 
     const discovered: DiscoveredFile[] = [];
     const statErrors = { n: 0 };
     const failedPartners = new Set<LocalUsagePartner>();
+    await loadProjectNames();
     for (const spec of roots()) await discover(spec, discovered, statErrors, failedPartners);
+    for (const file of await importedLedgers(failedPartners)) {
+      await discover({ root: file, partner: 'deepseek', file: true }, discovered, statErrors, failedPartners);
+    }
     // Small files first: a budget-limited pass still harvests the most files.
     discovered.sort((a, b) => a.size - b.size || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 
@@ -727,6 +769,13 @@ export function createLocalUsage(options: LocalUsageOptions): LocalUsageService 
     for (const file of discovered) {
       discoveredKeys.add(file.key);
       let cached: CacheFileEntry | undefined = cache.files[file.key];
+      // Imported ledgers are replaceable snapshots, not append-only logs. Re-read
+      // a restored snapshot even if its metadata matches. Keep the old tally only
+      // until a valid replacement loads, never alongside the corrected numbers.
+      if (cached?.gone && file.partner === 'deepseek' && IMPORTED_DEEPSEEK.test(path.basename(file.path))) {
+        cached = { ...cached, done: false };
+        delete cached.gone;
+      }
       if (cached && cached.gone) {
         // A file appeared at the path of a deleted log: move the old tally
         // aside (an unrelated new file must never overwrite it) and read this
@@ -850,17 +899,19 @@ export function createLocalUsage(options: LocalUsageOptions): LocalUsageService 
   const buildData = (): LocalUsageData => {
     const seen = new Set<string>();
     const map = new Map<string, LocalUsageRow>();
-    for (const entry of Object.values(cache.files)) {
+    for (const [fileKey, entry] of Object.entries(cache.files)) {
+      // A kept tally belongs to the same log as the path it was set aside from.
+      const project = projectNames.get(fileKey.split(KEPT_MARK)[0]!);
       for (const rec of entry.records) {
         const dedupeKey = `${entry.partner}|${rec[0]}`;
         if (seen.has(dedupeKey)) continue;
         seen.add(dedupeKey);
         const day = rec[1];
         const model = rec[2] || 'unknown';
-        const key = `${entry.partner}\u0000${day}\u0000${model}`;
+        const key = `${entry.partner}\u0000${day}\u0000${model}\u0000${project ?? ''}`;
         let row = map.get(key);
         if (!row) {
-          row = { partner: entry.partner, day, model, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, requests: 0 };
+          row = { partner: entry.partner, day, model, ...(project ? { project } : {}), input: 0, output: 0, cacheRead: 0, cacheWrite: 0, requests: 0 };
           map.set(key, row);
         }
         row.input += rec[3];
@@ -874,7 +925,8 @@ export function createLocalUsage(options: LocalUsageOptions): LocalUsageService 
       if (a.day !== b.day) return a.day < b.day ? 1 : -1;
       if (a.partner !== b.partner) return a.partner < b.partner ? -1 : 1;
       if (a.model !== b.model) return a.model < b.model ? -1 : 1;
-      return 0;
+      const [pa, pb] = [a.project ?? '', b.project ?? ''];
+      return pa < pb ? -1 : pa > pb ? 1 : 0;
     });
     const totals: LocalUsageTotals = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, requests: 0 };
     for (const row of rows) addTotals(totals, row);

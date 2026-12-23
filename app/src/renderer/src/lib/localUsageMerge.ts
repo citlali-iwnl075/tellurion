@@ -2,8 +2,8 @@
 // Token page's UsageRecord list, priced with the same data/prices table as the
 // service's own usage.
 //
-// Local rows are aggregated by day / partner / model and carry no project, so every
-// record gets projectId null (shown as 未归类 on the Projects tab). The local
+// Local rows have no channel, so every record gets projectId null. A row whose log has a
+// project name keeps it in projectName; the rest show as 未分项目 on the Projects tab. The local
 // `partner` values (claude / codex / gemini / deepseek) are existing partner ids;
 // anything else is bucketed into a synthetic 'other' partner.
 
@@ -94,7 +94,7 @@ export function localUsageRecords(
       estimatedRows.push({ day: row.day, partnerId });
     }
 
-    records.push({ day: row.day, partnerId, projectId: null, input, output, cacheRead, valueUsd });
+    records.push({ day: row.day, partnerId, projectId: null, ...(row.project ? { projectName: row.project } : {}), input, output, cacheRead, valueUsd });
   }
 
   return { records, unpricedRows, estimatedRows, hasOther };

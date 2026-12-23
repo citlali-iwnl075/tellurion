@@ -13,6 +13,8 @@ export interface LocalUsageRow {
   day: string;
   /** Model name as written in the CLI log; 'unknown' when the log has none. */
   model: string;
+  /** Project name from the optional `imported-projects.json`; absent when the log is not listed there. */
+  project?: string;
   /**
    * Total input tokens, INCLUDING cacheRead and cacheWrite (same convention as
    * the service UsageRow `input`). Uncached input = max(0, input - cacheRead - cacheWrite).

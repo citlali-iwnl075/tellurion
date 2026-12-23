@@ -187,7 +187,7 @@ jobs:
       - name: Local network prompt for pinned HTTPS over Tailscale
         run: |
           PLIST=mobile/ios/App/App/Info.plist
-          plutil -insert NSLocalNetworkUsageDescription -string "通过 Tailscale 私网查看已配对电脑的团队任务进度" "$PLIST"
+          plutil -insert NSLocalNetworkUsageDescription -string "通过 Tailscale 私网查看已配对电脑的团队任务进度 / See team progress from your paired computer over Tailscale" "$PLIST"
           plutil -lint "$PLIST"
       - name: Build without code signing
         working-directory: mobile/ios/App

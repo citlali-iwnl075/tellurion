@@ -214,7 +214,7 @@ export function OverviewTab({ view, extrasUsd }: { view: UsageView; extrasUsd: n
   const recentEmpty = days.every((d) => d.tokens === 0);
   const projects = useProjectGroups(view.records)
     .filter((p) => p.kind !== 'unassigned')
-    .slice(0, 3);
+    .slice(0, 5);
   const total = Math.max(1, view.summary.tokens);
   const top = projects[0]?.tokens ?? 1;
 

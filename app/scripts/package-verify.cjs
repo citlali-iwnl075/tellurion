@@ -56,12 +56,12 @@ function resourceHash(file, label) {
 }
 
 // Use the artifact reported by this Cargo invocation, even with a custom target directory.
-function serviceArtifact(messages) {
+function serviceArtifact(messages, mac = false) {
   const artifacts = messages.trim().split(/\r?\n/).map(line => JSON.parse(line))
     .filter(m => m.reason === 'compiler-artifact' && m.target.name === 'tellurion-service' &&
       m.target.kind.includes('bin') && m.executable);
   if (artifacts.length !== 1 || !path.isAbsolute(artifacts[0].executable) ||
-      path.basename(artifacts[0].executable) !== 'tellurion-service.exe') throw Error('Missing or ambiguous service artifact');
+      path.basename(artifacts[0].executable) !== (mac ? 'tellurion-service' : 'tellurion-service.exe')) throw Error('Missing or ambiguous service artifact');
   return artifacts[0].executable;
 }
 
@@ -78,7 +78,7 @@ function listFiles(dir) {
 }
 
 // Take a snapshot before builder runs. Never compare two files read only after copying.
-function snapshotResources(items, chunks, serviceHash) {
+function snapshotResources(items, chunks, serviceHash, mac = false) {
   const hashes = new Map();
   function add(rel, file) {
     if (hashes.has(rel) || !rel || rel.includes(':') || rel.split('/').some(s => !s || s === '.' || s === '..')) {
@@ -95,7 +95,7 @@ function snapshotResources(items, chunks, serviceHash) {
       for (const file of files) add(rel + '/' + file, path.join(from, file));
     } else add(rel, from);
   }
-  if (hashes.get('tellurion-service.exe') !== serviceHash) throw Error('Service changed before packaging');
+  if (hashes.get(mac ? 'tellurion-service' : 'tellurion-service.exe') !== serviceHash) throw Error('Service changed before packaging');
   verifyMcp(hashes.keys(), chunks);
   return hashes;
 }

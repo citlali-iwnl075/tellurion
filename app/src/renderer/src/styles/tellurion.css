@@ -633,26 +633,6 @@
   .tl-used b { font-weight: var(--weight-medium); color: var(--text-1); }
   .tl-used[data-low="true"] b { color: var(--danger-text); }
   .tl-metered { font-size: 11px; text-align: center; overflow-wrap: anywhere; }
-  /* S348: 系统资源（团队栏底部，排在额度栏下面；四行迷你进度条 + C 盘剩余） */
-  .tl-resources { flex: none; display: flex; flex-direction: column; border-top: 1px solid var(--border);
-    padding: var(--space-10) 8px; margin-top: var(--space-8); color: var(--text-2); font-size: var(--text-xs); }
-  .tl-resources h3 { margin: 0 0 var(--space-8); font: inherit; }
-  .tl-resources ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-6); }
-  .tl-resources li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
-    column-gap: var(--space-6); min-width: 0; }
-  .tl-res-name { white-space: nowrap; }
-  .tl-res-bar { position: relative; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
-  .tl-res-bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--brand);
-    transition: width 0.3s ease; }
-  .tl-res-val { font-weight: var(--weight-medium); color: var(--text-1); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tl-resources li[data-high="true"] .tl-res-val { color: var(--danger-text); }
-  .tl-resources li[data-high="true"] .tl-res-bar i { background: var(--danger); }
-  .tl-resources li[data-resource="disk"] { grid-template-columns: auto minmax(0, 1fr); }
-  .tl-resources li[data-resource="disk"] .tl-res-val { text-align: right; }
-  @media (prefers-reduced-motion: reduce) {
-    .tl-res-bar i { transition: none; }
-  }
-
   .team-layout {
     position: relative; display: grid; grid-template-columns: 1fr 370px; flex: 1; min-height: 0;
   }

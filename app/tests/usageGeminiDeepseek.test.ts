@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/p
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cacheFilePath, createLocalUsage, type LocalUsageService } from '../src/main/usage/usageLocal';
+import { cacheFilePath, createLocalUsage, pathKey, type LocalUsageService } from '../src/main/usage/usageLocal';
 import type { LocalUsageData } from '../src/shared/usageLocal/types';
 
 const tempDirs: string[] = [];
@@ -299,6 +299,77 @@ describe('DeepSeek dsh usage ledger', () => {
       expect(serialized).not.toContain(secret);
       expect(cacheText).not.toContain(secret);
     }
+  });
+
+  it('adds usage carried over from an earlier app to the dsh ledger (S495)', async () => {
+    const root = await makeRoot();
+    const entry = (inputTokens: number) => ({ 'deepseek-flash': { inputTokens, outputTokens: 1, cacheReadTokens: 10, calls: 0 } });
+    await writeLedger(root.home, { version: 1, days: { '2026-12-15': { 'deepseek-account': entry(5) } } });
+    const file = join(dirname(cacheFilePath(root.userData)), 'imported-deepseek.json');
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, JSON.stringify({ version: 1, days: {
+      '2026-12-15': { 'old-deepseek': entry(20) }, '2026-12-16': { 'old-deepseek': entry(30) },
+    } }), 'utf8');
+    const r = await makeService(root).scan();
+    expect(r.ok && r.data.rows.map((x) => [x.day, x.input, x.output, x.cacheRead])).toEqual([
+      ['2026-12-16', 40, 1, 10], ['2026-12-15', 45, 2, 20],
+    ]);
+  });
+
+  it('keeps a missing imported ledger but replaces its tally when a corrected copy returns', async () => {
+    const root = await makeRoot();
+    const dir = dirname(cacheFilePath(root.userData));
+    await mkdir(dir, { recursive: true });
+    const file = join(dir, 'imported-deepseek-2.json');
+    const write = (inputTokens: number) => writeFile(file, JSON.stringify({
+      version: 1, days: { '2026-12-15': { 'old-deepseek': { 'deepseek-flash': { inputTokens } } } },
+    }));
+    let svc = makeService(root);
+    const total = async () => {
+      const r = await svc.scan();
+      return r.ok && r.data.totals.input;
+    };
+    await write(20);
+    expect(await total()).toBe(20);
+    await rm(file);
+    expect(await total()).toBe(20);
+    svc.dispose();
+    svc = makeService(root);
+    await writeFile(file, '{ broken');
+    expect(await total()).toBe(20);
+    await write(35);
+    expect(await total()).toBe(35);
+    expect(await total()).toBe(35);
+  });
+
+  it('splits usage by the project names in imported-projects.json, and picks up changes to that file (S500)', async () => {
+    const root = await makeRoot();
+    const dir = dirname(cacheFilePath(root.userData));
+    await mkdir(dir, { recursive: true });
+    const one = join(dir, 'imported-deepseek.json');
+    const two = join(dir, 'imported-deepseek-2.json');
+    const ledger = (provider: string, inputTokens: number) =>
+      JSON.stringify({ version: 1, days: { '2026-12-15': { [provider]: { 'deepseek-flash': { inputTokens, outputTokens: 0, calls: 1 } } } } });
+    await writeFile(one, ledger('old-deepseek', 20), 'utf8');
+    await writeFile(two, ledger('old-deepseek-2', 30), 'utf8');
+    await writeFile(join(dir, 'imported-deepseek.json.bak'), ledger('old-deepseek-3', 99), 'utf8');
+    const names = join(dir, 'imported-projects.json');
+    await writeFile(names, JSON.stringify({ version: 1, files: { [pathKey(one)]: ' Site ', nope: 'Other' } }), 'utf8');
+    const svc = makeService(root);
+    const rows = async () => {
+      const r = await svc.scan();
+      return r.ok ? r.data.rows.map((x) => [x.project, x.input]) : null;
+    };
+    expect(await rows()).toEqual([[undefined, 30], ['Site', 20]]);
+    await writeFile(names, JSON.stringify({ version: 1, files: { [pathKey(one)]: 'A', [pathKey(two)]: 'A' } }), 'utf8');
+    expect(await rows()).toEqual([['A', 50]]);
+    await writeFile(names, '{ broken', 'utf8');
+    expect(await rows()).toEqual([['A', 50]]);
+    await writeFile(names, JSON.stringify({ version: 1, files: [] }), 'utf8');
+    expect(await rows()).toEqual([['A', 50]]);
+    await rm(names);
+    expect(await rows()).toEqual([[undefined, 50]]);
+    expect(await readFile(cacheFilePath(root.userData), 'utf8')).not.toContain('Site');
   });
 
   it('sorts rows per day partner ASC (deepseek before gemini) and model ASC', async () => {

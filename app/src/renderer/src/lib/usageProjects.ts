@@ -15,7 +15,7 @@ export interface ProjectChannel {
   workspaceDir?: string | null;
 }
 
-export type ProjectKind = 'folder' | 'team' | 'unassigned' | 'legacy';
+export type ProjectKind = 'folder' | 'team' | 'named' | 'unassigned' | 'legacy';
 
 export interface ProjectIdentity {
   key: string;
@@ -89,6 +89,9 @@ export function createProjectClassifier(channels: ProjectChannel[]): (record: Us
       const id = team.teamId || team.id;
       const title = team.name || id;
       return { key: `team:${id}`, kind: 'team', title, folder: null, legacyId: null };
+    }
+    if (record.projectName) {
+      return { key: `named:${record.projectName}`, kind: 'named', title: record.projectName, folder: null, legacyId: null };
     }
     if (record.projectId) {
       return { key: `legacy:${record.projectId}`, kind: 'legacy', title: null, folder: null, legacyId: record.projectId };

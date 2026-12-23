@@ -24,6 +24,8 @@ export interface UsageRecord {
   teamId?: string | null;
   channelId?: string | null;
   channelKind?: ChannelKind | null;
+  /** Name given to a local CLI log (see LocalUsageRow.project); only used when the row has no channel. */
+  projectName?: string | null;
   input: number;
   output: number;
   cacheRead: number;

@@ -1,45 +1,54 @@
-# Tellurion
+<p align="center"><img src="docs/images/hero-zh.jpg" alt="Tellurion：几位 AI，一个团队。电脑和手机显示同一个团队。" width="100%"></p>
 
-[English](README.md)
+<p align="center"><a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a></p>
 
-Tellurion 是一个 Windows 桌面 App，让多个 AI 伙伴在同一个团队频道里一起做事；手机 App 可以连到电脑上跟着看，也能派工。
+<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip">下载 Windows 版</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk">下载 Android 版</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">所有版本</a></p>
 
-## 下载
+Tellurion 把你已经在用的 AI 工具编成一个团队。Claude Code、Codex、Antigravity CLI 和 DeepSeek 在同一个频道里说话，看同一份任务看板，改同一个项目文件夹。它装在你的 Windows 电脑上，手机可以连过来。
 
-- Windows x64：[Tellurion-0.1.0-win-x64.zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip)
-- Android（测试包）：[Tellurion-0.1.0-android.apk](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk)
+## 一个频道，几位伙伴
 
-[所有版本](https://github.com/citlali-iwnl075/tellurion/releases)
+<p align="center"><img src="docs/images/team-zh.jpg" alt="团队频道里有四位 AI 伙伴，右边是任务看板" width="100%"></p>
 
-## 截图
+消息可以发给全队，也可以 @ 其中一位。每条回复下面都能展开，看它做了哪些步骤。伙伴正在忙时，消息可以先放进草稿箱，等它忙完再送出，也可以立刻送出。你能停下其中一位，也能让全队停下。
 
-![团队频道和看板](docs/images/team-zh.png)
+伙伴需要你决定时会发来提问。做完的成果会放进「提交」，由你验收，或写明理由退回。
 
-![Token 战绩](docs/images/usage-zh.png)
+## 出门用手机接着看
 
-<img src="docs/images/phone-zh.png" alt="手机端" width="320">
+<p align="center"><img src="docs/images/phones-zh.jpg" alt="手机端：审批请求、团队频道和任务看板" width="100%"></p>
 
-## 能做什么
+在手机上看频道、回答提问、批准某一步，或者派新任务。手机通过你自己的 Tailscale 网络直接连到电脑，中间没有 Tellurion 的服务器。
 
-- **一个团队频道，多位 AI 伙伴。** 把 Claude Code、Codex 或 Antigravity CLI 加成团队伙伴——各自用你电脑上已经安装并登录的 CLI 运行；也可以加入用 DeepSeek API 或其他 OpenAI 兼容端点服务的伙伴。发消息时发给全队，或 @ 你要的那位伙伴。
-- **伙伴做事时看得到进度。** 每条回复下面有一行步骤，显示它思考了多久、走过哪些工具步骤，可以展开看细节。伙伴还在做事时你发的消息会以附注形式送进正在运行的 Claude Code 回合，送不进去的会排在队列里；也可以只停掉某位伙伴，或让全队停下。不急的话可以先放进草稿箱，等伙伴忙完再一次送出。
-- **共用任务看板。** 建任务卡、指派给伙伴、设置依赖、改状态，大家看同一份清单。
-- **提问与提交集中在一处。** 伙伴需要你决定时会发提问卡；交付成果时会送出一份提交，你可以验收，或填理由退回；两者都在团队抽屉的「给你的」和「提交」分页里。
-- **Token 用量与花费一页看完。** Claude Code、Codex、Antigravity、DeepSeek 的用量并到同一页，有总览、日历、项目、明细四种视图，含输入、输出、缓存 token 与估算金额；本机日志删了，每日统计仍保留。
-- **团队记忆与文件历史。** 每个团队有一本记忆本，伙伴提的提议要你同意才会留下；伙伴改过的文件会留快照，可以逐行比对并还原。
-- **本机知识库。** 把电脑上的文件夹加入知识库，Tellurion 在本机抽取文字（含 PDF 与 Office 文件），可搜文件名与内容并显示出处；内建工具也让伙伴直接查询（实验中）。
-- **定时任务与每日简报（实验中）。** 设置 cron 时间，到点由 Tellurion 替你发消息给某个团队或伙伴（电脑要开着）；桌面服务每天还会发一份简报，汇总上次总结之后的讨论。简报由团队的「回话模型」撰写。
+## Token 花在哪里
 
-## 开始使用
+<p align="center"><img src="docs/images/usage-zh.jpg" alt="用量页：每位 AI 的 token、订阅等值和 API 花费" width="100%"></p>
 
-1. 下载上面的 Windows x64 压缩包并解压，让 `resources/` 和 `Tellurion.exe` 放在同一层，然后运行 `Tellurion.exe`。App 还没有代码签名，Windows 可能显示「未知发行者」；选「更多信息」再选「仍要运行」。
-2. 打开 Tellurion。本机服务会自动启动；你的团队、消息、设置与历史都留在这台电脑上。
-3. 连接你现有的东西：在「设置 → AI 伙伴 → 伙伴连接」里，Tellurion 会列出这台电脑上找到的 Claude Code、Codex、Antigravity CLI 程序（沿用你现有的 CLI 登录）；也可以在这里贴 DeepSeek API key，或加一个自定义 OpenAI 兼容伙伴并填入它的 key 与端点。
-4. 在首页点「新建团队」，把要的伙伴加进去，然后发出第一条消息。
+Claude Code、Codex、Antigravity 和 DeepSeek 的用量放在同一页，可以按日期、项目或 AI 来看。填上每个订阅付了多少钱，它会算出同样的 token 走 API 要花多少。金额是按公开价格估算的。本页图片用的都是示例数据。
 
-## 本地助手（选装）
+## 还有这些
 
-本地助手是 Tellurion 的内建帮手：装好模型后它会加入每个团队，平时安静，需要时帮你总结对话、说明伙伴做到哪了、提醒你哪位伙伴没连上，不花任何伙伴的额度。打开语音操控后，按住快捷键说话就能让它派工或操作电脑，动手前会先问你。默认不安装。在「本地模型」设置页选一个模型，Tellurion 便会下载所需文件。推荐模型连同引擎和语音文件约 3.3 GB；有 NVIDIA 显卡的电脑会改用更快的引擎和更准的语音文件，合计约 5.3 GB。最大的模型本身约 7 GB。下载后完全在这台电脑上通过 llama.cpp 在本机地址运行，不会调用云端模型；只支持 Windows x64。（实验功能。）
+- **团队记忆。** 伙伴提议要记住什么，你同意了才会留下。
+- **文件历史。** 伙伴改过的文件会留快照，可以逐行比对和还原。
+- **其他 AI 服务。** 兼容 OpenAI 接口的服务都能加成伙伴。
+- **知识库（实验中）。** 搜索你自己文件夹里的文字，包括 PDF 和 Office 文件，伙伴也能查。
+- **定时消息和每日简报（实验中）。** 电脑开着时才会运行。
+- **本地助手（选装，实验中）。** 在你电脑上运行的小模型，能总结对话、听语音指令，不花伙伴的额度。推荐的模型约 3.3 GB，有 NVIDIA 显卡时约 5.3 GB。
+
+## 安装
+
+| | |
+|---|---|
+| **Windows x64** | 下载 [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip)，解压后运行 `Tellurion.exe`，其他文件要留在同一个文件夹里。App 还没有代码签名，Windows 可能显示「未知发行者」；选「更多信息」，再选「仍要运行」。 |
+| **Android** | 安装 [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk)（测试版）。电脑上要装好 Tellurion，手机和电脑都要有 Tailscale。 |
+| **iPhone 和 iPad** | 还没有下载。iOS 安装包不带签名，安装时**要用你自己的 Apple ID 签名**，例如用 Sideloadly。免费的 Apple 帐号大约每 7 天要重签一次。有 Mac 的话，现在就能从源码构建，见 [`mobile/README.md`](mobile/README.md)。 |
+| **macOS** | 准备做，还没有。 |
+
+装好后建第一个团队：
+
+1. 打开「设置 → AI 伙伴 → 伙伴连接」。Tellurion 会列出电脑上找到的 Claude Code、Codex 和 Antigravity CLI，沿用它们现有的登录。DeepSeek API key 和自定义端点也在这里填。
+2. 在「大厅」点「新建团队」，选好伙伴，发出第一条消息。
+3. 要连手机，就在电脑上打开「设备」，用手机 App 扫配对码。
 
 ## 隐私
 
@@ -55,6 +64,9 @@ Tellurion 是一个 Windows 桌面 App，让多个 AI 伙伴在同一个团队�
 - 本地助手只支持 Windows x64。
 
 ## 从源码构建
+
+<details>
+<summary>需要的工具和指令</summary>
 
 需要：Node.js（含 npm）、Rust 工具链（cargo），在 Windows x64 上。打包桌面 App 还需要 MSVC 与 Windows SDK（见 `app/scripts/README.md`）。
 
@@ -87,6 +99,8 @@ Tellurion 是一个 Windows 桌面 App，让多个 AI 伙伴在同一个团队�
     npm run build
 
 `npm run build` 会把桌面版前端打包进 `mobile/www`；接着用 Capacitor CLI 加 Android 或 iOS 平台，再用 Android Studio 或 Xcode 构建（见 `mobile/README.md`）。
+
+</details>
 
 ## 共创者
 

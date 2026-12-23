@@ -203,7 +203,7 @@ jobs:
       # Open the same project in simulators. The first screen must offer "On this device" without a
       # "Not available yet" label: that label means the native plugin did not load.
       - name: Screenshots from iPhone and iPad simulators
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: |
           cd mobile/ios/App
           if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi

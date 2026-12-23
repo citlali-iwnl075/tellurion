@@ -99,7 +99,8 @@ async function walk() {
     client = await inspector(child);
     const main = code => client.evaluate('(()=>{const e=process.getBuiltinModule("module").createRequire(process.execPath)("electron");'+
       'const w=e.BrowserWindow.getAllWindows().find(b=>b.webContents.getURL().split("?")[0].endsWith("/renderer/index.html") && !b.webContents.getURL().includes("window="));return '+code+'})()');
-    await until(()=>client.evaluate('typeof process.getBuiltinModule === "function"'));
+    // The inspector answers before Node has set up its globals.
+    await until(()=>client.evaluate('typeof process === "object" && typeof process.getBuiltinModule === "function"').catch(()=>false));
     await until(()=>main('!!w && w.isVisible() && !w.webContents.isLoading()').catch(()=>false));
     assert.equal(await main('e.app.getPath("userData")'),profile);
     service = await until(()=>servicePid(child.pid));

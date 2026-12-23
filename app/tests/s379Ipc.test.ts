@@ -11,7 +11,7 @@ vi.mock('electron',() => ({
   app:{isPackaged:true,getPath:() => mock.path,once:mock.quit},
   ipcMain:{handle:(key:string,fn:(...args:unknown[])=>unknown) => mock.handlers.set(key,fn)},
 }));
-vi.mock('../src/main/programRuntime',() => ({windowsPrograms:()=>({})}));
+vi.mock('../src/main/programRuntime',() => ({windowsPrograms:()=>({}), execute:vi.fn()}));
 vi.mock('../src/main/providers',() => ({providerStore:()=>({providers:{}})}));
 vi.mock('../src/main/service',() => ({serviceClient:()=>null}));
 it.runIf(process.platform === 'win32')('limits updates to the main frame and persists opt-out and interruption',async () => {

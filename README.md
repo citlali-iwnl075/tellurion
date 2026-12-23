@@ -2,7 +2,7 @@
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></p>
 
-<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip">Download for Windows</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk">Download for Android</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">All versions</a></p>
+<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip">Download for Windows</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk">Download for Android</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">All versions</a></p>
 
 Tellurion puts the AI tools you already use into one team. Claude Code, Codex, Antigravity CLI and DeepSeek talk in the same channel, work from the same task board and change files in the same project folder. The app runs on your Windows computer, and your phone can connect to it.
 
@@ -35,14 +35,20 @@ Claude Code, Codex, Antigravity and DeepSeek usage on one page, by day, by proje
 - **Scheduled messages and daily briefs (experimental).** They run while the computer is on.
 - **Local assistant (optional, experimental).** A small model on your own computer that sums up conversations and can take voice commands. It uses no partner's quota. The recommended download is about 3.3 GB, or about 5.3 GB with an NVIDIA graphics card.
 
+## Is it for you?
+
+A good fit if you already use two or more AIs for code or documents, want them to check each other while you judge the result, and want conversations and files to stay on your own computer.
+
+Wait a little if you use a Mac or Linux, have no AI subscription or API key yet, or need a cloud service for several people.
+
 ## Install
 
 | | |
 |---|---|
-| **Windows x64** | Download the [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip), unzip it and run `Tellurion.exe`. Keep the other files in the same folder. The app is not code-signed yet, so Windows may say "Unknown publisher"; choose "More info", then "Run anyway". |
-| **Android** | Install the [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk) (test build). It needs Tellurion on your computer, and Tailscale on both. |
+| **Windows x64** | Download the [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip), unzip it and run `Tellurion.exe`. Keep the other files in the same folder. The app is not code-signed yet, so Windows may say "Unknown publisher"; choose "More info", then "Run anyway". |
+| **Android** | Install the [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk) (test build). Use it on its own with your API key, or connect it to Tellurion on your computer; that needs Tailscale on both. |
 | **iOS** | No download yet. The package will be unsigned, so **you sign it with your own Apple ID** when you install it, for example with Sideloadly. With a free Apple account you have to sign it again about every 7 days. On a Mac you can already build it from source; see [`mobile/README.md`](mobile/README.md). |
-| **macOS** | Planned, not available yet. |
+| **macOS** | A test version is in progress. No download yet. |
 
 Then set up your first team:
 

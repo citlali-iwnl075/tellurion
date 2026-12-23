@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · 日本語</p>
 
-<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip">Windows 版をダウンロード</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk">Android 版をダウンロード</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">すべてのバージョン</a></p>
+<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip">Windows 版をダウンロード</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk">Android 版をダウンロード</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">すべてのバージョン</a></p>
 
 Tellurion は、いつも使っている AI ツールをひとつのチームにまとめるアプリです。Claude Code、Codex、Antigravity CLI、DeepSeek が同じチャンネルで話し、同じタスクボードを見て、同じプロジェクトフォルダーのファイルを編集します。本体は Windows パソコンで動き、スマホからも接続できます。
 
@@ -37,14 +37,20 @@ Claude Code、Codex、Antigravity、DeepSeek の使用量を 1 ページにま�
 - **定期メッセージと毎日のブリーフ（実験的機能）。** パソコンの電源が入っている間に動きます。
 - **ローカルアシスタント（任意、実験的機能）。** 自分のパソコンで動く小さなモデルです。会話を要約し、音声での指示も受け付けます。パートナーの利用枠は使いません。おすすめのモデルは約 3.3 GB、NVIDIA のグラフィックカードがある場合は約 5.3 GB です。
 
+## 向いている方
+
+すでに 2 つ以上の AI でコードや文書を作っていて、AI 同士に確認させて自分は結果を判断したい方、会話とファイルを自分のパソコンに置いておきたい方に向いています。
+
+Mac か Linux をお使いの方、AI のサブスクリプションも API キーもまだない方、複数人で使うクラウドサービスを探している方は、もう少しお待ちください。
+
 ## インストール
 
 | | |
 |---|---|
-| **Windows x64** | [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip) をダウンロードして展開し、`Tellurion.exe` を実行します。ほかのファイルは同じフォルダーに置いたままにしてください。まだコード署名がないため、Windows に「不明な発行元」と表示されることがあります。「詳細情報」、「実行」の順に選んでください。 |
-| **Android** | [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk)（テスト版）をインストールします。パソコン側の Tellurion と、両方の端末に Tailscale が必要です。 |
+| **Windows x64** | [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip) をダウンロードして展開し、`Tellurion.exe` を実行します。ほかのファイルは同じフォルダーに置いたままにしてください。まだコード署名がないため、Windows に「不明な発行元」と表示されることがあります。「詳細情報」、「実行」の順に選んでください。 |
+| **Android** | [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk)（テスト版）をインストールします。API キーを入れて単体で使うことも、パソコンの Tellurion につなぐこともできます。つなぐ場合は両方の端末に Tailscale が必要です。 |
 | **iOS** | まだ配布していません。未署名のパッケージになるため、インストール時に Sideloadly などを使い、**自分の Apple ID で署名する必要があります**。無料の Apple アカウントでは、約 7 日ごとに署名し直します。Mac があれば今でもソースからビルドできます。[`mobile/README.md`](mobile/README.md) を参照してください。 |
-| **macOS** | 開発予定です。まだ利用できません。 |
+| **macOS** | テスト版を開発中です。まだダウンロードできません。 |
 
 最初のチームの作り方：
 

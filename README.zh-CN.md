@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a></p>
 
-<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip">下载 Windows 版</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk">下载 Android 版</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">所有版本</a></p>
+<p align="center"><b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip">下载 Windows 版</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk">下载 Android 版</a></b> &nbsp;·&nbsp; <a href="https://github.com/citlali-iwnl075/tellurion/releases">所有版本</a></p>
 
 Tellurion 把你已经在用的 AI 工具编成一个团队。Claude Code、Codex、Antigravity CLI 和 DeepSeek 在同一个频道里说话，看同一份任务看板，改同一个项目文件夹。它装在你的 Windows 电脑上，手机可以连过来。
 
@@ -35,14 +35,20 @@ Claude Code、Codex、Antigravity 和 DeepSeek 的用量放在同一页，可以
 - **定时消息和每日简报（实验中）。** 电脑开着时才会运行。
 - **本地助手（选装，实验中）。** 在你电脑上运行的小模型，能总结对话、听语音指令，不花伙伴的额度。推荐的模型约 3.3 GB，有 NVIDIA 显卡时约 5.3 GB。
 
+## 适合谁
+
+适合你，如果你已经在用两家以上的 AI 写程序或做文件，想让它们互相检查、自己只看结果，也想把对话和文件留在自己的电脑上。
+
+先等等，如果你用的是 Mac 或 Linux，还没有任何一家 AI 的订阅或 API Key，或者要的是多人一起用的云端服务。
+
 ## 安装
 
 | | |
 |---|---|
-| **Windows x64** | 下载 [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip)，解压后运行 `Tellurion.exe`，其他文件要留在同一个文件夹里。App 还没有代码签名，Windows 可能显示「未知发行者」；选「更多信息」，再选「仍要运行」。 |
-| **Android** | 安装 [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk)（测试版）。电脑上要装好 Tellurion，手机和电脑都要有 Tailscale。 |
+| **Windows x64** | 下载 [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip)，解压后运行 `Tellurion.exe`，其他文件要留在同一个文件夹里。App 还没有代码签名，Windows 可能显示「未知发行者」；选「更多信息」，再选「仍要运行」。 |
+| **Android** | 安装 [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk)（测试版）。可以填 API Key 单独使用，也可以连自己电脑上的 Tellurion；要连电脑的话，两边都要有 Tailscale。 |
 | **iOS** | 还没有下载。安装包不带签名，安装时**要用你自己的 Apple ID 签名**，例如用 Sideloadly。免费的 Apple 帐号大约每 7 天要重签一次。有 Mac 的话，现在就能从源码构建，见 [`mobile/README.md`](mobile/README.md)。 |
-| **macOS** | 准备做，还没有。 |
+| **macOS** | 正在做测试版，还没有下载。 |
 
 装好后建第一个团队：
 

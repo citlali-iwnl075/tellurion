@@ -1,6 +1,6 @@
 {
   "name": "tellurion-app",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Tellurion desktop app: work with a team of equal AI partners.",
   "main": "out/main/index.js",

@@ -43,7 +43,7 @@ Claude Code、Codex、Antigravity、DeepSeek の使用量を 1 ページにま�
 |---|---|
 | **Windows x64** | [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip) をダウンロードして展開し、`Tellurion.exe` を実行します。ほかのファイルは同じフォルダーに置いたままにしてください。まだコード署名がないため、Windows に「不明な発行元」と表示されることがあります。「詳細情報」、「実行」の順に選んでください。 |
 | **Android** | [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk)（テスト版）をインストールします。パソコン側の Tellurion と、両方の端末に Tailscale が必要です。 |
-| **iPhone と iPad** | まだ配布していません。iOS 版は未署名のパッケージになるため、インストール時に Sideloadly などを使い、**自分の Apple ID で署名する必要があります**。無料の Apple アカウントでは、約 7 日ごとに署名し直します。Mac があれば今でもソースからビルドできます。[`mobile/README.md`](mobile/README.md) を参照してください。 |
+| **iOS** | まだ配布していません。未署名のパッケージになるため、インストール時に Sideloadly などを使い、**自分の Apple ID で署名する必要があります**。無料の Apple アカウントでは、約 7 日ごとに署名し直します。Mac があれば今でもソースからビルドできます。[`mobile/README.md`](mobile/README.md) を参照してください。 |
 | **macOS** | 開発予定です。まだ利用できません。 |
 
 最初のチームの作り方：
@@ -61,7 +61,7 @@ Claude Code、Codex、Antigravity、DeepSeek の使用量を 1 ページにま�
 ## 現在の制限
 
 - 対応しているのは Windows x64 だけです。コード署名がないため、Windows に「不明な発行元」と表示されます。
-- スマホアプリはまだテスト版です。CI では Android のデバッグ APK と未署名の iOS IPA を作れます。iPhone と iPad 用の署名済みパッケージはなく、自分の Apple ID で署名する必要があります（`mobile/README.md` を参照）。
+- スマホアプリはまだテスト版です。CI では Android のデバッグ APK と未署名の iOS IPA を作れます。iOS 用の署名済みパッケージはなく、自分の Apple ID で署名する必要があります（`mobile/README.md` を参照）。
 - 次の機能は実験段階で、実際の CLI や端末での確認を続けています：パートナー同士のメッセージと作業の受け渡し、実際の CLI へのスキルのインストール、パートナーによるナレッジベースの検索、パソコンの操作、音声入力、毎日のブリーフ。
 - ローカルアシスタントは Windows x64 だけに対応しています。
 

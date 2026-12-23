@@ -41,7 +41,7 @@ Claude Code, Codex, Antigravity and DeepSeek usage on one page, by day, by proje
 |---|---|
 | **Windows x64** | Download the [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-win-x64.zip), unzip it and run `Tellurion.exe`. Keep the other files in the same folder. The app is not code-signed yet, so Windows may say "Unknown publisher"; choose "More info", then "Run anyway". |
 | **Android** | Install the [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.0/Tellurion-0.1.0-android.apk) (test build). It needs Tellurion on your computer, and Tailscale on both. |
-| **iPhone and iPad** | No download yet. The iOS package will be unsigned, so **you sign it with your own Apple ID** when you install it, for example with Sideloadly. With a free Apple account you have to sign it again about every 7 days. On a Mac you can already build it from source; see [`mobile/README.md`](mobile/README.md). |
+| **iOS** | No download yet. The package will be unsigned, so **you sign it with your own Apple ID** when you install it, for example with Sideloadly. With a free Apple account you have to sign it again about every 7 days. On a Mac you can already build it from source; see [`mobile/README.md`](mobile/README.md). |
 | **macOS** | Planned, not available yet. |
 
 Then set up your first team:
@@ -59,7 +59,7 @@ Then set up your first team:
 ## Current limitations
 
 - Windows x64 only, and the app is not code-signed: Windows shows "Unknown publisher".
-- The phone app is still a test build. The CI workflows build an Android debug APK and an unsigned iOS IPA as downloadable artifacts; there is no ready-signed installer for iPhone or iPad yet, so you sign the iOS build with your own Apple ID (see `mobile/README.md`).
+- The phone app is still a test build. The CI workflows build an Android debug APK and an unsigned iOS IPA as downloadable artifacts; there is no ready-signed iOS installer yet, so you sign the iOS build with your own Apple ID (see `mobile/README.md`).
 - Some features are experimental and still being verified with real CLIs and devices: partner-to-partner messages and partners handing work to each other, installing skills into real CLIs, partners querying the knowledge library through tools, computer control, voice input and the daily brief.
 - The local assistant supports Windows x64 only.
 

@@ -95,9 +95,9 @@ export function isLegacyTempFolder(path: string): boolean {
     /[\\/]conversations[\\/]users[\\/].*[\\/](?:[a-z0-9_-]+-)?temp-[^\\/]+[\\/]?$/i.test(path);
 }
 
-/** Where a new team's folder is auto-created when nothing was picked: <root>\<team name>. */
+/** Where a new team's folder is auto-created when nothing was picked; the root shows which separator this computer uses. */
 export function autoFolderPath(root: string, teamName: string): string {
-  return `${root.replace(/[\\/]+$/, '')}\\${teamName}`;
+  return `${root.replace(/[\\/]+$/, '')}${root.startsWith('/') ? '/' : '\\'}${teamName}`;
 }
 
 /** The policy value a team carries (older services send nothing → 'ask'). */

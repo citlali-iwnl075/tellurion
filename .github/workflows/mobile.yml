@@ -72,13 +72,12 @@ jobs:
         run: |
           npx cap add android
           node scripts/install-phone.mjs android
-      # Every build gets its own version: <major>.<minor> from package.json, then the Actions run number
-      # (0.1.5, 0.1.6, ...). Android only installs over the old copy as an update when versionCode goes up.
-      - name: Version from the build number
+      # The same version the app shows and compares with new releases. The run number only counts builds:
+      # Android installs over the old copy as an update when versionCode goes up.
+      - name: Version from package.json
         working-directory: mobile
         run: |
-          BASE=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
-          echo "APP_VERSION=$BASE.${{ github.run_number }}" >> "$GITHUB_ENV"
+          echo "APP_VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
       - name: Put the version into the APK
         working-directory: mobile
         run: |
@@ -163,13 +162,11 @@ jobs:
         run: |
           npx cap add ios
           node scripts/install-phone.mjs ios
-      # Every build gets its own version: <major>.<minor> from package.json, then the Actions run number
-      # (0.1.5, 0.1.6, ...).
-      - name: Version from the build number
+      # The same version the app shows and compares with new releases. The run number only counts builds.
+      - name: Version from package.json
         working-directory: mobile
         run: |
-          BASE=$(node -p "require('./package.json').version.split('.').slice(0, 2).join('.')")
-          echo "APP_VERSION=$BASE.${{ github.run_number }}" >> "$GITHUB_ENV"
+          echo "APP_VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
       - name: App icon and splash
         working-directory: mobile
         run: |

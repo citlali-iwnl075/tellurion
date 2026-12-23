@@ -98,6 +98,7 @@ describe('S148 workspace helpers', () => {
     expect(autoFolderPath('D:\\Tellurion 工作区', '小克小队')).toBe('D:\\Tellurion 工作区\\小克小队');
     expect(autoFolderPath('D:\\Tellurion 工作区\\', '小克小队')).toBe('D:\\Tellurion 工作区\\小克小队');
     expect(autoFolderPath('D:/root', 'team')).toBe('D:/root\\team');
+    expect(autoFolderPath('/Users/me/Tellurion/', 'team')).toBe('/Users/me/Tellurion/team');
   });
 
   it('teamFilePolicy defaults to ask for older services', () => {

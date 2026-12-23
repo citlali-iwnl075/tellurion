@@ -107,7 +107,7 @@ it('tests the native arguments and strict model handshake without running a prov
   const run = vi.fn(async () => 'fake-high\tFake model');
   const io = windowsPrograms('.',run,{USERPROFILE:'.',LOCALAPPDATA:'.',APPDATA:'.',ProgramFiles:'.',SystemRoot:'.'});
   const signal = AbortSignal.timeout(4000);
-  await io.install('fake.exe',null,signal);
+  await io.install('fake.exe',null,signal,'claude');
   expect(run).toHaveBeenCalledWith('fake.exe',['update'],signal,'.');
   await io.verify('gemini','fake.exe',signal);
   expect(handshake('claude').accept({type:'control_response',response:{response:{models:[{value:'test',displayName:'Test'}]}}},vi.fn())).toBe(true);

@@ -210,3 +210,29 @@ jobs:
           name: Tellurion-ios
           path: Tellurion-ios-*-unsigned.ipa
           if-no-files-found: error
+      # Open the same project in simulators. The first screen must offer "On this device" without a
+      # "Not available yet" label: that label means the native plugin did not load.
+      - name: Screenshots from iPhone and iPad simulators
+        timeout-minutes: 15
+        run: |
+          cd mobile/ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+          APP="$RUNNER_TEMP/sim/Build/Products/Release-iphonesimulator/App.app"
+          mkdir -p "$RUNNER_TEMP/shots"
+          for KIND in iPhone iPad; do
+            ID=$(xcrun simctl list devices available | grep -m1 "^ *$KIND" | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl bootstatus "$ID" -b
+            xcrun simctl install "$ID" "$APP"
+            xcrun simctl launch "$ID" app.tellurion.mobile
+            sleep 20
+            xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/shots/$KIND.png"
+            xcrun simctl shutdown "$ID"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Tellurion-ios-screenshots
+          path: ${{ runner.temp }}/shots/*.png
+          if-no-files-found: error

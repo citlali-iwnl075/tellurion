@@ -50,7 +50,7 @@ export function hasDriveD(exists: DriveExists = existsSync): boolean {
  */
 export function defaultAccountsRoot(userDataPath: string, exists: DriveExists = existsSync): string {
   return resolveDefaultAccountsRoot({
-    hasDDrive: hasDriveD(exists),
+    hasDDrive: process.platform === 'win32' && hasDriveD(exists),
     userDataAccountsRoot: join(userDataPath, 'accounts'),
   });
 }

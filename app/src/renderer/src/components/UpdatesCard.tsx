@@ -208,19 +208,21 @@ function ProgramUpdates() {
         onClick={() => void run(api.setAutomatic(!state.automatic))}><span /></button>
     </div>
     {error && <span role="alert">{t('program.failed')}</span>}
-    {programs.map(id => {
+    {[...programs, ...Object.keys(state.rows).filter(id => !(programs as readonly string[]).includes(id))].map(id => {
       const row = state.rows[id];
       if (!row) return null;
-      const name = { claude:'Claude Code',codex:'Codex',gemini:'Antigravity CLI' }[id];
+      const name = { claude:'Claude Code',codex:'Codex',gemini:'Antigravity CLI' }[id] ?? row.name ?? id;
       return <div className="updates-row" key={id}>
         <div style={{ flex:'1 1 180px',minWidth:0,overflowWrap:'anywhere' }}>
           <strong>{name} · {row.version ?? '—'}</strong>
           <div role="status">{t(`program.${row.phase}` as MessageKey)}</div>
           <small>{t('program.checked')} {row.checked ? new Date(row.checked).toLocaleString() : '—'}</small>
         </div>
-        <button type="button" className="btn sm" aria-label={name+' '+t('program.check')}
+        {row.phase === 'manual' && row.url && <a className="acp-guide" href={row.url} target="_blank" rel="noreferrer"
+          aria-label={name+' '+t('acp.guide')}>{t('acp.guide')}</a>}
+        {row.phase !== 'self' && <button type="button" className="btn sm" aria-label={name+' '+t('program.check')}
           disabled={row.phase === 'checking' || row.phase === 'updating'}
-          onClick={() => void run(api.check(id))}>{t('program.check')}</button>
+          onClick={() => void run(api.check(id))}>{t('program.check')}</button>}
       </div>;
     })}
   </>;

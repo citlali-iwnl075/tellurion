@@ -45,6 +45,11 @@ import { registerCustomModelsIpc } from './customModelsIpc';
 const PRELOAD = join(__dirname, '../preload/index.js');
 const ICON = app.isPackaged ? join(process.resourcesPath, process.platform === 'darwin' ? 'app.png' : 'app.ico') :
   join(app.getAppPath(), 'resources', 'brand', process.platform === 'win32' ? 'app.ico' : 'app.png');
+// Finder does not inherit the login shell's PATH. Include standard CLI and Node locations.
+if (process.platform === 'darwin') {
+  const dirs = (process.env.PATH || '/usr/bin:/bin:/usr/sbin:/sbin').split(':').filter(Boolean);
+  process.env.PATH = [...new Set([...dirs, '/opt/homebrew/bin', '/usr/local/bin', join(app.getPath('home'), '.local', 'bin')])].join(':');
+}
 if (process.platform === 'win32') app.setAppUserModelId('app.tellurion.desktop');
 
 // S175: display name "Tellurion", userData pinned to %APPDATA%\tellurion-app (never the old fork's
@@ -102,7 +107,7 @@ function createWindow(): void {
   mainWindow = win;
   win.webContents.on('did-start-loading', stopDesktopTask);
   win.webContents.on('render-process-gone', stopDesktopTask);
-  // Closing the main window quits the app; the pet never keeps it alive on its own.
+  // On Mac the Dock can reopen a window. App-wide IPC lives until before-quit.
   win.on('closed', () => {
     stopDesktopTask();
     mainWindow = null;
@@ -110,6 +115,11 @@ function createWindow(): void {
     destroyRemoteStrip();
     destroyRemoteCapture();
     destroyCommandBar();
+    if (process.platform === 'darwin') {
+      shareCardController?.cancel();
+      tableImageController?.cancel();
+      return;
+    }
     destroySttIpc();
     destroyKnowledgeIpc();
     destroyVideoGenIpc();
@@ -173,13 +183,15 @@ if (!single) {
       return;
     }
     registerUpdates(() => mainWindow);
-    registerProgramUpdates(() => mainWindow);
+    if (process.platform !== 'darwin') registerProgramUpdates(() => mainWindow);
     createWindow();
     createPet(loadPage, PRELOAD, ICON);
     createRemoteStrip(loadPage, PRELOAD, ICON);
     createRemoteCapture(loadPage, PRELOAD, ICON);
-    createCommandBar(loadPage, PRELOAD, ICON);
-    void syncCommandBar();
+    if (process.platform !== 'darwin') {
+      createCommandBar(loadPage, PRELOAD, ICON);
+      void syncCommandBar();
+    }
     powerMonitor.on('lock-screen', stopRemoteSession);
     powerMonitor.on('suspend', stopRemoteSession);
 
@@ -189,8 +201,10 @@ if (!single) {
         createPet(loadPage, PRELOAD, ICON);
         createRemoteStrip(loadPage, PRELOAD, ICON);
         createRemoteCapture(loadPage, PRELOAD, ICON);
-        createCommandBar(loadPage, PRELOAD, ICON);
-        void syncCommandBar();
+        if (process.platform !== 'darwin') {
+          createCommandBar(loadPage, PRELOAD, ICON);
+          void syncCommandBar();
+        }
       }
     });
   });
@@ -234,9 +248,9 @@ function registerWindowIpc() {
   registerPetIpc(() => mainWindow);
   registerRemoteStripIpc();
   registerRemoteCaptureIpc();
-  controlSettings = registerControlSettingsIpc(() => mainWindow, { onChange: applyCommandBarSettings });
+  controlSettings = registerControlSettingsIpc(() => mainWindow, process.platform === 'darwin' ? {} : { onChange: applyCommandBarSettings });
   registerServiceIpc(() => mainWindow, controlSettings);
-  registerCommandBarIpc(() => mainWindow);
+  if (process.platform !== 'darwin') registerCommandBarIpc(() => mainWindow);
   registerRunNotifyIpc(() => mainWindow, {
     health: {
       client: serviceClient,
@@ -269,9 +283,11 @@ function registerWindowIpc() {
   registerRevisionIpc(() => mainWindow, { userDataPath: app.getPath('userData'), client: serviceClient, workspace: mainWorkspace });
   registerAvatarIpc(() => mainWindow, petWindow);
   registerProviderIpc(() => mainWindow);
-  registerLocalModels(() => mainWindow);
-  registerVoice(() => mainWindow);
-  registerSttIpc(() => mainWindow, { getSpeechWindow: commandBarWindow });
+  if (process.platform !== 'darwin') {
+    registerLocalModels(() => mainWindow);
+    registerVoice(() => mainWindow);
+    registerSttIpc(() => mainWindow, { getSpeechWindow: commandBarWindow });
+  }
   registerSkillsIpc(() => mainWindow);
   registerKnowledgeIpc(() => mainWindow);
   registerVideoGenIpc(() => mainWindow, { jobs: getVideoJobs });

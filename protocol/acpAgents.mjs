@@ -7,7 +7,7 @@ const catalog = [
   ['kimi','Kimi Code','kimi',['acp'],'moonshot','https://github.com/MoonshotAI/kimi-code#installation','@moonshot-ai/kimi-code'],
   ['copilot','GitHub Copilot CLI','copilot',['--acp','--stdio'],'github','https://github.com/github/copilot-cli#installation','@github/copilot'],
   ['cursor','Cursor CLI','cursor-agent',['acp'],'cursor','https://cursor.com/docs/cli/installation'],
-  ['opencode','OpenCode','opencode',['acp'],'opencode','https://opencode.ai/docs/','opencode-ai'],
+  ['opencode','OpenCode','opencode',['acp'],'opencode','https://opencode.ai/docs/','@opencode/cli','opencode-ai'],
   ['gemini-cli','Gemini CLI','gemini',['--acp'],'google','https://geminicli.com','@google/gemini-cli'],
   ['codebuddy','CodeBuddy','codebuddy',['--acp'],'codebuddy','https://www.codebuddy.cn/cli/','@tencent-ai/codebuddy-code'],
   ['droid','Droid','droid',['exec', '--output-format', 'acp-daemon'],'droid','https://factory.ai/product/cli','droid'],
@@ -29,7 +29,7 @@ const catalog = [
   ['grok-build','Grok Build','grok',['agent', 'stdio'],'grok-build','https://x.ai/cli','@xai-official/grok'],
   ['kilo','Kilo Code','kilo',['acp'],'kilo','https://kilo.ai/','@kilocode/cli'],
   ['nova','Nova','nova',['acp'],'nova','https://www.compassap.ai/portfolio/nova.html','@compass-ai/nova'],
-  ['sigit','siGit Code','sigit',[],'sigit','https://github.com/getsigit/sigit','@smbcloud/sigit'],
+  ['sigit','siGit Code','sigit',[],'sigit','https://github.com/getsigit/sigit','@getsigit/sigit','@smbcloud/sigit'],
   ['amp','Amp','amp-acp',[],'amp','https://github.com/tao12345666333/amp-acp'],
   ['cortex-code','Cortex Code','cortex',['acp', 'serve'],'cortex-code','https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code'],
   ['corust-agent','Corust Agent','corust-agent-acp',[],'corust-agent','https://corust.ai/'],
@@ -48,8 +48,9 @@ const catalog = [
   ['crow-cli','Crow CLI','crow-cli',['acp'],'crow-cli','https://crow-ai.dev'],
   ['fast-agent','fast-agent','fast-agent-acp',[],'fast-agent','https://fast-agent.ai'],
   ['minion-code','Minion Code','minion-code',['acp'],'minion-code','https://github.com/femto/minion-code'],
-].map(([id,name,command,args,icon,installUrl,npm])=>Object.freeze({
-  id,name,command,args:Object.freeze(args),icon,installUrl,npm,enabled:command!=='',
+].map(([id,name,command,args,icon,installUrl,npm,npmOld])=>Object.freeze({
+  // npmOld: the name an older installation still has.
+  id,name,command,args:Object.freeze(args),icon,installUrl,npm,npmOld,enabled:command!=='',
   detection:npm?'path-or-npm-bin':'path',
 }));
 
@@ -76,13 +77,13 @@ function nodeHeader(path) {
   } finally { closeSync(fd); }
 }
 
-function npmBin(dir,entry) {
-  if (!statSync(join(dir,'node_modules',entry.npm),{throwIfNoEntry:false})?.isDirectory()) return null;
-  const root=realpathSync(join(dir,'node_modules',entry.npm));
+function npmBin(dir,entry,name=entry.npm) {
+  if (!statSync(join(dir,'node_modules',name),{throwIfNoEntry:false})?.isDirectory()) return null;
+  const root=realpathSync(join(dir,'node_modules',name));
   const file=join(root,'package.json');
   if (statSync(file).size>262144) return null;
   const pkg=JSON.parse(readFileSync(file,'utf8'));
-  if (pkg.name!==entry.npm) return null;
+  if (pkg.name!==name) return null;
   const bin=typeof pkg.bin==='string'?pkg.bin:pkg.bin?.[entry.command];
   if (typeof bin!=='string' || isAbsolute(bin)) return null;
   const native=process.platform==='win32' && entry.id==='opencode' && /^(?:\.[\\/])?bin[\\/]opencode\.exe$/i.test(bin);
@@ -143,8 +144,8 @@ export function findAgent(id,search=process.env.PATH??'') {
     if (process.platform==='win32' && id==='cursor') {
       try { const path=cursorBundle(dir); if (path) return path; } catch { /* absent */ }
     }
-    if (entry.npm) {
-      try { const path=npmBin(dir,entry); if (path) return path; } catch { /* absent */ }
+    for (const name of [entry.npm,entry.npmOld]) if (name) {
+      try { const path=npmBin(dir,entry,name); if (path) return path; } catch { /* absent */ }
     }
   }
   return null;

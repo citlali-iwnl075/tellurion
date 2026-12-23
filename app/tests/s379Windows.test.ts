@@ -41,11 +41,11 @@ it.runIf(process.platform === 'win32')('matches the actual selected vendor exe, 
     file('npm/node_modules/@openai/codex/package.json','{"name":"@openai/codex"}');
     const exe = file('npm/node_modules/@openai/codex/vendor/'+(process.arch === 'arm64' ? 'aarch64':'x86_64')+'-pc-windows-msvc/bin/codex.exe');
     expect(await fake.source('codex',exe,signal)).toBe('npm');
-    await fake.install(exe,await fake.latest(signal),signal);
+    await fake.install(exe,await fake.latest(signal,'codex'),signal,'codex');
     expect(calls.at(-1)?.slice(1)).toEqual(['install','-g','@openai/codex@1.3.5']);
     prefix = join(dir,'wrong');
     expect(await fake.source('codex',exe,signal)).toBeNull();
-    await expect(fake.install(exe,'1.3.5',signal)).rejects.toThrow();
+    await expect(fake.install(exe,'1.3.5',signal,'codex')).rejects.toThrow();
   } finally {
     rmSync(dir,{recursive:true,force:true});
   }

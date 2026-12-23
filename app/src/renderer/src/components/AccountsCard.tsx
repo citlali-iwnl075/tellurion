@@ -48,6 +48,7 @@ export interface AccountsCardProps {
   initialProvider?: AccountProvider;
   onAdd?: (provider: AccountProvider, input: { id: string; label: string }) => AccountsActionResult;
   onSetActive?: (provider: AccountProvider, id: string | null) => AccountsActionResult;
+  canLogin?: boolean;
   onLogin?: (provider: AccountProvider, id: string) => AccountsActionResult;
   onRename?: (provider: AccountProvider, id: string, label: string) => AccountsActionResult;
   onRemove?: (provider: AccountProvider, id: string) => AccountsActionResult;
@@ -62,6 +63,7 @@ export function AccountsCard({
   initialProvider = 'claude',
   onAdd,
   onSetActive,
+  canLogin = true,
   onLogin,
   onRename,
   onRemove,
@@ -401,7 +403,7 @@ export function AccountsCard({
                     >
                       {t('settings.accounts.setActive')}
                     </button>
-                    <button
+                    {canLogin && <button
                       type="button"
                       className="link-btn"
                       disabled={pending}
@@ -409,7 +411,7 @@ export function AccountsCard({
                       onClick={() => void loginAccount(account.id)}
                     >
                       {t('settings.accounts.login')}
-                    </button>
+                    </button>}
                     <button
                       type="button"
                       className="link-btn"

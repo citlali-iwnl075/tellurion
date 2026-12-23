@@ -28,11 +28,26 @@ jobs:
           node protocol/generate.mjs --check
           cargo test --locked --offline --manifest-path service/Cargo.toml --bin tellurion-service -- search::tests:: --skip benchmark
           cargo build --locked --offline --manifest-path service/Cargo.toml
+          # Native process groups need a real Mac.
+          node --test service/tests/macGroup.mjs
       - name: Check desktop packaging
         working-directory: app
-        run: node node_modules/vitest/vitest.mjs run tests/packageConfig.test.ts
+        run: node node_modules/vitest/vitest.mjs run tests/macPreload.test.ts tests/macPlatform.test.ts tests/packageConfig.test.ts tests/phoneGateway.test.ts
       - name: Build, check bundle and run isolated startup
         run: npm run package:mac --prefix app
+      - name: Exercise packaged windows, local chat and app lifecycle
+        timeout-minutes: 3
+        run: node app/scripts/mac-walk.cjs
+      - name: Save only the window captures and step log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Tellurion-macOS-walk
+          path: |
+            dist/mac-walk/*.png
+            dist/mac-walk/steps.txt
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         with:
           name: Tellurion-macOS-adhoc-beta

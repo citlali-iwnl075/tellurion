@@ -196,7 +196,7 @@ export function SettingsScreen({ isPhone = false }: { isPhone?: boolean } = {}) 
         'settings.accounts.desc',
         'settings.accounts.add',
         'settings.accounts.defaultAccount',
-        'settings.accounts.login',
+        ...(host()?.platform === 'darwin' ? [] : ['settings.accounts.login'] as const),
         'settings.accounts.setActive',
         'settings.accounts.rename',
         'settings.accounts.remove',
@@ -205,6 +205,7 @@ export function SettingsScreen({ isPhone = false }: { isPhone?: boolean } = {}) 
       <AccountsCard
         settings={accounts.settings}
         onAdd={accounts.add}
+        canLogin={host()?.platform !== 'darwin'}
         onLogin={accounts.login}
         onRename={accounts.setLabel}
         onRemove={accounts.remove}
@@ -402,7 +403,7 @@ export function SettingsScreen({ isPhone = false }: { isPhone?: boolean } = {}) 
         <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>{t('settings.devices.desc')}</div>
       </div>,
     ),
-    control: desktop && setting(
+    control: desktop && host()?.platform !== 'darwin' && setting(
       [
         'settings.control.title',
         'settings.control.enable',
@@ -557,7 +558,7 @@ export function SettingsScreen({ isPhone = false }: { isPhone?: boolean } = {}) 
     updates: desktop && updatesBridge() !== null && setting(
       [
         'updates.title', 'updates.automatic', 'updates.check', 'updates.download',
-        'updates.install', 'updates.ignore', 'updates.visit', 'program.auto', 'program.check',
+        'updates.install', 'updates.ignore', 'updates.visit', ...(host()?.platform === 'darwin' ? [] : ['program.auto', 'program.check'] as const),
       ],
       <UpdatesCard />,
     ),

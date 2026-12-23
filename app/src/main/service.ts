@@ -211,7 +211,7 @@ async function phoneLink(c: LocalClient, op: unknown, renewing = false) {
         const keys = await identity(app.getPath('userData'), safeStorage);
         if (epoch !== phoneEpoch || client !== c) return;
         const created = await listenPhone(c,network,keys,undefined,(runId,card)=>cliApprovals?.forPhone(runId,card),
-          { local:join(app.getPath('userData'),'local'), dispatchEnabled, balance: cachedDeepseekBalance, faces: localAvatarFaces, listening: speech, drafting,
+          { local:join(app.getPath('userData'),'local'), dispatchEnabled, balance: cachedDeepseekBalance, faces: localAvatarFaces, listening: process.platform === 'darwin' ? undefined : speech, drafting,
             screening: { capture: captureFrame, ...(process.platform === 'win32' ? { pointer: remoteInput } : {}) } });
         if (epoch !== phoneEpoch || client !== c) await created.close();
         else {
@@ -1440,7 +1440,7 @@ export function registerServiceIpc(mainWindow: () => BrowserWindow | null, setti
     localCall(e, args.length === 0, draftInbox.current));
   ipcMain.handle('skills:dismissDraft', (e, ...args: unknown[]) =>
     localCall(e, args.length === 1 && isId(args[0]), () => draftInbox.dismiss(args[0] as string)));
-  desktop = createDesktopRun(settings, nativeDesktop(mainWindow));
+  desktop = process.platform === 'darwin' ? undefined : createDesktopRun(settings, nativeDesktop(mainWindow));
   ipcMain.handle('control:stop', (e,...args) => senderIs(e,getMain()) && args.length === 0 && stopDesktopTask());
   // The typed literal is short-lived and visible only on the local main approval card.
   ipcMain.handle('control:pendingInput', (e,...args:unknown[]) => {

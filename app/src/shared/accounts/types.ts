@@ -126,10 +126,17 @@ function normalizeSegments(rest: string): string[] | null {
  * UNC (`\\server\share\folder`, never the share root), never a drive root, no `.`/`..` segments.
  * Forward slashes and lowercase drive letters are normalized to `D:\...`. Returns null when invalid.
  */
-export function normalizeAccountsRoot(value: unknown): string | null {
+export function normalizeAccountsRoot(value: unknown, platform = typeof process !== 'undefined'
+  ? process.platform : (globalThis as { tellurion?: { platform?: string } }).tellurion?.platform): string | null {
   if (typeof value !== 'string') return null;
   if (value !== value.trim()) return null;
   if (!value || value.length > MAX_ROOT_LENGTH || CONTROL_CHARS.test(value)) return null;
+  if (platform === 'darwin') {
+    if (!value.startsWith('/') || value.includes('\\')) return null;
+    const parts = value.replace(/\/+$/, '').slice(1).split('/');
+    if (parts.some(part => !part || part === '.' || part === '..')) return null;
+    return '/' + parts.join('/');
+  }
   // Accept a trailing separator ("D:\Tellurion\accounts\") but never let it turn into a drive root.
   const cleaned = value.replace(/[\\/]+$/, '');
   if (!cleaned) return null;

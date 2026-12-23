@@ -44,14 +44,19 @@ export function installPhone(platform, generated = root) {
     const dir = join(generated,'ios/App/App');
     const storyboard = join(dir,'Base.lproj/Main.storyboard');
     const delegate = join(dir,'AppDelegate.swift');
+    const scene = join(dir,'SceneDelegate.swift');
     const text = readFileSync(storyboard,'utf8');
     const controller = 'customClass="CAPBridgeViewController" customModule="Capacitor"';
     const main = readFileSync(delegate,'utf8');
-    if (!text.includes(controller) || main.includes('class PhoneViewController')) throw Error('Unexpected iOS project');
+    // The scene delegate builds the first screen itself and ignores the storyboard.
+    const screen = 'rootViewController = CAPBridgeViewController()';
+    const start = readFileSync(scene,'utf8');
+    if (!text.includes(controller) || start.split(screen).length !== 2 || main.includes('class PhoneViewController')) throw Error('Unexpected iOS project');
     installCamera(platform,generated);
     // Keep the plugin in an existing Swift compilation unit for both SPM and CocoaPods.
     writeFileSync(delegate,main + '\n' + readFileSync(join(root,'native/TellurionPhone.swift'),'utf8'));
     writeFileSync(storyboard,text.replace(controller,'customClass="PhoneViewController" customModule="App" customModuleProvider="target"'));
+    writeFileSync(scene,start.replace(screen,'rootViewController = PhoneViewController()'));
   } else { throw Error('Expected android or ios'); }
 }
 

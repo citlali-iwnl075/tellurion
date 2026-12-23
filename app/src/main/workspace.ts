@@ -100,9 +100,10 @@ export interface Workspace {
 
 /** Pure default-root calculation (packaged -> next to install folder; dev -> Documents). */
 export function defaultRoots(
-  env: Pick<WorkspaceEnv, 'isPackaged' | 'execPath' | 'userData' | 'documents'>
+  env: Pick<WorkspaceOptions, 'platform' | 'isPackaged' | 'execPath' | 'userData' | 'documents'>
 ): { defaultRoot: string; fallbackRoot: string } {
   const fallbackRoot = path.join(env.documents, WORKSPACE_ROOT_DIR_NAME);
+  if ((env.platform ?? process.platform) === 'darwin') return { defaultRoot: fallbackRoot, fallbackRoot };
   if (env.isPackaged) {
     // <parent of install dir>/Tellurion 工作区, e.g. D:\Apps\Tellurion -> D:\Apps\Tellurion 工作区.
     // Never inside the install dir itself: the NSIS uninstaller does `RMDir /r $INSTDIR`
@@ -156,8 +157,8 @@ export function buildGuard(opts: WorkspaceOptions): DirGuard {
 }
 
 function normCompare(p: string, platform: NodeJS.Platform): string {
-  let s = path.resolve(p).replace(/[\\/]+$/, '');
-  if (platform === 'win32') s = s.toLowerCase();
+  let s = (platform === 'darwin' ? path.posix : path).resolve(p).replace(/[\\/]+$/, '');
+  if (platform === 'win32' || platform === 'darwin') s = s.toLowerCase();
   return s;
 }
 
@@ -183,6 +184,7 @@ export function forbiddenDirReason(target: string, guard: DirGuard): string | nu
     return 'DRIVE_ROOT';
   }
   const t = normCompare(target, platform);
+  if (platform === 'darwin' && !t) return 'DRIVE_ROOT';
   const inside = new Set<string>();
   const equalOnly = new Set<string>();
   const addInside = (p: string | undefined) => {
@@ -211,6 +213,11 @@ export function forbiddenDirReason(target: string, guard: DirGuard): string | nu
     addEqual(homeDir);
     addEqual(path.dirname(homeDir));
   } else {
+    if (platform === 'darwin') {
+      for (const p of ['/Applications', '/Library', '/private/etc', '/private/var', '/opt/homebrew',
+        path.posix.join(homeDir, 'Library'), path.posix.join(homeDir, 'Applications')]) addInside(p);
+      if (guard.installDir) addInside(guard.installDir.replace(/\.app\/Contents\/MacOS$/i, '.app'));
+    }
     for (const p of ['/bin', '/boot', '/dev', '/etc', '/lib', '/lib32', '/lib64', '/proc', '/root', '/run', '/sbin', '/sys', '/usr', '/System']) {
       addInside(p);
     }

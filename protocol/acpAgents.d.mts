@@ -1,6 +1,6 @@
 export type AcpAgent = {
   id: string; name: string; command: string; args: readonly string[]; icon: string;
-  detection: 'path' | 'path-or-npm-bin'; npm?: string; installUrl: string;
+  detection: 'path' | 'path-or-npm-bin'; npm?: string; npmOld?: string; installUrl: string;
   /** Adapter is implemented. Separate from PATH discovery and explicit activation. */
   enabled: boolean; installed: boolean;
 };

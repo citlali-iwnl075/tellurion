@@ -69,8 +69,8 @@ function ComputerMode({ copy, locale, leave }: { copy: Copy; locale: Locale; lea
       <ModeIcon mode="computer" />
       <h1 tabIndex={-1}>{copy.computer}</h1>
       {bridge ? <ComputerLink bridge={bridge} locale={locale} leave={leave} leaveLabel={copy.back} /> : <>
-        <span className="mobile-status">{copy.offline}</span>
-        <p>{copy.offlineDetail}</p>
+        <span className="mobile-status">{copy.broken}</span>
+        <p>{copy.brokenDetail}</p>
       </>}
     </section>
   );

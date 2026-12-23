@@ -3,6 +3,7 @@ import { constants } from 'node:fs';
 import { access, readFile, realpath } from 'node:fs/promises';
 import { dirname, join, normalize } from 'node:path';
 import { nativeCodexPath } from '../../../protocol/codexPath.mjs';
+import { killTree } from '../../../protocol/killTree.mjs';
 import { parseClaudeModels } from './claudeCatalog';
 import { parseAgyModels } from './geminiCatalog';
 import { exact, type Runtime } from './programFlow';
@@ -15,14 +16,17 @@ export function execute(exe: string, args: string[], signal: AbortSignal, cwd: s
     const env: NodeJS.ProcessEnv = {};
     for (const [k,v] of Object.entries(process.env))
       if (/^(SystemRoot|windir|PATH|PATHEXT|ComSpec|TEMP|TMP|LOCALAPPDATA|APPDATA|USERPROFILE|HOME|ProgramFiles|ProgramData|HOMEDRIVE|HOMEPATH|HTTPS?_PROXY|NO_PROXY)$/i.test(k)) env[k] = v;
-    if (args[0] !== 'update') Object.assign(env,{ DISABLE_AUTOUPDATER:'1', AGY_CLI_DISABLE_AUTO_UPDATE:'true' });
+    if (args[0] !== 'update' && args[0] !== 'upgrade') Object.assign(env,{ DISABLE_AUTOUPDATER:'1', AGY_CLI_DISABLE_AUTO_UPDATE:'true' });
     const child = spawn(exe, args, { cwd, env, windowsHide:true, shell:false, stdio:['pipe','pipe','ignore'] });
     let data = '', bytes = 0, done = false;
     function finish(ok: boolean) {
       if (done) return;
       done = true;
       signal.removeEventListener('abort', cancel);
-      if (child.pid && child.exitCode === null && !child.killed) child.kill(); // only our own disposable probe or timed-out installer
+      if (child.pid && child.exitCode === null && !child.killed) {
+        if (exchange) void killTree(child); // an agent may have started helpers of its own
+        else child.kill(); // only our own disposable probe or timed-out installer
+      }
       if (ok) resolve(data.trim());
       else reject(Error());
     }
@@ -70,7 +74,15 @@ export function handshake(id: Program): Exchange {
   };
 }
 
-const same = (a: string,b: string) => normalize(a).toLowerCase() === normalize(b).toLowerCase();
+/** Prints ok unless this session is elevated or WinGet owns the product (a regex of our own, never user text). */
+export const ownerPolicy = (product: string) =>
+  "$ErrorActionPreference='Stop'; $p=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()); "+
+  "if($p.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){exit 1}; "+
+  "foreach($h in 'HKCU:','HKLM:'){ $k=$h+'\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall'; "+
+  "if(Test-Path $k){ if(Get-ChildItem $k | Where-Object { $_.PSChildName -match 'WinGet' -and $_.PSChildName -match '"+
+  product+"' }){exit 1} } }; 'ok'";
+
+export const same = (a: string,b: string) => normalize(a).toLowerCase() === normalize(b).toLowerCase();
 export function windowsPrograms(cwd: string, run = execute, env = process.env):
     Pick<Runtime,'source'|'busy'|'version'|'latest'|'install'|'verify'> {
   const bin = join(env.USERPROFILE!,'.local','bin');
@@ -91,12 +103,7 @@ export function windowsPrograms(cwd: string, run = execute, env = process.env):
         if (/\\(winget|windowsapps|scoop|chocolatey)\\/i.test(real)) return null;
         // Reject elevated sessions and known package-manager ownership, even for aliases.
         const product = {claude:'Claude Code|ClaudeCode',codex:'Codex',gemini:'Antigravity CLI|AntigravityCLI'}[id];
-        const policy = "$ErrorActionPreference='Stop'; $p=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()); "+
-          "if($p.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){exit 1}; "+
-          "foreach($h in 'HKCU:','HKLM:'){ $k=$h+'\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall'; "+
-          "if(Test-Path $k){ if(Get-ChildItem $k | Where-Object { $_.PSChildName -match 'WinGet' -and $_.PSChildName -match '"+
-          product+"' }){exit 1} } }; 'ok'";
-        if (await run(ps,['-NoProfile','-NonInteractive','-Command',policy],probe(signal),cwd) !== 'ok') return null;
+        if (!product || await run(ps,['-NoProfile','-NonInteractive','-Command',ownerPolicy(product)],probe(signal),cwd) !== 'ok') return null;
         await access(dirname(real),constants.W_OK);
         await access(real,constants.W_OK);
         const native = id === 'gemini' ? join(env.LOCALAPPDATA!,'agy','bin','agy.exe') : join(bin,id+'.exe');
@@ -116,6 +123,7 @@ export function windowsPrograms(cwd: string, run = execute, env = process.env):
     // and are often open all day. A process whose path is hidden counts as busy.
     async busy(id,exe,signal) {
       const name = {gemini:'agy',claude:'claude',codex:'codex'}[id];
+      if (!name) return true;
       const text = (v: string) => "'"+normalize(v).replace(/['\u2018-\u201b]/g,'$&$&')+"'";
       const dirs = [dirname(exe),dirname(await realpath(exe))].map(text).join(',');
       // Claude's own builds run from this folder under a version number instead of claude.exe.

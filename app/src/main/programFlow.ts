@@ -1,15 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { programs, type Program, type ProgramRow, type ProgramState } from '../shared/programUpdates';
 
-export type Source = 'native' | 'npm';
+/** `self`: the program updates itself, so only its version is shown. */
+export type Source = 'native' | 'npm' | 'self';
 export type Runtime = {
   selected(id: Program): string | undefined;
   source(id: Program, exe: string, signal: AbortSignal): Promise<Source | null>;
   busy(id: Program, exe: string, signal: AbortSignal): Promise<boolean>;
   lease(id: Program, token: string, acquire: boolean): Promise<boolean>;
-  version(exe: string, signal: AbortSignal): Promise<string>;
-  latest(signal: AbortSignal): Promise<string>;
-  install(exe: string, target: string | null, signal: AbortSignal): Promise<void>;
+  version(exe: string, signal: AbortSignal, id: Program): Promise<string>;
+  latest(signal: AbortSignal, id: Program): Promise<string>;
+  install(exe: string, target: string | null, signal: AbortSignal, id: Program): Promise<void>;
   verify(id: Program, exe: string, signal: AbortSignal): Promise<void>;
   refresh(id: Program): void;
   save(state: ProgramState): void;
@@ -30,20 +31,20 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
   const timers = new Map<Program, ReturnType<typeof setTimeout>>();
   const running = new Set<Program>();
   const day = 86400000;
-  let stopped = false;
+  let stopped = false, started = false;
   function schedule(id: Program, delay: number) {
     clearTimeout(timers.get(id));
-    if (!stopped && state.automatic && !state.rows[id].paused)
+    if (!stopped && state.automatic && state.rows[id] && !state.rows[id].paused)
       timers.set(id, setTimeout(() => void check(id, false), delay));
   }
   function set(id: Program, patch: Partial<ProgramRow>) {
-    Object.assign(state.rows[id], patch);
+    if (state.rows[id]) Object.assign(state.rows[id], patch);
     io.save(state);
     io.emit(state);
   }
   async function check(id: Program, manual = true) {
     const row = state.rows[id];
-    if (stopped || running.has(id) || (!manual && (!state.automatic || row.paused))) return state;
+    if (!row || stopped || running.has(id) || (!manual && (!state.automatic || row.paused))) return state;
     running.add(id);
     clearTimeout(timers.get(id));
     const token = randomUUID();
@@ -61,10 +62,14 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
       const source = await io.source(id, exe, deadline);
       deadline.throwIfAborted();
       if (!source) return set(id, { phase: 'manual', version: undefined });
-      old = exact(await io.version(exe, deadline));
+      if (source === 'self') {
+        const shown = await io.version(exe, deadline, id).catch(() => undefined);
+        return set(id, { phase: 'self', version: shown, paused: false });
+      }
+      old = exact(await io.version(exe, deadline, id));
       set(id, { version: old });
       npm = source === 'npm';
-      const target = npm ? exact(await io.latest(deadline)) : null;
+      const target = npm ? exact(await io.latest(deadline, id)) : null;
       if (target && compare(target, old) <= 0) return set(id, { phase: 'current', paused: false });
       if (!allowed() || await io.source(id, exe, deadline) !== source || await io.busy(id, exe, deadline))
         return set(id, { phase: 'deferred' });
@@ -73,8 +78,8 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
       // Durable before mutation. A crash midway requires an explicit retry.
       set(id, { phase: 'updating', previous: old, paused: true });
       changed = true;
-      await io.install(exe, target, deadline);
-      const next = exact(await io.version(exe, deadline));
+      await io.install(exe, target, deadline, id);
+      const next = exact(await io.version(exe, deadline, id));
       if (target ? next !== target : compare(next, old) < 0) throw Error();
       await io.verify(id, exe, deadline);
       deadline.throwIfAborted();
@@ -90,8 +95,8 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
         const signal = AbortSignal.timeout(90000);
         try {
           if (io.selected(id) !== exe || await io.busy(id, exe, signal)) throw Error();
-          await io.install(exe, old, signal);
-          if (await io.version(exe, signal) !== old) throw Error();
+          await io.install(exe, old, signal, id);
+          if (await io.version(exe, signal, id) !== old) throw Error();
           await io.verify(id, exe, signal);
           restored = true;
         } catch { /* retain the pause recorded before installation */ }
@@ -109,7 +114,34 @@ export function programFlow(state: ProgramState, io: Runtime, timeout = 600000) 
   }
   return {
     check,
-    start() { programs.forEach((id,i) => schedule(id, 60000 + i * 30000)); },
+    start() {
+      started = true;
+      const agents = Object.keys(state.rows).filter(id => !(programs as readonly string[]).includes(id));
+      [...programs, ...agents].forEach((id,i) => schedule(id, 60000 + i * 30000));
+    },
+    /** Follow the ACP agents the user has added right now. A removed agent is never touched again. */
+    track(agents: { id: Program; name: string; url: string }[]) {
+      let changed = false, fresh = 0;
+      for (const id of Object.keys(state.rows)) {
+        if ((programs as readonly string[]).includes(id) || running.has(id) || agents.some(a => a.id === id)) continue;
+        clearTimeout(timers.get(id));
+        timers.delete(id);
+        delete state.rows[id];
+        changed = true;
+      }
+      for (const { id, name, url } of agents) {
+        const row = state.rows[id];
+        if (!row) {
+          state.rows[id] = { phase: 'idle', name, url };
+          if (started) schedule(id, 60000 + fresh++ * 30000);
+          changed = true;
+        } else if (row.name !== name || row.url !== url) {
+          Object.assign(row, { name, url });
+          changed = true;
+        }
+      }
+      if (changed) { io.save(state); io.emit(state); }
+    },
     stop() { stopped = true; timers.forEach(clearTimeout); },
     automatic(on: boolean) {
       const next = { ...state, automatic: on };

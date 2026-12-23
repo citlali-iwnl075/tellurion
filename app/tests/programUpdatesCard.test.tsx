@@ -74,4 +74,20 @@ describe('S425 ProgramUpdates', () => {
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.queryByText(/Antigravity CLI/)).toBeNull();
   });
+
+  it('S492: lists added agents, links manual ones and offers no button for one that updates itself', async () => {
+    const state: ProgramState = { automatic: true, rows: {
+      claude: { phase: 'current', version: '2.0.0' },
+      hermes: { phase: 'manual', name: 'Hermes', url: 'https://hermes.example/' },
+      devin: { phase: 'self', version: '3000.18.2', name: 'Devin', url: 'https://devin.example/' },
+    } };
+    installPrograms(vi.fn(async () => state));
+    await ui();
+    await waitFor(() => expect(screen.getByText('Hermes · —')).toBeTruthy());
+    expect(screen.getByRole('link', { name: 'Hermes 安装指引' }).getAttribute('href')).toBe('https://hermes.example/');
+    expect(screen.getByText('Devin · 3000.18.2')).toBeTruthy();
+    expect(screen.getByText('会自己更新，不用处理')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Devin/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /^Devin/ })).toBeNull();
+  });
 });

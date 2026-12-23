@@ -32,7 +32,11 @@ it('requires a local Tailscale adapter and a same-user verified peer on that exa
   const self = { ID: 'pc', UserID: 23, Online: true, TailscaleIPs: ['100.70.1.1'] };
   const status = { BackendState:'Running', Self:self, Peer:{ a:{...self,ID:'phone',TailscaleIPs:['100.70.1.2']} } };
   const adapter = [{ family:'IPv4',address:'100.70.1.1',internal:false }] as any;
-  const owner = resolveSelf(status,{Tailscale:adapter});
+  const owner = resolveSelf(status,{Tailscale:adapter},'win32');
+  expect(resolveSelf(status,{utun4:adapter},'darwin')).toEqual(owner);
+  expect(() => resolveSelf(status,{utun4:adapter},'win32')).toThrow();
+  expect(() => resolveSelf(status,{en0:adapter},'darwin')).toThrow();
+  expect(() => resolveSelf(status,{utun0:[{...adapter[0], address:'100.70.1.2'}]},'darwin')).toThrow();
   expect(() => resolveSelf(status,{Ethernet:adapter})).toThrow();
   expect(() => resolveSelf({...status,BackendState:'Stopped'},{Tailscale:adapter})).toThrow();
   const node = {StableID:'phone', User:23, Addresses:['100.70.1.2/32']};
@@ -169,8 +173,8 @@ function loopbackSender(port:()=>number,sent:string[]) {
   }
 }
 
-const exe = process.env.TELLURION_EXE || resolve('../service/target/debug/tellurion-service.exe');
-it.skipIf(process.platform !== 'win32' || !existsSync(exe))('TLS on loopback + real local service: explicit approval, single proof, catch-up and revocation', async () => {
+const exe = process.env.TELLURION_EXE || resolve('../service/target/debug/tellurion-service' + (process.platform === 'win32' ? '.exe' : ''));
+it.skipIf(!['win32', 'darwin'].includes(process.platform) || !existsSync(exe))('TLS on loopback + real local service: explicit approval, single proof, catch-up and revocation', async () => {
   const dir = await mkdtemp(join(tmpdir(),'tellurion-phone-'));
   let c = await startLocal(exe,dir,{demo:true});
   const vault = { isEncryptionAvailable:()=>true, encryptString:(value:string)=>Buffer.from(value), decryptString:(data:Buffer)=>data.toString() };
@@ -1099,7 +1103,7 @@ it.skipIf(process.platform !== 'win32' || !existsSync(exe))('S408: moves the poi
 },30_000);
 
 
-it.skipIf(process.platform !== 'win32' || !existsSync(exe))('S437 upgrades v1 and rolls the pinned certificate over a signed phone session', async () => {
+it.skipIf(!['win32', 'darwin'].includes(process.platform) || !existsSync(exe))('S437 upgrades v1 and rolls the pinned certificate over a signed phone session', async () => {
   const dir = await mkdtemp(join(tmpdir(),'s437-pins-'));
   const vault = { isEncryptionAvailable:()=>true, encryptString:(v:string)=>Buffer.from(v), decryptString:(v:Buffer)=>v.toString() };
   const c = await startLocal(exe,dir,{demo:true});
@@ -1118,7 +1122,7 @@ it.skipIf(process.platform !== 'win32' || !existsSync(exe))('S437 upgrades v1 an
     expect(staged.pin).toBe(old.pin);
     expect(staged.nextPin).not.toBe(old.pin);
     expect(staged.nextPin).toMatch(/^[0-9a-f]{32}$/);
-    clock.mockReturnValue(now);
+    clock.mockImplementation(() => new Date().getTime());
     listener = await listenPhone(c,network,staged,0);
     const keys = await generateDeviceKey();
     const publicKey = await exportPublicKeyHex(keys.publicKey);
@@ -1137,7 +1141,7 @@ it.skipIf(process.platform !== 'win32' || !existsSync(exe))('S437 upgrades v1 an
     clock.mockReturnValue(expiry - 6 * day);
     const rotated = await identity(dir,vault);
     expect(rotated.pin).toBe(staged.nextPin);
-    clock.mockReturnValue(now);
+    clock.mockImplementation(() => new Date().getTime());
     listener = await listenPhone(c,network,rotated,0);
     await expect(readProgress(bridge,{...binding,nextPin:undefined},active)).rejects.toThrow();
     const next = await readProgress(bridge,binding,active);
@@ -1147,7 +1151,7 @@ it.skipIf(process.platform !== 'win32' || !existsSync(exe))('S437 upgrades v1 an
     clock.mockReturnValue(now-day);
     await expect(identity(dir,vault)).rejects.toThrow('CLOCK_ERROR');
     expect((await phoneIdentityStatus(dir,vault)).state).toBe('clock_error');
-    clock.mockReturnValue(now);
+    clock.mockImplementation(() => new Date().getTime());
     expect((await identity(dir,vault)).pin).toBe(rotated.pin);
     await expect(rebuildPhoneIdentity(dir,vault,old.pin)).rejects.toThrow('REVISION_CONFLICT');
     const rebuilt = await rebuildPhoneIdentity(dir,vault,rotated.pin);

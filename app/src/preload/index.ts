@@ -76,7 +76,7 @@ function addInMemoryAttachment(file: File): Promise<unknown> {
 }
 
 contextBridge.exposeInMainWorld('tellurion', {
-  programUpdates: {
+  programUpdates: process.platform === 'darwin' ? undefined : {
     state: exactly('programUpdates:state', 0),
     check: exactly('programUpdates:check', 1),
     setAutomatic: exactly('programUpdates:setAutomatic', 1),
@@ -272,7 +272,7 @@ contextBridge.exposeInMainWorld('tellurion', {
     onChanged: (cb: () => void) => listen('avatars:changed', () => cb()),
   },
   /** 电脑操控 settings kept by main (main/control/settingsIpc.ts): two named calls only. */
-  desktopControl: {
+  desktopControl: process.platform === 'darwin' ? undefined : {
     get: () => ipcRenderer.invoke('control:getSettings'),
     patch: (patch: Partial<DesktopControlSettings>) => ipcRenderer.invoke('control:patchSettings', patch),
     send: (channelId:string, requestId:string, text:string, draftRevision:number|null) =>
@@ -291,7 +291,7 @@ contextBridge.exposeInMainWorld('tellurion', {
    * `submit(raw, channelId)` runs one line: "open / search" run in main, anything else goes to the current
    * team through the same channel message endpoint as svc:send.
    */
-  voiceControl: {
+  voiceControl: process.platform === 'darwin' ? undefined : {
     onState: (cb: (state: import('../shared/control/voiceControl').VoiceState) => void) => listen('voice:state', cb),
     audio: exactly('voice:audio', 2),
     heard: exactly('voice:heard', 1),
@@ -300,7 +300,7 @@ contextBridge.exposeInMainWorld('tellurion', {
     decide: exactly('voice:decide', 3),
     onOutcome: (cb: (result: import('../shared/control/voiceControl').VoiceOutcome) => void) => listen('voice:outcome', cb),
   },
-  commandBar: {
+  commandBar: process.platform === 'darwin' ? undefined : {
     submit: exactly('commandBar:submit', 2),
     hide: exactly('commandBar:hide', 0),
     onOpened: (cb: () => void) => listen('commandBar:opened', () => cb()),
@@ -357,7 +357,7 @@ contextBridge.exposeInMainWorld('tellurion', {
     payload: exactly('shareCard:payload', 0),
     ready: exactly('shareCard:ready', 1),
   },
-  localModels: {
+  localModels: process.platform === 'darwin' ? undefined : {
     status: exactly('localModels:status', 0),
     download: exactly('localModels:download', 1),
     cancel: exactly('localModels:cancel', 0),
@@ -367,7 +367,7 @@ contextBridge.exposeInMainWorld('tellurion', {
     onChange: (cb: (state: import('../shared/localModels').LocalState) => void) => listen('localModels:change', cb),
   },
   /** Voice input (main/stt/sttIpc.ts): Whisper runs in main; results are { ok, data } or { ok: false, code }. */
-  stt: {
+  stt: process.platform === 'darwin' ? undefined : {
     status: exactly('stt:status', 0),
     install: exactly('stt:install', 1),
     cancelInstall: exactly('stt:cancelInstall', 0),

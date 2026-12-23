@@ -576,7 +576,7 @@ export async function listenPhone(c: Service, network: Network, store: Store, po
     }
   }
 
-  const server = createServer({ pfx: store.pfx, passphrase: '', minVersion: 'TLSv1.2', handshakeTimeout: 5000,
+  const server = createServer({ ...store.tls, minVersion: 'TLSv1.2', handshakeTimeout: 5000,
     maxHeaderSize: 4096, headersTimeout: 5000, requestTimeout: 8000 }, (req,res) => {
     void handle(req,res).catch(() => { if (!res.headersSent && !res.destroyed) res.writeHead(403).end('{}'); });
   });

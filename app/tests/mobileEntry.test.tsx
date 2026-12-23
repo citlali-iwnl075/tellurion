@@ -23,8 +23,9 @@ describe('phone shell mode selection', () => {
     expect(screen.getAllByRole('button')).toHaveLength(2);
     expect(screen.getByRole('heading').textContent).toBe('选择使用模式');
     fireEvent.click(screen.getByRole('button', { name: /连电脑/ }));
-    expect(screen.getByText('离线')).toBeTruthy();
-    expect(screen.getByText(/Tailscale/)).toBeTruthy();
+    // No native plugin here, so say the build is at fault instead of blaming the computer.
+    expect(screen.getByText('无法连接')).toBeTruthy();
+    expect(screen.queryByText(/Tailscale/)).toBeNull();
     expect(screen.queryByText('手机本机')).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(screen.getByRole('heading')).toBe(document.activeElement);

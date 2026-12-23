@@ -106,7 +106,7 @@ export function ResourcePill() {
         aria-haspopup="dialog" aria-expanded={open} title={t('team.resources.title')} onClick={() => setOpen(!open)}>
         <span className="res-dot" aria-hidden="true" />
         <span>{t('team.resources.memory')} <b>{size(snapshot?.memoryFreeGb)}</b></span>
-        <span className="res-pill-disk">{t('team.resources.diskShort')} <b>{size(disk)}</b></span>
+        <span className="res-pill-disk">{host()?.platform === 'darwin' ? t('team.resources.homeDisk') : t('team.resources.diskShort')} <b>{size(disk)}</b></span>
         <span className="res-pill-free">{t('team.resources.free')}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>

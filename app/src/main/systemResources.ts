@@ -48,6 +48,7 @@ export interface StatfsResult {
 }
 
 export interface SystemResourceSamplerOptions {
+  platform?: NodeJS.Platform;
   cpus?: () => readonly CpuInfo[];
   totalmem?: () => number;
   freemem?: () => number;
@@ -144,9 +145,9 @@ function runNvidiaSmi(execFile: ExecFileFn): Promise<string> {
   });
 }
 
-async function readDiskFreeGb(statfs: (path: string) => Promise<StatfsResult>): Promise<number | null> {
+async function readDiskFreeGb(platform: NodeJS.Platform, statfs: (path: string) => Promise<StatfsResult>): Promise<number | null> {
   try {
-    const stats = await statfs('C:\\');
+    const stats = await statfs(platform === 'darwin' ? nodeOs.homedir() : 'C:\\');
     const avail = Number(stats.bavail) * Number(stats.bsize);
     if (!Number.isFinite(avail) || avail < 0) return null;
     return round1(avail / 1024 ** 3);
@@ -212,8 +213,9 @@ export function createSystemResourceSampler(options: SystemResourceSamplerOption
       if (next) previous = next;
 
       const memory = readMemory();
-      const gpu = await readGpu();
-      const diskFreeGb = await readDiskFreeGb(statfs);
+      const platform = options.platform ?? process.platform;
+      const gpu = platform === 'darwin' ? null : await readGpu();
+      const diskFreeGb = await readDiskFreeGb(platform, statfs);
       return {
         memoryPercent: memory,
         memoryFreeGb: readFreeGb(),

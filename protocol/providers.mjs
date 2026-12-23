@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { isAbsolute, join, parse, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { acpTurn } from './acpClient.mjs';
-import { killTree } from './killTree.mjs';
+import { killTree, spawnMacGroup } from './killTree.mjs';
 import { agentLaunch, isNodeBin, supportsAcp } from './acpAgents.mjs';
 import { codexWorkspaceArgs, runCodexWorkspace, runCodexRetained } from './codexWorkspace.mjs';
 import { nativeCodexPath } from './codexPath.mjs';
@@ -1152,6 +1152,11 @@ export function spawnProvider(path,args,cwd,signal,id,runner,extraEnv) {
     // job-runner mode (a Job Object with KILL_ON_JOB_CLOSE containing the CLI
     // and every process it starts). Killing the runner, or the runner's parent
     // dying, ends the whole process tree. Other platforms keep the direct spawn.
+    if (process.platform==='darwin') {
+      return runner
+        ? spawnMacGroup(runner,['--job-runner',String(process.pid),'--',program,...programArgs],options)
+        : spawnMacGroup(program,programArgs,options);
+    }
     if (runner && process.platform==='win32') {
       return spawn(runner,['--job-runner',String(process.pid),'--',program,...programArgs],options);
     }

@@ -13,7 +13,41 @@ pub fn run(args: &[String]) -> i32 {
     run_windows(args)
 }
 
-#[cfg(not(windows))]
+// Electron creates one detached session per run. Never signal a group we do not lead.
+#[cfg(target_os = "macos")]
+pub fn run(args: &[String]) -> i32 {
+    unsafe extern "C" {
+        fn getppid() -> i32;
+        fn getpgrp() -> i32;
+        fn kill(pid: i32, sig: i32) -> i32;
+    }
+    let group = std::process::id() as i32;
+    let Some(parent) = args.first().and_then(|s| s.parse::<i32>().ok()) else {
+        return 64;
+    };
+    if args.len() < 3 || args[1] != "--" || parent <= 1 || group <= 1
+        || unsafe { getpgrp() != group || getppid() != parent }
+    {
+        return 64;
+    }
+    let Ok(mut child) = std::process::Command::new(&args[2]).args(&args[3..]).spawn() else {
+        return 127;
+    };
+    loop {
+        let status = child.try_wait();
+        if unsafe { getppid() != parent } || status.is_err() {
+            // Includes this runner. Normally Electron cleans the group on our exit.
+            unsafe { kill(-group, 9) };
+            return 1;
+        }
+        if let Ok(Some(exit)) = status {
+            return exit.code().unwrap_or(1);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 pub fn run(_args: &[String]) -> i32 {
     eprintln!("job-runner: only supported on Windows");
     64

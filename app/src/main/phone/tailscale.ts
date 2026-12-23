@@ -10,13 +10,13 @@ type Who = { Node: { StableID: string; User: number; Addresses: string[]; Tags?:
 export type Self = { address: string; id: string; user: number };
 const denied = () => { throw Error('PRIVATE_NETWORK_UNAVAILABLE'); };
 
-export function resolveSelf(status: Status, interfaces = networkInterfaces()): Self {
+export function resolveSelf(status: Status, interfaces = networkInterfaces(), platform: NodeJS.Platform = process.platform): Self {
   const self = status.Self;
   if (status.BackendState !== 'Running' || self?.Online !== true || !self.ID || self.Tags?.length
     || !Number.isSafeInteger(self.UserID) || self.UserID <= 0) return denied();
   const addresses = self.TailscaleIPs.filter(tailAddress);
   if (addresses.length !== 1 || !Object.entries(interfaces).some(([name, ips]) =>
-    /^Tailscale(?: \d+)?$/i.test(name) && ips?.some(ip => !ip.internal && ip.family === 'IPv4' && ip.address === addresses[0]))) return denied();
+    (platform === 'darwin' ? /^utun\d+$/.test(name) : /^Tailscale(?: \d+)?$/i.test(name)) && ips?.some(ip => !ip.internal && ip.family === 'IPv4' && ip.address === addresses[0]))) return denied();
   return { address: addresses[0], id: self.ID, user: self.UserID };
 }
 
@@ -32,8 +32,11 @@ export function verifyNode(self: Self, address: string, peers: Status['Peer'], w
 }
 
 async function query<T>(args: string[]): Promise<T> {
-  if (process.platform !== 'win32') return denied();
-  const { stdout } = await exec('C:\\Program Files\\Tailscale\\tailscale.exe', args, {
+  const mac = process.platform === 'darwin';
+  if (!mac && process.platform !== 'win32') return denied();
+  const cli = mac ? '/Applications/Tailscale.app/Contents/MacOS/Tailscale' : 'C:\\Program Files\\Tailscale\\tailscale.exe';
+  const { stdout } = await exec(cli, args, {
+    ...(mac ? { env: { ...process.env, TAILSCALE_BE_CLI: '1' } } : {}),
     shell: false, windowsHide: true, timeout: 4000, maxBuffer: 2 * 1024 * 1024, encoding: 'utf8',
   });
   return JSON.parse(stdout);

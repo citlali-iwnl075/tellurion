@@ -443,9 +443,11 @@ pub struct ProgramUpdate {
 }
 
 pub fn program_update(db: &mut Connection, req: ProgramUpdate) -> Result<bool> {
-    if !matches!(req.partner.as_str(), "claude" | "codex" | "gemini")
-        || req.token.len() != 36
-    {
+    // The catalog also lists aion-cli, which has no launch adapter. Keep it
+    // eligible for the update lock without enabling enrollment or dispatch.
+    let supported = matches!(req.partner.as_str(), "claude" | "codex" | "gemini" | "aion-cli")
+        || crate::partners::acp_name(&req.partner).is_some();
+    if !supported || req.token.len() != 36 {
         return Ok(false);
     }
     prepare_updates(db)?;
@@ -2867,6 +2869,28 @@ mod tests {
         tx.commit().unwrap();
         conn.query_row("SELECT id FROM run WHERE message_id=?", [&id], |r| r.get(0))
             .unwrap()
+    }
+
+    #[test]
+    fn program_update_accepts_acp_and_holds_goose_until_release() {
+        let mut conn = db();
+        add_member(&conn, "goose");
+        let lock = |partner: &str, acquire| ProgramUpdate {
+            partner: partner.into(),
+            token: "a".repeat(36),
+            acquire,
+        };
+        for id in ["deepseek", "custom-123", "unknown-cli"] {
+            assert!(!program_update(&mut conn, lock(id, true)).unwrap());
+        }
+        assert!(program_update(&mut conn, lock("aion-cli", true)).unwrap());
+        assert!(program_update(&mut conn, lock("aion-cli", false)).unwrap());
+        assert!(program_update(&mut conn, lock("goose", true)).unwrap());
+        let waiting = post(&mut conn, "general", 1, "goose");
+        assert!(claim(&mut conn).unwrap().is_none());
+        assert_eq!(run_status(&conn, &waiting), "queued");
+        assert!(program_update(&mut conn, lock("goose", false)).unwrap());
+        assert_eq!(claim(&mut conn).unwrap().unwrap().run_id, waiting);
     }
 
     #[test]

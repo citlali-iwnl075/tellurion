@@ -1,3 +1,4 @@
+import { macIdentity } from './macIdentity';
 import { execFile } from 'node:child_process';
 import { X509Certificate } from 'node:crypto';
 import { readFile, writeFile, rename } from 'node:fs/promises';
@@ -7,11 +8,12 @@ import { promisify } from 'node:util';
 export type Vault = Pick<Electron.SafeStorage, 'encryptString' | 'decryptString' | 'isEncryptionAvailable'>;
 export type Grant = { full?: true; peer: string; self: string; fingerprint: string; generation: number };
 export type Grants = Record<string, Grant>;
-type Identity = { cert: string; pfx: string };
+type Identity = { cert: string } & ({ pfx: string; pemKey?: never } | { pemKey: string; pfx?: never });
 const exec = promisify(execFile);
 
 // Create a certificate in memory only. No system trust changes, no private key in argv.
 export async function generateIdentity(): Promise<Identity> {
+  if (process.platform === 'darwin') return macIdentity();
   if (process.platform !== 'win32') throw Error('UNSUPPORTED');
   const script = [
     "$ErrorActionPreference='Stop'",
@@ -49,7 +51,7 @@ async function load(directory: string, vault: Vault): Promise<Saved | undefined>
   }
   try {
     const value: Saved = JSON.parse(vault.decryptString(bytes));
-    if (!value.grants || typeof value.grants !== 'object' || !value.pfx) throw Error();
+    if (!value.grants || typeof value.grants !== 'object' || (!value.pfx && !value.pemKey)) throw Error();
     details(value);
     if (value.next) details(value.next);
     return value;
@@ -118,7 +120,11 @@ export async function identity(directory: string, vault: Vault) {
   return {
     pin: current.pin,
     nextPin,
-    get pfx() { return Buffer.from(state.pfx, 'base64'); },
+    get tls() {
+      return state.pemKey !== undefined
+        ? { key: state.pemKey, cert: new X509Certificate(Buffer.from(state.cert, 'base64')).toString() }
+        : { pfx: Buffer.from(state.pfx, 'base64'), passphrase: '' };
+    },
     get grants() { return state.grants; },
     valid() {
       const now = Date.now();

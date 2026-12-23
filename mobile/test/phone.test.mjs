@@ -19,11 +19,13 @@ test('native bridge installs exactly once in the locally pinned Capacitor templa
   const activity = join(base,'android/app/src/main/java/app/tellurion/mobile/MainActivity.java');
   const storyboard = join(base,'ios/App/App/Base.lproj/Main.storyboard');
   const delegate = join(base,'ios/App/App/AppDelegate.swift');
+  const scene = join(base,'ios/App/App/SceneDelegate.swift');
   mkdirSync(dirname(activity),{recursive:true});
   mkdirSync(dirname(storyboard),{recursive:true});
   writeFileSync(activity,template('android','app/src/main/java/com/getcapacitor/myapp/MainActivity.java').replace('com.getcapacitor.myapp','app.tellurion.mobile'));
   writeFileSync(storyboard,template('ios-spm','App/App/Base.lproj/Main.storyboard'));
   writeFileSync(delegate,template('ios-spm','App/App/AppDelegate.swift'));
+  writeFileSync(scene,template('ios-spm','App/App/SceneDelegate.swift'));
   const manifest = join(base,'android/app/src/main/AndroidManifest.xml');
   const info = join(base,'ios/App/App/Info.plist');
   writeFileSync(manifest,template('android','app/src/main/AndroidManifest.xml'));
@@ -42,6 +44,9 @@ test('native bridge installs exactly once in the locally pinned Capacitor templa
   const ios = readFileSync(delegate,'utf8');
   assert.match(readFileSync(activity,'utf8'),/registerPlugin\(TellurionPhone.class\);\s+super.onCreate/);
   assert.match(readFileSync(storyboard,'utf8'),/customClass="PhoneViewController" customModule="App"/);
+  // Nothing may start the plain Capacitor screen: it has no pairing, scanning or key storage.
+  assert.match(readFileSync(scene,'utf8'),/rootViewController = PhoneViewController\(\)/);
+  for (const file of [scene,storyboard]) assert.doesNotMatch(readFileSync(file,'utf8'),/CAPBridgeViewController/);
   assert.match(ios,/registerPluginInstance\(TellurionPhone/);
   assert.match(android,/package app.tellurion.mobile;/);
   assert.match(android,/Intent\.ACTION_CREATE_DOCUMENT/);

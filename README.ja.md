@@ -49,7 +49,7 @@ Mac か Linux をお使いの方、AI のサブスクリプションも API キ�
 |---|---|
 | **Windows x64** | [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip) をダウンロードして展開し、`Tellurion.exe` を実行します。ほかのファイルは同じフォルダーに置いたままにしてください。まだコード署名がないため、Windows に「不明な発行元」と表示されることがあります。「詳細情報」、「実行」の順に選んでください。 |
 | **Android** | [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk)（テスト版）をインストールします。API キーを入れて単体で使うことも、パソコンの Tellurion につなぐこともできます。つなぐ場合は両方の端末に Tailscale が必要です。 |
-| **iOS** | まだ配布していません。未署名のパッケージになるため、インストール時に Sideloadly などを使い、**自分の Apple ID で署名する必要があります**。無料の Apple アカウントでは、約 7 日ごとに署名し直します。Mac があれば今でもソースからビルドできます。[`mobile/README.md`](mobile/README.md) を参照してください。 |
+| **iOS** | `ios-unsigned.ipa` をダウンロードします。未署名のパッケージなので、インストール時に Sideloadly などを使い、**自分の Apple ID で署名する必要があります**。無料の Apple アカウントでは、約 7 日ごとに署名し直します。パソコンとの接続には iOS または iPadOS 17 以降が必要です。Mac があればソースからもビルドできます。[`mobile/README.md`](mobile/README.md) を参照してください。 |
 | **macOS** | テスト版を開発中です。まだダウンロードできません。 |
 
 最初のチームの作り方：

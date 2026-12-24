@@ -5,7 +5,7 @@ import { mobileLocale } from './copy';
 const KEY = 'tellurion.phone.locale';
 const names: Record<Locale, string> = { 'zh-CN': '简体中文', 'zh-TW': '繁體中文', en: 'English', ja: '日本語' };
 const words: Record<Locale, [label: string, system: string]> = {
-  'zh-CN': ['语言', '跟随系统'], 'zh-TW': ['語言', '跟隨系統'], en: ['Language', 'Same as phone'], ja: ['言語', '端末に合わせる'],
+  'zh-CN': ['语言', '跟随系统'], 'zh-TW': ['語言', '跟隨系統'], en: ['Language', 'Same as device'], ja: ['言語', '端末に合わせる'],
 };
 const listeners = new Set<() => void>();
 let memory: Locale | null | undefined;

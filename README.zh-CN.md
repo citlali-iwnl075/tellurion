@@ -47,7 +47,7 @@ Claude Code、Codex、Antigravity 和 DeepSeek 的用量放在同一页，可以
 |---|---|
 | **Windows x64** | 下载 [zip](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-win-x64.zip)，解压后运行 `Tellurion.exe`，其他文件要留在同一个文件夹里。App 还没有代码签名，Windows 可能显示「未知发行者」；选「更多信息」，再选「仍要运行」。 |
 | **Android** | 安装 [APK](https://github.com/citlali-iwnl075/tellurion/releases/download/v0.1.3/Tellurion-0.1.3-android.apk)（测试版）。可以填 API Key 单独使用，也可以连自己电脑上的 Tellurion；要连电脑的话，两边都要有 Tailscale。 |
-| **iOS** | 还没有下载。安装包不带签名，安装时**要用你自己的 Apple ID 签名**，例如用 Sideloadly。免费的 Apple 帐号大约每 7 天要重签一次。有 Mac 的话，现在就能从源码构建，见 [`mobile/README.md`](mobile/README.md)。 |
+| **iOS** | 下载 `ios-unsigned.ipa`。安装包不带签名，安装时**要用你自己的 Apple ID 签名**，例如用 Sideloadly。免费的 Apple 帐号大约每 7 天要重签一次。连接电脑需要 iOS 或 iPadOS 17 以上。有 Mac 的话，也能从源码构建，见 [`mobile/README.md`](mobile/README.md)。 |
 | **macOS** | 正在做测试版，还没有下载。 |
 
 装好后建第一个团队：
@@ -65,7 +65,7 @@ Claude Code、Codex、Antigravity 和 DeepSeek 的用量放在同一页，可以
 ## 目前限制
 
 - 只支持 Windows x64，且没有代码签名：Windows 会显示「未知发行者」。
-- 手机 App 还是测试包。CI 流程会构建 Android 调试 APK 与未签名的 iOS IPA 当作下载 artifact；iOS 目前还没有签好名的安装包，要用你自己的 Apple ID 自行签名（见 `mobile/README.md`）。
+- 手机 App 还是测试包。CI 流程会构建 Android 调试 APK 与未签名的 iOS IPA 当作下载 artifact；iOS 没有签好名的安装包，要用你自己的 Apple ID 自行签名（见 `mobile/README.md`）。
 - 部分功能仍是实验、还在真实 CLI 与设备上验证：伙伴之间传话和互相派工、把技能装进真实 CLI、伙伴通过工具查知识库、电脑操控、语音输入与每日简报。
 - 本地助手只支持 Windows x64。
 
